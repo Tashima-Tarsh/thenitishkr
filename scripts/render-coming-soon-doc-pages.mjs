@@ -171,7 +171,7 @@ function buildHead(page) {
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=tnk-20260610" sizes="180x180">
   <title>${escapeHtml(pageTitle)}</title>
   <meta name="description" content="${escapeHtml(description)}">
-  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="robots" content="noindex, follow">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#062651">
   <link rel="canonical" href="${page.canonical}">

@@ -141,6 +141,7 @@ function isNoindex(html) {
 
 function pageType(canonical, html) {
   const slug = new URL(canonical).pathname;
+  if (slug === "/news/governance-monitor/") return "WebPage";
   if (slug.startsWith("/news/") && slug !== "/news/") return "NewsArticle";
   if (slug.startsWith("/intelligence/documents/")) return "DigitalDocument";
   if (slug.startsWith("/intelligence/") && slug !== "/intelligence/") return "Report";

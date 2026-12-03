@@ -206,6 +206,29 @@ fs.writeFileSync("api/news.json", JSON.stringify({
   updated: discoveryTime.toISOString(),
   items: allNewsPages.map(p => ({ title: p.newsTitle || p.title, url: p.url, pubDate: p.published, category: "News", description: p.description, image: p.image }))
 }, null, 2) + "\n");
+// Preserve the curated research records and synchronize only its news entries.
+const publicationFile = "api/publications.json";
+const publications = JSON.parse(read(publicationFile));
+const curated = publications.publications.filter(p => p.type !== "news-article");
+const existingNews = new Map(publications.publications.filter(p => p.type === "news-article").map(p => [p.canonical_url, p]));
+for (const p of allNewsPages) {
+  const existing = existingNews.get(p.url) || {};
+  curated.push({
+    ...existing,
+    id: existing.id || contentPath(p).split("/").pop(),
+    title: p.newsTitle || p.title,
+    canonical_url: p.url,
+    type: "news-article",
+    section: existing.section || "News",
+    date_published: p.published.slice(0, 10),
+    date_modified: (p.modifiedArticle || p.published).slice(0, 10),
+    summary: p.description,
+  });
+}
+publications.publications = curated;
+publications.count = curated.length;
+publications.generated = discoveryTime.toISOString().slice(0, 10);
+fs.writeFileSync(publicationFile, JSON.stringify(publications, null, 2) + "\n");
 const feedItems = feedPages.slice(0, 40).map(p => `<item><title>${escapeXml(p.title)}</title><link>${escapeXml(p.url)}</link><guid isPermaLink="true">${escapeXml(p.url)}</guid><pubDate>${new Date(p.published).toUTCString()}</pubDate><description>${escapeXml(p.description || "Public-interest article and evidence record from thenitishkr.in")}</description></item>`).join("\n");
 const feedLastBuild = feedPages.length
   ? new Date(Math.max(...feedPages.map(p => new Date(p.modified).getTime())))

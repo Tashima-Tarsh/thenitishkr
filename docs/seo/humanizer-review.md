@@ -1,0 +1,3 @@
+# Humanizer editorial review
+
+Six public orientation and policy pages; 35 targeted prose replacements. Existing HTML heads, script blocks, URLs, links and element IDs checked unchanged. Preserved dates, names, citations, factual meaning and legal qualifications; no changes to investigative conclusions or allegations. Nine reserved document routes marked noindex, follow until publication; their renderer uses the same directive. Existing expressly noindexed news article remains unchanged. Governance Monitor uses WebPage, not NewsArticle. Added runtime expiry test and stronger post-release monitoring. Actual external ranking and field metrics remain unavailable. Full article-by-article editorial review remains outstanding.
