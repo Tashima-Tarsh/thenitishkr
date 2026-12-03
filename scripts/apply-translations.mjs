@@ -21,8 +21,8 @@ for (const group of groups) {
   });
   const tags = entries.map(({lang,url})=>'  <link rel="alternate" hreflang="'+lang+'" href="'+url+'">').join("\n");
   for (const {file,html} of entries) {
-    const clean = html.replace(/^[ \t]*<link\b[^>]*\bhreflang=["'][^"']+["'][^>]*>\s*\n?/gmi,"");
-    fs.writeFileSync(file,clean.replace(/<\/head>/i,tags+"\n</head>"));
+    const clean = html.replace(/<head\b[^>]*>[\s\S]*?<\/head>/i, head => head.replace(/<link\b[^>]*\bhreflang=["'][^"']+["'][^>]*>/gi,""));
+    fs.writeFileSync(file,clean.replace(/<\/head>/i,"\n"+tags+"\n</head>"));
   }
 }
 console.log("Reviewed translation groups:",groups.length);
