@@ -33,3 +33,15 @@
 संदर्भ: [मूल अंग्रेज़ी पृष्ठ](https://thenitishkr.in/digital-constitutional-personhood/definition/) और [DISHA पद्धति](https://thenitishkr.in/disha/methodology/)।
 
 यह अनुवाद संपादकीय एवं कानूनी शब्दावली की समीक्षा के लिए है। प्रकाशन की अनुमति नहीं दी गई है।
+
+## निर्णय से पहले पाँच प्रश्न
+
+1. अभिलेख, मॉडल, डेटाबेस या निर्णय का नियंत्रण किसके पास है?
+2. क्या नागरिक उसे देख सकता है, उसमें सुधार करा सकता है, उसे चुनौती दे सकता है या अपील कर सकता है?
+3. क्या परिणाम के लिए कोई मानव अधिकारी जवाबदेह है?
+4. क्या अभिलेख के निर्माण से लेकर उसे हटाने तक साक्ष्य सुरक्षित रहते हैं?
+5. क्या भारतीय नागरिकों का डेटा वैध और संप्रभु नियंत्रण में है?
+
+अधिक जानकारी: [मानवीय समीक्षा और निवारण](https://thenitishkr.in/digital-constitutional-personhood/human-review-remedy/), [डेटा संप्रभुता](https://thenitishkr.in/digital-constitutional-personhood/data-sovereignty/), [अनुच्छेद 12 का संदर्भ](https://thenitishkr.in/article-12/)।
+
+मूल पृष्ठ की अंतिम सत्यापन तिथि: 28 जून 2026। मूल शोध उद्धरण: Nitish Kumar (@thenitishkr). “Digital Constitutional Personhood: Definition.” thenitishkr.in, 2026-06-28. https://thenitishkr.in/digital-constitutional-personhood/definition/
