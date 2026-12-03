@@ -83,7 +83,9 @@ jobs:
       - name: Verify every live canonical URL
         run: npm run verify:live
 
-      - name: Submit canonical URLs to IndexNow
+      - name: Submit changed URLs to IndexNow
+        env:
+          INDEXNOW_BASE_SHA: ${{ github.event.before }}
         run: npm run indexnow
 
       - name: Publish release summary
@@ -95,6 +97,6 @@ jobs:
             echo "- Cloudflare deployment: ${{ steps.deploy.outputs.deployment-url }}"
             echo "- Canonical site: https://thenitishkr.in/"
             echo "- Sitemap: https://thenitishkr.in/sitemap.xml"
-            echo "- IndexNow: submitted after live verification"
+            echo "- IndexNow: changed-URL submission checked after live verification (manual run without a base skips submission)"
             echo "- Google: discovers the release through the canonical sitemap and internal links"
           } >> "$GITHUB_STEP_SUMMARY"

@@ -5,7 +5,7 @@ const path = require("path");
 const { execFileSync } = require("child_process");
 const { isRecentPublication } = require("./scripts/publication-dates.cjs");
 const SITE = "https://thenitishkr.in";
-const INDEXNOW_KEY = "a0151dcfc802e79c4c6818a68dfd9fef";
+const INDEXNOW_KEY = "e927842198f34a79921fdd3bf7239093";
 function releaseTime() {
   try {
     const message = execFileSync("git", ["log", "-1", "--format=%B"], {

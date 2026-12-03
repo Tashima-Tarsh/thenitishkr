@@ -10,7 +10,7 @@
     "verify:live": "node scripts/verify-live.mjs",
     "indexnow": "node scripts/submit-indexnow.mjs",
     "check:external-links": "node scripts/check-external-links.mjs",
-    "test:seo": "node --test scripts/test-publication-dates.cjs scripts/test-news-runtime.mjs scripts/test-translations.mjs",
+    "test:seo": "node --test scripts/test-publication-dates.cjs scripts/test-news-runtime.mjs scripts/test-translations.mjs scripts/test-indexnow.mjs",
     "crawl:seo": "node scripts/crawl-seo.mjs",
     "crawl:live": "node scripts/crawl-seo.mjs --live"
   },

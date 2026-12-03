@@ -44,6 +44,12 @@ jobs:
           test ! -e dist/audit
           test ! -e dist/SITE-AUDIT-2026-PREVIEW.md
 
+      - name: Preview changed IndexNow URLs (no submission)
+        if: github.event_name == 'pull_request'
+        env:
+          INDEXNOW_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: npm run indexnow -- --dry-run
+
       - name: Independent release crawl and semantic audit
         run: npm run crawl:seo
 
