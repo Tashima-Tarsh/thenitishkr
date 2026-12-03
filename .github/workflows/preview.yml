@@ -34,6 +34,9 @@ jobs:
           npm run test:seo
           npm run validate:sitemap
 
+      - name: Independent release crawl
+        run: npm run crawl:seo
+
       - name: Detect Cloudflare credentials
         id: credentials
         env:

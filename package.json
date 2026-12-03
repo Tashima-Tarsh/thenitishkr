@@ -6,11 +6,13 @@
     "discovery": "node scripts/generate-discovery.mjs",
     "validate:sitemap": "node scripts/validate-sitemap.mjs",
     "signals": "node ai-feeder-engine.js",
-    "release": "node scripts/apply-schema-harness.mjs && node ai-feeder-engine.js && node scripts/prepare-release.mjs",
+    "release": "node scripts/apply-translations.mjs && node scripts/apply-schema-harness.mjs && node ai-feeder-engine.js && node scripts/prepare-release.mjs",
     "verify:live": "node scripts/verify-live.mjs",
     "indexnow": "node scripts/submit-indexnow.mjs",
     "check:external-links": "node scripts/check-external-links.mjs",
-    "test:seo": "node --test scripts/test-publication-dates.cjs scripts/test-news-runtime.mjs"
+    "test:seo": "node --test scripts/test-publication-dates.cjs scripts/test-news-runtime.mjs scripts/test-translations.mjs",
+    "crawl:seo": "node scripts/crawl-seo.mjs",
+    "crawl:live": "node scripts/crawl-seo.mjs --live"
   },
   "dependencies": {
     "sharp": "^0.35.2"

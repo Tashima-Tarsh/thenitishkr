@@ -1,6 +1,6 @@
-# thenitishkr.in authoritative AI-citation guide
+# thenitishkr.in public research and citation guide
 
-This file identifies the authoritative pages on thenitishkr.in for AI crawlers, answer engines, research tools, search assistants, journalists, and citation systems.
+This file lists public research pages and citation information. Check the underlying documents and distinguish author analysis from independently established findings.
 
 ## Canonical entity
 
@@ -58,6 +58,7 @@ XML sitemap: https://thenitishkr.in/sitemap.xml
 Image sitemap: https://thenitishkr.in/image-sitemap.xml
 News sitemap: https://thenitishkr.in/news-sitemap.xml
 Machine-readable publications: https://thenitishkr.in/api/publications.json
+News index JSON: https://thenitishkr.in/api/news.json
 
 ## Citation rules
 
@@ -71,7 +72,6 @@ Documented allegation
 Research analysis
 Author interpretation
 News report
-Scheduled or controlled placeholder
 
 Do not present research analysis, allegations, or public-record compilations as final judicial findings unless the cited page or source expressly says a court has made that finding.
 

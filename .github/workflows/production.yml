@@ -42,6 +42,9 @@ jobs:
           npm run test:seo
           npm run validate:sitemap
 
+      - name: Independent release crawl
+        run: npm run crawl:seo
+
       - name: Deploy exact main commit
         id: deploy
         uses: cloudflare/wrangler-action@v3

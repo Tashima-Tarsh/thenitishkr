@@ -44,6 +44,18 @@ jobs:
           test ! -e dist/audit
           test ! -e dist/SITE-AUDIT-2026-PREVIEW.md
 
+      - name: Independent release crawl and semantic audit
+        run: npm run crawl:seo
+
+      - name: Upload SEO audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: seo-audit-${{ github.sha }}
+          path: audit/generated/
+          if-no-files-found: warn
+          retention-days: 14
+
       - name: Lighthouse publication checks
         uses: treosh/lighthouse-ci-action@v12
         with:
