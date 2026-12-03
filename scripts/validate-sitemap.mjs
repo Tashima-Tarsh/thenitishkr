@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import dates from "./publication-dates.cjs";
 
 const root = process.cwd();
 const sitemapPath = path.join(root, "sitemap.xml");
@@ -156,6 +157,8 @@ if (fs.existsSync(newsSitemapPath)) {
     if (publicationDate && Number.isNaN(Date.parse(publicationDate))) {
       fail(`news-sitemap.xml: entry ${position} has invalid publication date ${publicationDate}`);
     }
+    if (publicationDate && !dates.isRecentPublication(publicationDate)) fail(`news-sitemap.xml: entry ${position} is outside the publication window`);
+    if (loc && !urls.includes(loc)) fail(`news-sitemap.xml: ${loc} is absent from the canonical sitemap`);
     if (!title) fail(`news-sitemap.xml: entry ${position} missing <news:title>`);
   }
 }

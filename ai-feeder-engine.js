@@ -3,6 +3,7 @@
 const fs = require("fs");
 const path = require("path");
 const { execFileSync } = require("child_process");
+const { isRecentPublication } = require("./scripts/publication-dates.cjs");
 const SITE = "https://thenitishkr.in";
 const INDEXNOW_KEY = "a0151dcfc802e79c4c6818a68dfd9fef";
 function releaseTime() {
@@ -17,6 +18,7 @@ function releaseTime() {
   return new Date();
 }
 const buildTime = releaseTime();
+const discoveryTime = new Date();
 const now = buildTime.toISOString();
 function read(file) { return fs.readFileSync(file, "utf8"); }
 function escapeXml(value) { return String(value || "").replace(/[<>&"']/g, c => ({"<":"&lt;",">":"&gt;","&":"&amp;","\"":"&quot;","'":"&apos;"}[c])); }
@@ -90,6 +92,8 @@ const pages = findHtmlPages().map(file => {
     newsTitle: newsHeadlineOf(html, titleOf(html, file.replace(/\.html$/, ""))),
     description: descriptionOf(html),
     published: datePublishedOf(html),
+    placeholder: /<h1\b[^>]*>\s*Coming Soon\s*<\/h1>/i.test(html),
+    image: metaContent(html, "property", "og:image"),
     modifiedArticle: dateModifiedOf(html),
     indexable: isIndexable(file, html),
     modified,
@@ -115,10 +119,53 @@ const sitemapUrls = [
   ...indexedDocs.map(doc => `  <url><loc>${escapeXml(doc.url)}</loc><lastmod>${doc.modifiedDate}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>`),
 ];
 fs.writeFileSync("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls.join("\n")}\n</urlset>\n`);
+function absoluteImageUrl(src) {
+  const clean = src.split(/[?#]/, 1)[0];
+  if (!clean || clean.startsWith("data:")) return "";
+  if (/^https?:\/\//i.test(clean)) return clean;
+  if (clean.startsWith("/")) return `${SITE}${clean}`;
+  return "";
+}
+
+function buildImageSitemap(pages) {
+  const imagePages = pages.map((page) => {
+    const file = page.file;
+    if (!fs.existsSync(file)) return null;
+    const html = read(file);
+    const images = [...html.matchAll(/<img\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi)]
+      .map((match) => ({
+        loc: absoluteImageUrl(match[1]),
+      }))
+      .filter((image) => image.loc && !image.loc.includes("/assets/icons/"))
+      .filter((image, index, list) => list.findIndex((item) => item.loc === image.loc) === index);
+    if (!images.length) return null;
+    return { ...page, images };
+  }).filter(Boolean);
+
+  const file = "image-sitemap.xml";
+  if (!imagePages.length) {
+    if (fs.existsSync(file)) fs.unlinkSync(file);
+    return false;
+  }
+
+  const entries = imagePages.map((page) => `  <url>
+    <loc>${escapeXml(page.url)}</loc>
+${page.images.map((image) => `    <image:image>
+      <image:loc>${escapeXml(image.loc)}</image:loc>
+    </image:image>`).join("\n")}
+  </url>`).join("\n");
+
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${entries}\n</urlset>\n`;
+  fs.writeFileSync(file, xml);
+  return true;
+}
+
+
+buildImageSitemap(pages.filter(p => p.indexable));
 const contentPath = p => p.url.replace(`${SITE}/`, "").replace(/\/$/, "");
 const feedPages = pages
   .filter(p => {
-    if (!p.indexable) return false;
+    if (!p.indexable || p.placeholder || !p.published || !Number.isFinite(Date.parse(p.published)) || Date.parse(p.published) > discoveryTime.getTime()) return false;
     const slug = contentPath(p);
     if (["article-12", "digital-constitutional-personhood", "disha"].includes(slug)) return true;
     if (slug.startsWith("intelligence/") || slug.startsWith("news/")) {
@@ -127,15 +174,14 @@ const feedPages = pages
     return false;
   })
   .sort((a, b) => new Date(b.published || b.modified) - new Date(a.published || a.modified));
-const newsCutoff = buildTime.getTime() - (2 * 24 * 60 * 60 * 1000); // 2 days (48-hour Google News limit)
 const allNewsPages = pages
-  .filter(p => p.indexable && p.newsEligible && p.published)
+  .filter(p => p.indexable && !p.placeholder && p.newsEligible && Number.isFinite(Date.parse(p.published)) && Date.parse(p.published) <= discoveryTime.getTime())
   .sort((a, b) => new Date(b.published) - new Date(a.published));
 const freshNewsPages = allNewsPages
-  .filter(p => new Date(p.modifiedArticle || p.published).getTime() >= newsCutoff)
+  .filter(p => isRecentPublication(p.published, discoveryTime.getTime()))
   .slice(0, 1000);
-const newsPages = freshNewsPages.length ? freshNewsPages : allNewsPages.slice(0, 10);
-fs.writeFileSync("news-sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n${newsPages.map(p => `  <url><loc>${escapeXml(p.url)}</loc><news:news><news:publication><news:name>thenitishkr</news:name><news:language>en</news:language></news:publication><news:publication_date>${p.modifiedArticle || p.published}</news:publication_date><news:title>${escapeXml(p.newsTitle || p.title)}</news:title></news:news></url>`).join("\n")}\n</urlset>\n`);
+const newsPages = freshNewsPages;
+fs.writeFileSync("news-sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n${newsPages.map(p => `  <url><loc>${escapeXml(p.url)}</loc><news:news><news:publication><news:name>thenitishkr</news:name><news:language>en</news:language></news:publication><news:publication_date>${escapeXml(p.published)}</news:publication_date><news:title>${escapeXml(p.newsTitle || p.title)}</news:title></news:news></url>`).join("\n")}\n</urlset>\n`);
 if (fs.existsSync("robots.txt")) {
   let robots = read("robots.txt")
     .replace(/(?:\r?\n)?Sitemap: https:\/\/thenitishkr\.in\/news-sitemap\.xml\s*/g, "\n")
@@ -155,7 +201,12 @@ if (fs.existsSync("robots.txt")) {
     `${robots}\nSitemap: https://thenitishkr.in/news-sitemap.xml\n`
   );
 }
-const feedItems = feedPages.slice(0, 40).map(p => `<item><title>${escapeXml(p.title)}</title><link>${escapeXml(p.url)}</link><guid isPermaLink="true">${escapeXml(p.url)}</guid><pubDate>${new Date(p.published || p.modified).toUTCString()}</pubDate><description>${escapeXml(p.description || "Public-interest article and evidence record from thenitishkr.in")}</description></item>`).join("\n");
+fs.mkdirSync("api", { recursive: true });
+fs.writeFileSync("api/news.json", JSON.stringify({
+  updated: discoveryTime.toISOString(),
+  items: allNewsPages.map(p => ({ title: p.newsTitle || p.title, url: p.url, pubDate: p.published, category: "News", description: p.description, image: p.image }))
+}, null, 2) + "\n");
+const feedItems = feedPages.slice(0, 40).map(p => `<item><title>${escapeXml(p.title)}</title><link>${escapeXml(p.url)}</link><guid isPermaLink="true">${escapeXml(p.url)}</guid><pubDate>${new Date(p.published).toUTCString()}</pubDate><description>${escapeXml(p.description || "Public-interest article and evidence record from thenitishkr.in")}</description></item>`).join("\n");
 const feedLastBuild = feedPages.length
   ? new Date(Math.max(...feedPages.map(p => new Date(p.modified).getTime())))
   : buildTime;

@@ -7,16 +7,38 @@
         "http://localhost/disha/",
         "http://localhost/intelligence/",
         "http://localhost/about/",
-        "http://localhost/intelligence/meity-digital-governance/"
+        "http://localhost/intelligence/meity-digital-governance/",
+        "http://localhost/news/",
+        "http://localhost/news/india-data-breach-surveillance-pipeline-cert-in/"
       ],
       "numberOfRuns": 1
     },
     "assert": {
       "assertions": {
-        "categories:accessibility": ["error", { "minScore": 0.9 }],
-        "categories:seo": ["error", { "minScore": 0.95 }],
-        "categories:best-practices": ["warn", { "minScore": 0.9 }],
-        "categories:performance": ["warn", { "minScore": 0.75 }]
+        "categories:accessibility": [
+          "error",
+          {
+            "minScore": 0.9
+          }
+        ],
+        "categories:seo": [
+          "error",
+          {
+            "minScore": 0.95
+          }
+        ],
+        "categories:best-practices": [
+          "warn",
+          {
+            "minScore": 0.9
+          }
+        ],
+        "categories:performance": [
+          "warn",
+          {
+            "minScore": 0.75
+          }
+        ]
       }
     },
     "upload": {

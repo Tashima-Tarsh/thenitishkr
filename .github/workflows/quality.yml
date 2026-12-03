@@ -28,8 +28,14 @@ jobs:
       - name: Validate SEO, AEO, schema, accessibility structure and links
         run: npm run audit
 
+      - name: Test publication date rules
+        run: npm run test:seo
+
       - name: Prepare exact release directory
         run: npm run release
+
+      - name: Validate final discovery artifacts
+        run: npm run validate:sitemap
 
       - name: Ensure private repository files are not published
         run: |

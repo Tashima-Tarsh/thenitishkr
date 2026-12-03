@@ -9,7 +9,8 @@
     "release": "node scripts/apply-schema-harness.mjs && node ai-feeder-engine.js && node scripts/prepare-release.mjs",
     "verify:live": "node scripts/verify-live.mjs",
     "indexnow": "node scripts/submit-indexnow.mjs",
-    "check:external-links": "node scripts/check-external-links.mjs"
+    "check:external-links": "node scripts/check-external-links.mjs",
+    "test:seo": "node --test scripts/test-publication-dates.cjs"
   },
   "dependencies": {
     "sharp": "^0.35.2"
