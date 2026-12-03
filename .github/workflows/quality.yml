@@ -28,8 +28,14 @@ jobs:
       - name: Validate SEO, AEO, schema, accessibility structure and links
         run: npm run audit
 
+      - name: Test publication date rules
+        run: npm run test:seo
+
       - name: Prepare exact release directory
         run: npm run release
+
+      - name: Validate final discovery artifacts
+        run: npm run validate:sitemap
 
       - name: Ensure private repository files are not published
         run: |
@@ -38,11 +44,39 @@ jobs:
           test ! -e dist/audit
           test ! -e dist/SITE-AUDIT-2026-PREVIEW.md
 
+      - name: Preview changed IndexNow URLs (no submission)
+        if: github.event_name == 'pull_request'
+        env:
+          INDEXNOW_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: npm run indexnow -- --dry-run
+
+      - name: Independent release crawl and semantic audit
+        run: npm run crawl:seo
+
+      - name: Upload SEO audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: seo-audit-${{ github.sha }}
+          path: audit/generated/
+          if-no-files-found: warn
+          retention-days: 14
+
       - name: Lighthouse publication checks
         uses: treosh/lighthouse-ci-action@v12
         with:
           configPath: ./lighthouserc.json
           temporaryPublicStorage: true
+
+      - name: Retain Lighthouse diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-diagnostics-${{ github.sha }}
+          path: .lighthouseci/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 14
 
       - name: Upload release artifact
         uses: actions/upload-artifact@v4

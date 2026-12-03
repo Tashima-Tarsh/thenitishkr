@@ -29,6 +29,14 @@ jobs:
       - name: Prepare release
         run: npm run release
 
+      - name: Validate final discovery artifacts
+        run: |
+          npm run test:seo
+          npm run validate:sitemap
+
+      - name: Independent release crawl
+        run: npm run crawl:seo
+
       - name: Detect Cloudflare credentials
         id: credentials
         env:
@@ -41,7 +49,7 @@ jobs:
           fi
 
       - name: Deploy isolated Cloudflare preview
-        if: steps.credentials.outputs.available == 'true'
+        if: '!github.event.pull_request.draft && steps.credentials.outputs.available == ''true'''
         id: deploy
         uses: cloudflare/wrangler-action@v3
         with:

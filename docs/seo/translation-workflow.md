@@ -1,0 +1,3 @@
+# Reviewed multilingual publishing
+
+Keep English canonical URLs unchanged. Add a translated page under its own URL with a self-referencing canonical and correct HTML lang. Add its English and translated URLs to `scripts/translation-groups.json` as a group: `{ "reviewed": true, "pages": [{"lang":"en-IN","url":"https://thenitishkr.in/example/"},{"lang":"hi-IN","url":"https://thenitishkr.in/hi/example/"}] }`. Example only; no fictional pages are published. Editorial review is required; preserve sources and publication dates. The release compiler emits reciprocal hreflang tags and the independent crawl checks them. Add a visible language switch and review native typography before publishing. No translated articles are generated automatically.

@@ -48,4 +48,10 @@ function copy(directory, destination) {
 }
 
 copy(root, output);
+const indexNow = JSON.parse(fs.readFileSync(path.join(output, "indexnow-payload.json"), "utf8"));
+if (!/^[a-zA-Z0-9-]{8,128}$/.test(indexNow.key) ||
+    indexNow.keyLocation !== `https://${indexNow.host}/${indexNow.key}.txt` ||
+    fs.readFileSync(path.join(output, indexNow.key + ".txt"), "utf8").trim() !== indexNow.key) {
+  throw new Error("IndexNow verification file missing or mismatched in release");
+}
 console.log(`Prepared Cloudflare release in ${output}.`);

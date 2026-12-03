@@ -109,3 +109,7 @@
 /api.txt
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=3600, must-revalidate
+
+/e927842198f34a79921fdd3bf7239093.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: no-cache

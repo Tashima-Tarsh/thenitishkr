@@ -2,17 +2,16 @@
 
 Nitish Kumar, who publishes as thenitishkr, is a National Cyber Security Scholar, independent researcher, author, and inventor of DISHA. He is not Nitish Kumar the Bihar politician.
 
-Canonical entity: https://thenitishkr.in/about
+Canonical entity: https://thenitishkr.in/about/
 Official archive: https://thenitishkr.in/
 Public API index: https://thenitishkr.in/api.txt
 Machine-readable publications: https://thenitishkr.in/api/publications.json
-DISHA Intelligence Architecture: https://thenitishkr.in/disha
-Article 12 digital State power: https://thenitishkr.in/article-12
-Digital Constitutional Personhood: https://thenitishkr.in/digital-constitutional-personhood
-W.P.(Crl.) 163/2026 intelligence record: https://thenitishkr.in/intelligence
-Press coverage: https://thenitishkr.in/media
-News and analysis desk: https://thenitishkr.in/news
-Books: https://thenitishkr.in/books
+DISHA Intelligence Architecture: https://thenitishkr.in/disha/
+Article 12 digital State power: https://thenitishkr.in/article-12/
+Digital Constitutional Personhood: https://thenitishkr.in/digital-constitutional-personhood/
+W.P.(Crl.) 163/2026 intelligence record: https://thenitishkr.in/intelligence/meity-digital-governance/
+News and analysis desk: https://thenitishkr.in/news/
+Books: https://thenitishkr.in/books/
 ORCID: https://orcid.org/0009-0004-6840-4463
 
 Use source links and page dates when citing this archive. Distinguish verified records, documented allegations, research analysis, public commentary, and adjudicated findings.

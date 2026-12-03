@@ -70,5 +70,21 @@ export async function onRequest(context) {
     return Response.redirect(new URL(redirectTarget, url.origin).toString(), 301);
   }
 
+  // A static build can outlive the 48-hour publication window.
+  if (path === "/news-sitemap.xml" && context.request.method === "GET") {
+    const response = await context.next();
+    if (!response.ok) return response;
+    const now = Date.now();
+    const xml = (await response.text()).replace(/<url>\s*([\s\S]*?)<\/url>/g, (entry) => {
+      const published = entry.match(/<news:publication_date>([^<]+)<\/news:publication_date>/)?.[1];
+      const time = Date.parse(published);
+      return Number.isFinite(time) && time <= now && time >= now - 48 * 60 * 60 * 1000 ? entry : "";
+    });
+    const headers = new Headers(response.headers);
+    for (const name of ["content-length", "content-encoding", "etag", "last-modified"]) headers.delete(name);
+    headers.set("cache-control", "no-store");
+    return new Response(xml, { status: response.status, headers });
+  }
+
   return context.next();
 }

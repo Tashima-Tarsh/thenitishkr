@@ -5,6 +5,9 @@ These endpoints are public discovery files for search engines, AI crawlers, jour
 Primary publication index:
 https://thenitishkr.in/api/publications.json
 
+Published news index:
+https://thenitishkr.in/api/news.json
+
 Discovery files:
 https://thenitishkr.in/llms.txt
 https://thenitishkr.in/ai.txt
