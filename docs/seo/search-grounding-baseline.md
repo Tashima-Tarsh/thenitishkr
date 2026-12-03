@@ -1,0 +1,5 @@
+# Public search grounding baseline — 2026-12-03
+
+Search probes: `site:thenitishkr.in DISHA intelligence architecture`, `site:thenitishkr.in digital constitutional personhood`, `site:thenitishkr.in evidence research archive`, `Nitish Kumar thenitishkr ORCID DISHA research`. Combined results included the homepage, DISHA hub, methodology, whitepaper, digital constitutional personhood hub, research source register, author page and newsroom. Unrelated same-name ORCID profiles also appeared; retain exact author identifiers and disambiguation. This is evidence of retrieval by a web search provider, not evidence of Google rankings, search volume, or live assistant citations. No external keyword-volume provider connected. Upstream keyword discovery uses only the crawl corpus, without autocomplete.
+
+Draft language sample: `hindi-definition-draft.md`, not published. The prose pass covers selected passages, not all paragraphs. Production remains unchanged. Audit JSON outputs are retained in CI artifacts.

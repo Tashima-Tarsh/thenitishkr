@@ -124,5 +124,6 @@ try {
   await fs.mkdir("audit/generated",{recursive:true});
   await fs.writeFile("audit/generated/" + (live?"live":"release") + "-seo.json",JSON.stringify(report,null,2)+"\n");
   console.log("SEO crawl:",JSON.stringify({mode:report.mode,canonicalCount:report.canonicalCount,canonicalSuccess:report.canonicalSuccess,fetched:report.fetched,errors:errors.length,warnings:warnings.length,clusters:Object.keys(clusters).length}));
+  for (const warning of warnings) console.warn("SEO warning:", warning);
   if(errors.length){console.error(errors.join("\n"));process.exitCode=1;}
 } finally { if(server) {server.close(); await once(server,"close");} }

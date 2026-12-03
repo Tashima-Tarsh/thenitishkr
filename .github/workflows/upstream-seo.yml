@@ -1,0 +1,48 @@
+name: Upstream Claude SEO baseline
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: upstream-seo-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: AgriciDaniel/claude-seo
+          ref: b209a0976b2bf5b1363c537c2505a53c2680316f
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install upstream crawler dependencies
+        run: |
+          grep -E '^(beautifulsoup4|requests|idna|lxml|urllib3)[><=]' requirements.txt > /tmp/crawler-requirements.txt
+          python -m pip install -r /tmp/crawler-requirements.txt
+      - name: Run original bounded upstream crawler on current public site
+        run: |
+          python scripts/crawl_site.py https://thenitishkr.in/ --max-pages 150 --max-depth 8 --timeout 15 --output reports/crawl-summary.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          data = json.loads(Path("reports/crawl-summary.json").read_text())
+          meta = data["meta"]
+          print("Upstream crawl metadata:", json.dumps(meta))
+          if meta.get("crawl_blocked_reason") or not meta.get("pages_crawled"):
+              raise SystemExit("Upstream crawler blocked or empty")
+          PY
+      - name: Discover keyword candidates without third-party autocomplete
+        run: python scripts/keyword_discover.py --crawl reports/crawl-summary.json --output reports/keyword-discovery.json
+      - name: Upload upstream baseline
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: claude-seo-production-baseline
+          path: reports/
+          if-no-files-found: warn
+          retention-days: 14
