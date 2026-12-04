@@ -8,13 +8,9 @@ const excludedNames = new Set([
   ".github",
   ".lighthouseci",
   "audit",
-  "cloudflare-audit.mjs",
-  "cloudflare-dns-audit.mjs",
   "dist",
   "node_modules",
   "scripts",
-  "SITE-AUDIT-2026-PREVIEW.md",
-  "ai-feeder-engine.js",
   "package-lock.json",
   "lighthouserc.json",
   "package.json",
@@ -44,7 +40,7 @@ function copy(directory, destination) {
 }
 
 copy(root, output);
-const indexNow = JSON.parse(fs.readFileSync(path.join(output, "indexnow-payload.json"), "utf8"));
+const indexNow = JSON.parse(fs.readFileSync(path.join(root, "scripts/indexnow-payload.json"), "utf8"));
 if (!/^[a-zA-Z0-9-]{8,128}$/.test(indexNow.key) ||
     indexNow.keyLocation !== `https://${indexNow.host}/${indexNow.key}.txt` ||
     fs.readFileSync(path.join(output, indexNow.key + ".txt"), "utf8").trim() !== indexNow.key) {

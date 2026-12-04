@@ -3,7 +3,7 @@
 const fs = require("fs");
 const path = require("path");
 const { execFileSync } = require("child_process");
-const { isRecentPublication } = require("./scripts/publication-dates.cjs");
+const { isRecentPublication } = require("./publication-dates.cjs");
 const SITE = "https://thenitishkr.in";
 const INDEXNOW_KEY = "e927842198f34a79921fdd3bf7239093";
 function releaseTime() {
@@ -235,5 +235,5 @@ const feedLastBuild = feedPages.length
   : buildTime;
 const feed = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Nitish Kumar (@thenitishkr), DISHA Intelligence 6.6 and evidence records</title><link>${SITE}/</link><description>Public-interest research by Nitish Kumar (@thenitishkr) on DISHA Intelligence 6.6, DISHA Advanced Intelligence Architecture, India-origin intelligence architecture, cyber defence, and evidence intelligence.</description><lastBuildDate>${feedLastBuild.toUTCString()}</lastBuildDate>${feedItems}</channel></rss>\n`;
 fs.writeFileSync("feed.xml", feed);
-fs.writeFileSync("indexnow-payload.json", JSON.stringify({ host: "thenitishkr.in", key: INDEXNOW_KEY, keyLocation: `${SITE}/${INDEXNOW_KEY}.txt`, urlList: [...pages.filter(p => p.indexable).map(p => p.url), ...indexedDocs.map(doc => doc.url)].slice(0, 1000) }, null, 2));
+fs.writeFileSync("scripts/indexnow-payload.json", JSON.stringify({ host: "thenitishkr.in", key: INDEXNOW_KEY, keyLocation: `${SITE}/${INDEXNOW_KEY}.txt`, urlList: [...pages.filter(p => p.indexable).map(p => p.url), ...indexedDocs.map(doc => doc.url)].slice(0, 1000) }, null, 2));
 console.log(`Built ${pages.length} page URLs, ${indexedDocs.length} indexed document URLs, ${docs.length - indexedDocs.length} document files excluded from sitemap, feeds${newsPages.length ? ", news sitemap" : ""}, and IndexNow payload at ${now}.`);

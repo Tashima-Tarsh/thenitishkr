@@ -77,8 +77,8 @@ const tests = [
   { url: `https://${site}/about/`, label: "About" },
 
   // Static assets
-  { url: `https://${site}/styles.css?v=20260613`, label: "CSS" },
-  { url: `https://${site}/script.js?v=20260609media`, label: "JS" },
+  { url: `https://${site}/styles/site.css?v=20260613`, label: "CSS" },
+  { url: `https://${site}/assets/js/site.js?v=20260609media`, label: "JS" },
   { url: `https://${site}/assets/portrait.webp`, label: "Image" },
   { url: `https://${site}/favicon.ico?v=tnk-20260610`, label: "Favicon" },
 

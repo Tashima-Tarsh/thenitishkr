@@ -3,10 +3,10 @@
   "private": true,
   "scripts": {
     "audit": "node scripts/site-audit.mjs",
-    "discovery": "node ai-feeder-engine.js",
+    "discovery": "node scripts/generate-discovery.cjs",
     "validate:sitemap": "node scripts/validate-sitemap.mjs",
-    "signals": "node ai-feeder-engine.js",
-    "release": "node scripts/apply-translations.mjs && node scripts/apply-schema-harness.mjs && node ai-feeder-engine.js && node scripts/prepare-release.mjs",
+    "signals": "node scripts/generate-discovery.cjs",
+    "release": "node scripts/apply-translations.mjs && node scripts/apply-schema-harness.mjs && node scripts/generate-discovery.cjs && node scripts/prepare-release.mjs",
     "verify:live": "node scripts/verify-live.mjs",
     "indexnow": "node scripts/submit-indexnow.mjs",
     "check:external-links": "node scripts/check-external-links.mjs",

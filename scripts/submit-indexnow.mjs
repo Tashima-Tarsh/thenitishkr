@@ -2,7 +2,7 @@ import fs from "node:fs";
 import { execFileSync } from "node:child_process";
 import { changedUrls, sitemapUrls } from "./indexnow-changes.mjs";
 
-const payload = JSON.parse(fs.readFileSync("indexnow-payload.json", "utf8"));
+const payload = JSON.parse(fs.readFileSync("scripts/indexnow-payload.json", "utf8"));
 const base = process.env.INDEXNOW_BASE_SHA || "";
 const dryRun = process.argv.includes("--dry-run");
 if (!base || /^0+$/.test(base)) {
