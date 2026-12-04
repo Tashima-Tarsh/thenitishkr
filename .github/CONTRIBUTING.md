@@ -9,12 +9,14 @@ Do not push content changes directly to `main`. Create a branch and open a pull 
 Run these checks locally:
 
 ```bash
-npm run signals
-npm run audit
 npm run release
+npm run audit
+npm run test:seo
+npm run validate:sitemap
+npm run crawl:seo
 ```
 
-Generated discovery files (`sitemap.xml`, `news-sitemap.xml`, `feed.xml`, and `scripts/indexnow-payload.json`) should remain committed so reviewers can inspect search-distribution changes.
+Website sources live in `site/`. Discovery files are generated in `dist/` during the release and the IndexNow payload is kept in `.build/`; neither directory is committed. The quality gate uploads the release artifact for review.
 
 ## Source citation
 

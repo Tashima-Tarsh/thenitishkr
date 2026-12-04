@@ -1,8 +1,10 @@
 import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { changedUrls, sitemapUrls } from "./indexnow-changes.mjs";
 
-const payload = JSON.parse(fs.readFileSync("scripts/indexnow-payload.json", "utf8"));
+const payload = JSON.parse(fs.readFileSync(".build/indexnow-payload.json", "utf8"));
 const base = process.env.INDEXNOW_BASE_SHA || "";
 const dryRun = process.argv.includes("--dry-run");
 if (!base || /^0+$/.test(base)) {
@@ -11,8 +13,27 @@ if (!base || /^0+$/.test(base)) {
 }
 if (!/^[0-9a-f]{40}$/i.test(base)) throw new Error("Invalid IndexNow comparison commit");
 const git = args => execFileSync("git", args, {encoding:"utf8"});
-const previous = sitemapUrls(git(["show",base+":sitemap.xml"]));
-const files = git(["diff","--name-only","--no-renames","-z",base,"HEAD"]).split("\0").filter(Boolean);
+function previousSitemap() {
+  try { return git(["show",base+":sitemap.xml"]); } catch {}
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(),"thenitishkr-baseline-"));
+  const checkout = path.join(temp,"checkout");
+  try {
+    git(["worktree","add","--detach",checkout,base]);
+    execFileSync(process.execPath,["scripts/prepare-release.mjs"],{cwd:checkout,stdio:"inherit"});
+    return fs.readFileSync(path.join(checkout,"dist/sitemap.xml"),"utf8");
+  } finally {
+    try { git(["worktree","remove","--force",checkout]); } finally { fs.rmSync(temp,{recursive:true,force:true}); }
+  }
+}
+function sourceBlobs(ref) {
+  const list=git(["ls-tree","-rz",ref]).split("\0").filter(Boolean);
+  const entries=list.map(row=>{const tab=row.indexOf("\t");return [row.slice(tab+1),row.slice(0,tab).split(" ")[2]];});
+  const nested=entries.some(([name])=>name==="site/index.html");
+  return new Map(entries.filter(([name])=>nested?name.startsWith("site/"):! /^(audit|docs|scripts|functions|\.github)\//.test(name)).map(([name,sha])=>[nested?name.slice(5):name,sha]));
+}
+const previous = sitemapUrls(previousSitemap());
+const oldBlobs=sourceBlobs(base), newBlobs=sourceBlobs("HEAD");
+const files=[...new Set([...oldBlobs.keys(),...newBlobs.keys()])].filter(name=>oldBlobs.get(name)!==newBlobs.get(name));
 payload.urlList = changedUrls(previous,payload.urlList,files);
 if (dryRun) {
   console.log("IndexNow changed URL preview ("+payload.urlList.length+"):\n"+payload.urlList.join("\n"));

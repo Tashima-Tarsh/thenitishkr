@@ -1,49 +1,39 @@
 import fs from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 
-const root = process.cwd();
+const root = fileURLToPath(new URL("../", import.meta.url));
+const source = path.join(root, "site");
 const output = path.join(root, "dist");
-const excludedNames = new Set([
-  ".git",
-  ".github",
-  ".lighthouseci",
-  "audit",
-  "dist",
-  "node_modules",
-  "scripts",
-  "package-lock.json",
-  "lighthouserc.json",
-  "package.json",
-]);
+const build = path.join(root, ".build");
 
 fs.rmSync(output, { recursive: true, force: true });
-fs.mkdirSync(output, { recursive: true });
-
-function copy(directory, destination) {
-  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
-    if (
-      excludedNames.has(entry.name) ||
-      entry.name.endsWith(".md")
-    ) {
-      continue;
-    }
-    if (entry.name.startsWith("screenshot-")) continue;
-    const source = path.join(directory, entry.name);
-    const target = path.join(destination, entry.name);
-    if (entry.isDirectory()) {
-      fs.mkdirSync(target, { recursive: true });
-      copy(source, target);
-    } else {
-      fs.copyFileSync(source, target);
-    }
-  }
+fs.rmSync(build, { recursive: true, force: true });
+fs.mkdirSync(build, { recursive: true });
+fs.cpSync(source, output, {
+  recursive: true,
+  filter: file => !path.basename(file).endsWith(".md") && !path.basename(file).startsWith(".")
+});
+// Publish the same citation metadata GitHub uses for its citation feature.
+fs.copyFileSync(path.join(root, "CITATION.cff"), path.join(output, "CITATION.cff"));
+for (const script of ["apply-translations.mjs", "apply-schema-harness.mjs", "generate-discovery.cjs"]) {
+  execFileSync(process.execPath, [path.join(root, "scripts", script)], {
+    cwd: output,
+    env: { ...process.env, TRANSLATION_CONFIG: path.join(root, "scripts/translation-groups.json") },
+    stdio: "inherit"
+  });
 }
-
-copy(root, output);
-const indexNow = JSON.parse(fs.readFileSync(path.join(root, "scripts/indexnow-payload.json"), "utf8"));
-if (!/^[a-zA-Z0-9-]{8,128}$/.test(indexNow.key) ||
-    indexNow.keyLocation !== `https://${indexNow.host}/${indexNow.key}.txt` ||
-    fs.readFileSync(path.join(output, indexNow.key + ".txt"), "utf8").trim() !== indexNow.key) {
+const payload = JSON.parse(fs.readFileSync(path.join(build, "indexnow-payload.json"), "utf8"));
+if (!/^[a-zA-Z0-9-]{8,128}$/.test(payload.key) ||
+    payload.keyLocation !== `https://${payload.host}/${payload.key}.txt` ||
+    fs.readFileSync(path.join(output, payload.key + ".txt"), "utf8").trim() !== payload.key) {
   throw new Error("IndexNow verification file missing or mismatched in release");
 }
-console.log(`Prepared Cloudflare release in ${output}.`);
+for (const file of ["index.html", "CITATION.cff", "_headers", "_redirects", "robots.txt", "sitemap.xml", "news-sitemap.xml", "image-sitemap.xml", "feed.xml", "api/news.json", "api/publications.json"]) {
+  if (!fs.existsSync(path.join(output, file))) throw new Error("Missing release file: " + file);
+}
+for (const file of [".github", ".build", "scripts", "audit", "docs", "indexnow-payload.json", "package.json"]) {
+  if (fs.existsSync(path.join(output, file))) throw new Error("Repository-only file in release: " + file);
+}
+console.log("Prepared Cloudflare release in " + output);

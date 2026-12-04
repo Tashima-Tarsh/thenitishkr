@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const root = process.cwd();
+const root = path.resolve("dist");
 const site = "https://thenitishkr.in";
 const ignoredDirectories = new Set([".git", ".github", "audit", "dist", "node_modules", "scripts"]);
 const errors = [];

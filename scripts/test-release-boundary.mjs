@@ -1,0 +1,31 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+
+function files(root, prefix = "") {
+  return fs.readdirSync(path.join(root, prefix), { withFileTypes: true }).flatMap(entry => {
+    const name = path.join(prefix, entry.name);
+    return entry.isDirectory() ? files(root, name) : [name];
+  });
+}
+test("release preserves every public source route and asset", () => {
+  const source = files("site");
+  for (const name of source) {
+    assert.ok(fs.existsSync(path.join("dist", name)), "Missing public source file: " + name);
+    if (!name.endsWith(".html") && !["robots.txt", path.join("api", "publications.json")].includes(name)) {
+      assert.deepEqual(fs.readFileSync(path.join("dist", name)), fs.readFileSync(path.join("site", name)), "Unexpected asset change: " + name);
+    }
+  }
+  assert.equal(files("dist").filter(name => name.endsWith(".html")).length, source.filter(name => name.endsWith(".html")).length);
+});
+test("generated artifacts exist only in the build output", () => {
+  for (const name of ["sitemap.xml", "news-sitemap.xml", "image-sitemap.xml", "feed.xml", "api/news.json"]) {
+    assert.ok(fs.existsSync(path.join("dist", name)), "Missing generated file: " + name);
+    assert.ok(!fs.existsSync(path.join("site", name)), "Generated file in source: " + name);
+  }
+  assert.ok(fs.existsSync(".build/indexnow-payload.json"));
+  for (const name of [".github", ".build", "scripts", "audit", "docs", "functions", "indexnow-payload.json", "package.json"]) {
+    assert.ok(!fs.existsSync(path.join("dist", name)), "Private or build-only file in release: " + name);
+  }
+});

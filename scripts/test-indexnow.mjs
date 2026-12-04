@@ -12,7 +12,7 @@ test("only changed, newly indexable and removed sitemap URLs are selected",()=>{
   assert.deepEqual(sitemapUrls("<urlset><url><loc>"+site+"/</loc></url></urlset>"),[site+"/"]);
 });
 test("root verification file matches the configured key",()=>{
-  const payload=JSON.parse(fs.readFileSync("scripts/indexnow-payload.json","utf8"));
+  const payload=JSON.parse(fs.readFileSync(".build/indexnow-payload.json","utf8"));
   assert.equal(payload.keyLocation,"https://"+payload.host+"/"+payload.key+".txt");
-  assert.equal(fs.readFileSync(payload.key+".txt","utf8").trim(),payload.key);
+  assert.equal(fs.readFileSync("dist/"+payload.key+".txt","utf8").trim(),payload.key);
 });
