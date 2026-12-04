@@ -1,65 +1,26 @@
 # thenitishkr.in
 
-Public-interest research and evidence archive documenting DISHA, cyber evidence, government records, constitutional accountability, court filings and case-wise source material.
+The independent research and public record of Nitish Kumar, covering DISHA, cybersecurity, digital governance and constitutional accountability.
 
-## Live site
+[Visit the website](https://thenitishkr.in/)
 
-https://thenitishkr.in/
+## Explore the archive
 
-## Evidence policy
+- [DISHA Intelligence](https://thenitishkr.in/disha/) — research, origins, architecture and methodology.
+- [Intelligence Archive](https://thenitishkr.in/intelligence/) — investigations, official correspondence and documentary records.
+- [Article 12](https://thenitishkr.in/article-12/) — constitutional accountability in digital governance.
+- [Digital Constitutional Personhood](https://thenitishkr.in/digital-constitutional-personhood/) — research on individual rights in digital systems.
+- [News and analysis](https://thenitishkr.in/news/) — public-interest reporting and commentary.
+- [Books](https://thenitishkr.in/books/) — published works.
 
-The repository separates official records, documented allegations, DISHA assessments, unresolved questions and judicial findings. A procedural court direction must not be described as final judicial confirmation unless the order expressly says so.
+## Editorial principles
 
-## Structure
+The archive distinguishes official records, documented allegations, research findings, unresolved questions and judicial decisions. It provides source references where available and does not treat procedural court directions as final judicial findings.
 
-- `styles/` — site and section stylesheets
-- `assets/` — browser JavaScript, images, fonts and public evidence
-- `api/` — public machine-readable indexes
-- `functions/` — Cloudflare Pages runtime handlers
-- `scripts/` — publishing, validation and maintenance tooling (not deployed)
-- `docs/` — project documentation
-- Section directories — canonical public HTML routes
-- Root public files — entry page, HTTP rules, crawler discovery and verification endpoints
+Corrections and clarifications are welcome. Personal information and sensitive records must be handled responsibly.
 
-## Local preview
+[Editorial standards](https://thenitishkr.in/editorial-standards/) · [Corrections policy](https://thenitishkr.in/corrections-policy/) · [Contact](https://thenitishkr.in/contact/)
 
-Generate the release artifact, then serve it locally:
+## About this repository
 
-```bash
-npm run release
-python -m http.server 8099 --directory dist
-```
-
-## Publishing cycle
-
-Production changes use a pull-request-only cycle:
-
-1. Create a branch from `main`.
-2. Make the content or design change.
-3. Run `npm run signals`, `npm run audit`, and `npm run release`.
-4. Open a pull request.
-5. Review the automatic Cloudflare preview on desktop and mobile.
-6. Merge only after the `Site quality gate` passes.
-7. The production workflow deploys the merged commit, verifies every sitemap URL, and submits canonical URLs to IndexNow.
-
-The quality gate checks titles, descriptions, H1 structure, canonicals, Open Graph/X cards, JSON-LD, internal links, image alt text, image weight, sitemap membership, release-file privacy, Lighthouse SEO and accessibility.
-
-Google discovers production updates through `sitemap.xml`, internal links and canonical URLs. IndexNow accelerates discovery for Bing and compatible engines; it does not replace normal Google crawling.
-
-## Repository configuration
-
-GitHub Actions requires:
-
-- Repository variable `CLOUDFLARE_ACCOUNT_ID`
-- Repository variable `CLOUDFLARE_PAGES_PROJECT`
-- Repository secret `CLOUDFLARE_API_TOKEN`
-
-The Cloudflare token should be limited to Pages deployment for the relevant account. Never commit it to the repository.
-
-## Corrections
-
-Corrections, clarifications and documentary responses should be reviewed against the source record and published with a dated correction note where appropriate.
-
-## Security and privacy
-
-Do not publish passwords, credentials, private personal data, Aadhaar numbers, unredacted signatures, protected addresses or security-sensitive implementation details.
+This repository maintains the website and its published material. Technical and contribution guidance is available in [the project documentation](docs/) and [CONTRIBUTING.md](CONTRIBUTING.md).
