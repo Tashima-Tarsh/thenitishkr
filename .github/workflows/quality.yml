@@ -41,6 +41,7 @@ jobs:
         run: |
           test ! -e dist/.github
           test ! -e dist/scripts
+          test ! -e dist/indexnow-payload.json
           test ! -e dist/audit
           test ! -e dist/SITE-AUDIT-2026-PREVIEW.md
 

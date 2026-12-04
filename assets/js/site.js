@@ -414,7 +414,7 @@ async function resolveMediaImage(url) {
 async function loadMediaCoverage() {
   if (!mediaGrid) return;
   try {
-    const response = await fetch("/media-coverage.json?v=20260609media", { cache: "no-store" });
+    const response = await fetch("/api/media-coverage.json?v=20260609media", { cache: "no-store" });
     if (!response.ok) throw new Error("media");
     renderMediaCoverage(await response.json());
   } catch (_) {

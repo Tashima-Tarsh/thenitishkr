@@ -14,7 +14,7 @@ npm run audit
 npm run release
 ```
 
-Generated discovery files (`sitemap.xml`, `news-sitemap.xml`, `feed.xml`, `rss.xml`, and `indexnow-payload.json`) should remain committed so reviewers can inspect search-distribution changes.
+Generated discovery files (`sitemap.xml`, `news-sitemap.xml`, `feed.xml`, and `scripts/indexnow-payload.json`) should remain committed so reviewers can inspect search-distribution changes.
 
 ## Source citation
 

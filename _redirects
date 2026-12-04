@@ -128,3 +128,12 @@
 /assets/images/news/telegram-ban-neet-2026-real-data-leak-investigation/telegram-ban-neet-2026-cover.webp  /assets/images/news/telegram-ban-neet-2026-real-data-leak-investigation/telegram-ban-neet-2026-og.webp  301
 /assets/images/portrait-2.png  /assets/images/portrait-1.png  301
 /manifest.json  /site.webmanifest  301
+
+# Former root-level assets; stable URLs for existing clients.
+/styles.css  /styles/site.css  301
+/editorial-preview.css  /styles/editorial.css  301
+/home-premium.css  /styles/home.css  301
+/case-live-professional.css  /styles/case.css  301
+/framework-live-professional.css  /styles/framework.css  301
+/script.js  /assets/js/site.js  301
+/media-coverage.json  /api/media-coverage.json  301

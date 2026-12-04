@@ -12,19 +12,22 @@ The repository separates official records, documented allegations, DISHA assessm
 
 ## Structure
 
-- `/disha/`
-- `/intelligence/`
-- `/article-12/`
-- `/editorial-standards/`
-- `/start-here/`
-- `/fact-check/`
+- `styles/` — site and section stylesheets
+- `assets/` — browser JavaScript, images, fonts and public evidence
+- `api/` — public machine-readable indexes
+- `functions/` — Cloudflare Pages runtime handlers
+- `scripts/` — publishing, validation and maintenance tooling (not deployed)
+- `docs/` — project documentation
+- Section directories — canonical public HTML routes
+- Root public files — entry page, HTTP rules, crawler discovery and verification endpoints
 
 ## Local preview
 
-Serve this static folder with any local static server, for example:
+Generate the release artifact, then serve it locally:
 
 ```bash
-python -m http.server 8099
+npm run release
+python -m http.server 8099 --directory dist
 ```
 
 ## Publishing cycle
