@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import dates from "./publication-dates.cjs";
 
-const root = process.cwd();
+const root = path.resolve("dist");
 const sitemapPath = path.join(root, "sitemap.xml");
 const newsSitemapPath = path.join(root, "news-sitemap.xml");
 const errors = [];

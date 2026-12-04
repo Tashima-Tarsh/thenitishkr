@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const root = process.cwd();
+const root = path.resolve("site");
 const contentRoots = ["article-12", "digital-constitutional-personhood", "intelligence", "news"];
 const ignoredHosts = /(?:thenitishkr\.in|substack\.com|medium\.com|linkedin\.com|facebook\.com|instagram\.com|twitter\.com|x\.com|reddit\.com|quora\.com|amazon\.|github\.com|orcid\.org|wikidata\.org)$/i;
 const dynamicGovernmentHosts = new Set(["cybercrime.gov.in", "www.cybercrime.gov.in", "i4c.mha.gov.in", "pib.gov.in", "www.indiacode.nic.in", "www.sci.gov.in"]);

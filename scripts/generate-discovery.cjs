@@ -74,7 +74,8 @@ function isIndexable(file, html) {
 }
 function modifiedFor(file) {
   try {
-    return execFileSync("git", ["log", "-1", "--format=%cI", "--", file], {
+    return execFileSync("git", ["log", "-1", "--follow", "--diff-filter=AM", "--format=%cI", "--", path.join("site", file)], {
+      cwd: path.resolve(__dirname, ".."),
       encoding: "utf8",
       stdio: ["ignore", "pipe", "ignore"]
     }).trim() || fs.statSync(file).mtime.toISOString();
@@ -235,5 +236,5 @@ const feedLastBuild = feedPages.length
   : buildTime;
 const feed = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Nitish Kumar (@thenitishkr), DISHA Intelligence 6.6 and evidence records</title><link>${SITE}/</link><description>Public-interest research by Nitish Kumar (@thenitishkr) on DISHA Intelligence 6.6, DISHA Advanced Intelligence Architecture, India-origin intelligence architecture, cyber defence, and evidence intelligence.</description><lastBuildDate>${feedLastBuild.toUTCString()}</lastBuildDate>${feedItems}</channel></rss>\n`;
 fs.writeFileSync("feed.xml", feed);
-fs.writeFileSync("scripts/indexnow-payload.json", JSON.stringify({ host: "thenitishkr.in", key: INDEXNOW_KEY, keyLocation: `${SITE}/${INDEXNOW_KEY}.txt`, urlList: [...pages.filter(p => p.indexable).map(p => p.url), ...indexedDocs.map(doc => doc.url)].slice(0, 1000) }, null, 2));
+fs.writeFileSync(path.resolve(__dirname, "../.build/indexnow-payload.json"), JSON.stringify({ host: "thenitishkr.in", key: INDEXNOW_KEY, keyLocation: `${SITE}/${INDEXNOW_KEY}.txt`, urlList: [...pages.filter(p => p.indexable).map(p => p.url), ...indexedDocs.map(doc => doc.url)].slice(0, 1000) }, null, 2));
 console.log(`Built ${pages.length} page URLs, ${indexedDocs.length} indexed document URLs, ${docs.length - indexedDocs.length} document files excluded from sitemap, feeds${newsPages.length ? ", news sitemap" : ""}, and IndexNow payload at ${now}.`);

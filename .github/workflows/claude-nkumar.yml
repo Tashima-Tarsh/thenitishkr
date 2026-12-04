@@ -29,17 +29,15 @@ jobs:
         with:
           node-version: 22
 
-      - name: Validate site
-        run: npm run audit
-
-      - name: Rebuild discovery signals
-        run: npm run signals
-
-      - name: Revalidate after signals
-        run: npm run audit
-
       - name: Prepare release artifact
         run: npm run release
+
+      - name: Validate site and release
+        run: |
+          npm run audit
+          npm run test:seo
+          npm run validate:sitemap
+          npm run crawl:seo
 
       - name: Deploy to Cloudflare Pages
         id: deploy

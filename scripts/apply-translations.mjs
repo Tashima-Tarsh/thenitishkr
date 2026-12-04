@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 const site = "https://thenitishkr.in";
-const { groups } = JSON.parse(fs.readFileSync("scripts/translation-groups.json","utf8"));
+const { groups } = JSON.parse(fs.readFileSync(process.env.TRANSLATION_CONFIG || "scripts/translation-groups.json","utf8"));
 const used = new Set();
 for (const group of groups) {
   if (!group.reviewed || !Array.isArray(group.pages) || group.pages.length < 2) throw new Error("Translation group requires editorial approval and two pages");

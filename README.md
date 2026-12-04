@@ -23,4 +23,4 @@ Corrections and clarifications are welcome. Personal information and sensitive r
 
 ## About this repository
 
-This repository maintains the website and its published material. Technical and contribution guidance is available in [the project documentation](docs/) and [CONTRIBUTING.md](CONTRIBUTING.md).
+This repository maintains the website and its published material. Technical and contribution guidance is available in [the project documentation](docs/) and [contribution guidance](.github/CONTRIBUTING.md).

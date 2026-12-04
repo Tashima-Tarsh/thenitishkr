@@ -3,14 +3,14 @@
   "private": true,
   "scripts": {
     "audit": "node scripts/site-audit.mjs",
-    "discovery": "node scripts/generate-discovery.cjs",
+    "discovery": "npm run release",
     "validate:sitemap": "node scripts/validate-sitemap.mjs",
-    "signals": "node scripts/generate-discovery.cjs",
-    "release": "node scripts/apply-translations.mjs && node scripts/apply-schema-harness.mjs && node scripts/generate-discovery.cjs && node scripts/prepare-release.mjs",
+    "signals": "npm run release",
+    "release": "node scripts/prepare-release.mjs",
     "verify:live": "node scripts/verify-live.mjs",
     "indexnow": "node scripts/submit-indexnow.mjs",
     "check:external-links": "node scripts/check-external-links.mjs",
-    "test:seo": "node --test scripts/test-publication-dates.cjs scripts/test-news-runtime.mjs scripts/test-translations.mjs scripts/test-indexnow.mjs",
+    "test:seo": "node --test scripts/test-publication-dates.cjs scripts/test-news-runtime.mjs scripts/test-translations.mjs scripts/test-indexnow.mjs scripts/test-release-boundary.mjs",
     "crawl:seo": "node scripts/crawl-seo.mjs",
     "crawl:live": "node scripts/crawl-seo.mjs --live"
   }
