@@ -13,8 +13,5 @@
     "test:seo": "node --test scripts/test-publication-dates.cjs scripts/test-news-runtime.mjs scripts/test-translations.mjs scripts/test-indexnow.mjs",
     "crawl:seo": "node scripts/crawl-seo.mjs",
     "crawl:live": "node scripts/crawl-seo.mjs --live"
-  },
-  "dependencies": {
-    "sharp": "^0.35.2"
   }
 }
