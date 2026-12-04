@@ -4,17 +4,13 @@ import path from "node:path";
 const root = process.cwd();
 const output = path.join(root, "dist");
 const excludedNames = new Set([
-  "$null",
   ".git",
   ".github",
   ".lighthouseci",
-  "_astro",
   "audit",
   "cloudflare-audit.mjs",
   "cloudflare-dns-audit.mjs",
   "dist",
-  "final-push.bat",
-  "indexnow-key.txt",
   "node_modules",
   "scripts",
   "SITE-AUDIT-2026-PREVIEW.md",
