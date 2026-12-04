@@ -15,6 +15,8 @@ fs.cpSync(source, output, {
   recursive: true,
   filter: file => !path.basename(file).endsWith(".md") && !path.basename(file).startsWith(".")
 });
+// Publish the same citation metadata GitHub uses for its citation feature.
+fs.copyFileSync(path.join(root, "CITATION.cff"), path.join(output, "CITATION.cff"));
 for (const script of ["apply-translations.mjs", "apply-schema-harness.mjs", "generate-discovery.cjs"]) {
   execFileSync(process.execPath, [path.join(root, "scripts", script)], {
     cwd: output,
@@ -28,7 +30,7 @@ if (!/^[a-zA-Z0-9-]{8,128}$/.test(payload.key) ||
     fs.readFileSync(path.join(output, payload.key + ".txt"), "utf8").trim() !== payload.key) {
   throw new Error("IndexNow verification file missing or mismatched in release");
 }
-for (const file of ["index.html", "_headers", "_redirects", "robots.txt", "sitemap.xml", "news-sitemap.xml", "image-sitemap.xml", "feed.xml", "api/news.json", "api/publications.json"]) {
+for (const file of ["index.html", "CITATION.cff", "_headers", "_redirects", "robots.txt", "sitemap.xml", "news-sitemap.xml", "image-sitemap.xml", "feed.xml", "api/news.json", "api/publications.json"]) {
   if (!fs.existsSync(path.join(output, file))) throw new Error("Missing release file: " + file);
 }
 for (const file of [".github", ".build", "scripts", "audit", "docs", "indexnow-payload.json", "package.json"]) {
