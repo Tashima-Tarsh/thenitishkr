@@ -11,7 +11,7 @@ const person = {
   name: "Nitish Kumar",
   alternateName: ["thenitishkr", "Nitish Kumar (thenitishkr)"],
   url: `${site}/about/`,
-  image: `${site}/assets/images/nitish-kumar-thenitishkr.jpg`,
+  image: `${site}/assets/images/about-portrait.jpg`,
   jobTitle: [
     "Independent Public-Interest Researcher",
     "Author",

@@ -66,7 +66,7 @@
   Link: </assets/portrait.webp>; rel="preload"; as="image"; type="image/webp"; fetchpriority="high"
 
 /article-12/*
-  Link: </assets/images/article-12-infected-institutional-silence.png>; rel="preload"; as="image"; type="image/png"; fetchpriority="high"
+  Link: </assets/images/evidence/article-12-infected.png>; rel="preload"; as="image"; type="image/png"; fetchpriority="high"
 
 /books/*
   Link: <https://m.media-amazon.com/images/I/71F7Cz-ZPqL._SL1500_.jpg>; rel="preload"; as="image"; fetchpriority="high"
