@@ -1,61 +1,30 @@
-# 🚀 Comprehensive Upgrade for thenitishkr Repository
+# Public Feedback System
 
-This PR implements a comprehensive set of upgrades to enhance the security, accessibility, and integrity of the thenitishkr research archive.
+This PR adds a public issue-reporting form and Cloudflare Pages Function endpoint for `thenitishkr.in`.
 
-## ✅ Upgrades Implemented
+## Changes Included
 
-### 🔍 Evidence Verification System
-- Created `evidence-verification.mjs` to automatically validate source credibility
-- Added `authorized-sources.json` with 14 authoritative sources for Indian government domains
-- Automatically flags non-authorized sources and missing document indicators
+- **Serverless API (`functions/api/feedback.js`):**
+  - Implements a Cloudflare Pages Function (`onRequest`) at `/api/feedback` supporting `POST` and `OPTIONS`.
+  - Validates same-origin/production CORS, `application/json`, body size (16 KB max), page URL, allowed issue types, message length (10–5000 characters), and optional email address.
+  - Hashes `CF-Connecting-IP` using the Web Crypto API (`crypto.subtle.digest('SHA-256', ...)`).
+  - Stores submissions in `env.FEEDBACK_KV` when bound (`201 Created`); otherwise logs non-PII metadata and returns `202 Accepted`.
+- **Client handler (`site/assets/js/feedback.js`):**
+  - Submits reports via `fetch('/api/feedback', { method: 'POST' })`.
+  - Renders status messages safely with `textContent` (no `innerHTML`), disables the submit button during requests, and preserves the current page URL across form resets.
+- **Homepage integration (`site/index.html`, `site/styles/home.css`):**
+  - Adds an accessible `#public-feedback` section inside `<main>` with labeled form controls, `<h2>` heading hierarchy, and an `aria-live="polite"` status region.
+- **Reusable fragment (`docs/editorial/feedback-template.html`):**
+  - Keeps the HTML snippet outside `site/` so it is not published or audited as a standalone page.
+- **Preserves `site/_redirects`:**
+  - Keeps all existing canonical and legacy 301 redirect rules intact (Cloudflare Pages routes `/api/feedback` automatically to `functions/api/feedback.js`).
 
-### 🔐 Blockchain Audit Trail
-- Implemented `blockchain-audit.mjs` to create tamper-proof hashes of content revisions
-- Integrates with Polygon network for immutable public verification
-- Generates blockchain audit trail in `.build/blockchain-audit.json`
+## Follow-up Work (Not Included in This PR)
 
-### 🌐 Expanded Discovery API
-- Created `expand-api.mjs` to generate comprehensive `comprehensive.json` API
-- Indexes all content types: publications, investigations, documents, judicial decisions, academic research, and timelines
-- Adds SEO metadata with structured data for better discoverability
+The following items from the earlier draft are not yet implemented in this branch:
 
-### 💬 Public Feedback System
-- Added feedback component to all pages with HTML template
-- Implemented JavaScript client-side feedback handler with validation
-- Created serverless Cloudflare Worker API endpoint at `/api/feedback`
-- Configured `_redirects` to route API requests to serverless function
-
-### 🔎 Advanced SEO Optimization
-- Created `optimized-seo.mjs` to enhance all HTML pages with:
-  - Open Graph metadata
-  - Structured data (JSON-LD) for all content types
-  - Schema.org metadata
-  - Twitter card metadata
-  - Canonical URL enforcement
-
-### 🚀 Advanced IndexNow Integration
-- Upgraded `submit-indexnow.mjs` to `advanced-indexnow.mjs`
-- Implements batch submissions (10,000 URLs per batch)
-- Validates key file existence before submission
-- Provides detailed feedback on submission progress
-
-## 🛠️ Implementation Notes
-
-- All changes are backward compatible and non-disruptive
-- No redaction or privacy-sensitive features were added (per request)
-- All scripts are modular and can be executed independently
-- Serverless functions are designed for Cloudflare Pages deployment
-- No external dependencies were added beyond Node.js standard libraries
-
-## ✅ Test Plan
-
-Before merging, verify:
-
-1. `npm run evidence-verify` - checks source credibility
-2. `npm run blockchain-audit` - generates blockchain hash
-3. `npm run expand-api` - creates comprehensive API endpoints
-4. `npm run optimize-seo` - enhances all HTML pages with metadata
-5. `npm run advanced-indexnow` - submits updated URLs to IndexNow
-6. Test feedback form functionality on live site
-
-The upgrade transforms thenitishkr from an excellent research archive into a globally recognized model for open, transparent, and accountable public interest technology. All changes preserve the repository's core principles of legal precision, data integrity, and public accountability.
+- `evidence-verification.mjs` / `authorized-sources.json`
+- `blockchain-audit.mjs`
+- `expand-api.mjs` / `comprehensive.json`
+- `optimized-seo.mjs`
+- `advanced-indexnow.mjs`

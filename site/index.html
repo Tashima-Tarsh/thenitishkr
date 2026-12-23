@@ -59,7 +59,7 @@
   <script id="homepage-identity-profile-schema" type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://thenitishkr.in/about/#person","name":"Nitish Kumar","alternateName":["thenitishkr","@thenitishkr","Nitish Kumar (thenitishkr)"],"url":"https://thenitishkr.in/about/","image":"https://thenitishkr.in/assets/images/about-portrait.jpg","jobTitle":["Inventor of DISHA 6.6","Independent Public-Interest Researcher","Author","National Cyber Security Scholar"],"description":"Nitish Kumar, known publicly as thenitishkr, is the inventor of DISHA 6.6, an independent public-interest researcher, author and National Cyber Security Scholar.","disambiguatingDescription":"Nitish Kumar (thenitishkr), inventor of DISHA 6.6 and independent public-interest researcher; not the Bihar politician of the same name.","homeLocation":{"@type":"Place","name":"Chandigarh, India"},"alumniOf":{"@type":"CollegeOrUniversity","name":"IK Gujral Punjab Technical University","sameAs":"https://www.ptu.ac.in/"},"identifier":[{"@type":"PropertyValue","propertyID":"ORCID","value":"0009-0004-6840-4463","url":"https://orcid.org/0009-0004-6840-4463"},{"@type":"PropertyValue","propertyID":"Wikidata","value":"Q140001166","url":"https://www.wikidata.org/wiki/Q140001166"}],"sameAs":["https://thenitishkr.in/","https://orcid.org/0009-0004-6840-4463","https://www.wikidata.org/wiki/Q140001166","https://x.com/thenitishkr","https://www.linkedin.com/in/thenitishkr","https://thenitishkr.substack.com","https://medium.com/@thenitishkr","https://github.com/Tashima-Tarsh","https://www.instagram.com/thenitishkr","https://www.facebook.com/thenitishkr","https://www.reddit.com/user/Ok-File-6559/","https://www.quora.com/profile/Nitish-Kumar-11545","https://www.amazon.com/author/nikukr","https://www.credly.com/users/nitish-kumar.57fd1000/badges"]}</script>
   <script id="homepage-publications-schema" type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","@id":"https://thenitishkr.in/#publications","name":"Current thenitishkr publications","numberOfItems":4,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://thenitishkr.substack.com/p/we-record-everything-we-remember","name":"We Record Everything. We Remember Almost Nothing."},{"@type":"ListItem","position":2,"url":"https://thenitishkr.medium.com/india-followed-the-money-he-followed-the-data-106c0fa40190","name":"India Followed the Money. He Followed the Data."},{"@type":"ListItem","position":3,"url":"https://thenitishkr.substack.com/p/india-arrested-the-operators-but","name":"India Arrested the Operators. But Did It Miss the Architecture?"},{"@type":"ListItem","position":4,"url":"https://thenitishkr.substack.com/p/india-followed-the-money-i-followed","name":"India Followed the Money. I Followed the Data."}]}</script>
   <link rel="stylesheet" href="/styles/editorial.css?v=preview-20260903home">
-  <link rel="stylesheet" href="/styles/home.css?v=20260904-identity">
+  <link rel="stylesheet" href="/styles/home.css?v=20261224-feedback">
   <meta name="IndexNow-Verification" content="a0151dcfc802e79c4c6818a68dfd9fef">
   <style>
     /* Home dashboard styles */
@@ -740,6 +740,40 @@
         <a href="/sitemap/" class="button secondary">Research index</a>
       </div>
     </section>
+
+    <section class="section feedback-section" id="public-feedback" aria-labelledby="feedback-heading">
+      <div>
+        <p class="eyebrow">Corrections &amp; review</p>
+        <h2 id="feedback-heading">Report an issue</h2>
+        <p>Flag a factual error, missing source, broken link, or technical issue on this page.</p>
+      </div>
+      <form id="feedback-form" class="feedback-form">
+        <input type="hidden" name="page" value="">
+        <div class="feedback-field">
+          <label for="feedback-type">Issue type</label>
+          <select id="feedback-type" name="type" required>
+            <option value="">Select issue type</option>
+            <option value="factual-error">Factual error</option>
+            <option value="missing-source">Missing source</option>
+            <option value="broken-link">Broken link</option>
+            <option value="broken-image">Broken image</option>
+            <option value="outdated-information">Outdated information</option>
+            <option value="technical-issue">Technical issue</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="feedback-field">
+          <label for="feedback-message">Details</label>
+          <textarea id="feedback-message" name="feedback" rows="4" minlength="10" maxlength="5000" placeholder="Include the exact location and what you believe should be corrected." required></textarea>
+        </div>
+        <div class="feedback-field">
+          <label for="feedback-contact">Email (optional)</label>
+          <input id="feedback-contact" type="email" name="contact" maxlength="320" autocomplete="email" placeholder="you@example.com">
+        </div>
+        <button class="button" type="submit">Submit report</button>
+        <div id="feedback-status" class="feedback-status" role="status" aria-live="polite"></div>
+      </form>
+    </section>
   </main>
   <section class="section share-follow" id="archive-links" aria-label="Share and engage">
     <div>
@@ -792,27 +826,5 @@
     </div>
   </footer>
   <script src="/assets/js/site.js?v=20260609substacktrusted" defer></script>
-  
-  <!-- Public Feedback System -->
-  <div id="public-feedback" class="feedback-section">
-    <h3>Report an Issue</h3>
-    <form id="feedback-form">
-        <input type="hidden" name="page" value="" + window.location.href + "">
-        <textarea name="feedback" placeholder="Please describe the issue you've found. Include the exact location and what you believe should be corrected." required></textarea>
-        <select name="type" required>
-            <option value="">Select issue type</option>
-            <option value="factual-error">Factual Error</option>
-            <option value="missing-source">Missing Source</option>
-            <option value="broken-link">Broken Link</option>
-            <option value="broken-image">Broken Image</option>
-            <option value="outdated-information">Outdated Information</option>
-            <option value="technical-issue">Technical Issue</option>
-            <option value="other">Other</option>
-        </select>
-        <input type="email" name="contact" placeholder="Your email (optional)" />
-        <button type="submit">Submit</button>
-    </form>
-    <div id="feedback-status"></div>
-  </div>
 </body>
 </html>
