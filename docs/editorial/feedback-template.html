@@ -1,0 +1,33 @@
+<section class="section feedback-section" id="public-feedback" aria-labelledby="feedback-heading">
+  <div>
+    <p class="eyebrow">Corrections &amp; review</p>
+    <h2 id="feedback-heading">Report an issue</h2>
+    <p>Flag a factual error, missing source, broken link, or technical issue on this page.</p>
+  </div>
+  <form id="feedback-form" class="feedback-form">
+    <input type="hidden" name="page" value="">
+    <div class="feedback-field">
+      <label for="feedback-type">Issue type</label>
+      <select id="feedback-type" name="type" required>
+        <option value="">Select issue type</option>
+        <option value="factual-error">Factual error</option>
+        <option value="missing-source">Missing source</option>
+        <option value="broken-link">Broken link</option>
+        <option value="broken-image">Broken image</option>
+        <option value="outdated-information">Outdated information</option>
+        <option value="technical-issue">Technical issue</option>
+        <option value="other">Other</option>
+      </select>
+    </div>
+    <div class="feedback-field">
+      <label for="feedback-message">Details</label>
+      <textarea id="feedback-message" name="feedback" rows="4" minlength="10" maxlength="5000" placeholder="Include the exact location and what you believe should be corrected." required></textarea>
+    </div>
+    <div class="feedback-field">
+      <label for="feedback-contact">Email (optional)</label>
+      <input id="feedback-contact" type="email" name="contact" maxlength="320" autocomplete="email" placeholder="you@example.com">
+    </div>
+    <button class="button" type="submit">Submit report</button>
+    <div id="feedback-status" class="feedback-status" role="status" aria-live="polite"></div>
+  </form>
+</section>
