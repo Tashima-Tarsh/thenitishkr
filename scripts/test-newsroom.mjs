@@ -137,5 +137,8 @@ test('Clerk RS256 JWT verification enforces issuer, expiry, signature, verified 
   assert.match(loginHtml,/id="clerk-auth-root"/);
   assert.match(loginHtml,/data-clerk-fapi="clerk\.thenitishkr\.in"/);
   assert.match(loginHtml,/clerk-login\.js/);
+  assert.doesNotMatch(loginHtml,/type="password"|password-fallback|administrator password/i);
+  const blockedPw=await page({request:new Request(origin+'/newsroom-admin/',{method:'POST',headers:{origin,'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({username:'thenitishkr',password:admin,action:'login'})}),env:{...clerkEnv,NEWSROOM_ADMIN_TOKEN:admin},next:()=>new Response('PRIVATE_EDITOR')});
+  assert.equal(blockedPw.status,403);
   assert.equal((await page({request:new Request(origin+'/newsroom-admin/login-bg.jpg'),env:clerkEnv,next:()=>new Response('IMG')})).status,200);
 });
