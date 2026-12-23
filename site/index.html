@@ -374,6 +374,8 @@
       load();
     })();
   </script>
+  <!-- Public Feedback System -->
+  <script src="/assets/js/feedback.js" defer></script>
 </head>
 <body class="home-page">
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -790,5 +792,27 @@
     </div>
   </footer>
   <script src="/assets/js/site.js?v=20260609substacktrusted" defer></script>
+  
+  <!-- Public Feedback System -->
+  <div id="public-feedback" class="feedback-section">
+    <h3>Report an Issue</h3>
+    <form id="feedback-form">
+        <input type="hidden" name="page" value="" + window.location.href + "">
+        <textarea name="feedback" placeholder="Please describe the issue you've found. Include the exact location and what you believe should be corrected." required></textarea>
+        <select name="type" required>
+            <option value="">Select issue type</option>
+            <option value="factual-error">Factual Error</option>
+            <option value="missing-source">Missing Source</option>
+            <option value="broken-link">Broken Link</option>
+            <option value="broken-image">Broken Image</option>
+            <option value="outdated-information">Outdated Information</option>
+            <option value="technical-issue">Technical Issue</option>
+            <option value="other">Other</option>
+        </select>
+        <input type="email" name="contact" placeholder="Your email (optional)" />
+        <button type="submit">Submit</button>
+    </form>
+    <div id="feedback-status"></div>
+  </div>
 </body>
 </html>
