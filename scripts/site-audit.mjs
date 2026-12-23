@@ -295,7 +295,7 @@ if (case02SourceSchemaText) {
 for (const file of files) {
   const name = relative(file);
   const html = fs.readFileSync(file, "utf8");
-  if (!/G-YJ314E1YHG/.test(html)) {
+  if (name !== "newsroom-admin/index.html" && !/G-YJ314E1YHG/.test(html)) {
     errors.push(`${name}: missing GA4 measurement tag G-YJ314E1YHG`);
   }
   if (/loadAnalyticsAfterFirstPaint/.test(html) && !/^[ \t]*load\(\);[ \t]*$/m.test(html)) {

@@ -1,0 +1,16 @@
+name: Newsroom AI-SEO audit
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Advisory, pinned package; no Cloudflare, GitHub publishing or AI secrets.
+      - name: Audit live public newsroom
+        run: npx --yes --package=@automatelab/ai-seo-mcp@1.0.1 ai-seo-audit --urls https://thenitishkr.in/news/ --respect-robots true --fail-on-regression false

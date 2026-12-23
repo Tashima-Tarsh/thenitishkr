@@ -93,6 +93,7 @@ const pages = findHtmlPages().map(file => {
     newsTitle: newsHeadlineOf(html, titleOf(html, file.replace(/\.html$/, ""))),
     description: descriptionOf(html),
     published: datePublishedOf(html),
+    language: html.match(/<html\b[^>]*\blang=["']([a-z]{2,3})(?:-[^"']+)?["']/i)?.[1] || "en",
     placeholder: /<h1\b[^>]*>\s*Coming Soon\s*<\/h1>/i.test(html),
     image: metaContent(html, "property", "og:image"),
     modifiedArticle: dateModifiedOf(html),
@@ -101,7 +102,7 @@ const pages = findHtmlPages().map(file => {
     modifiedDate: modified.slice(0, 10),
     newsEligible: (() => {
       const pathName = file.replace(/\\/g, "/").replace(/(?:index)?\.html$/, "").replace(/\/$/, "");
-      return pathName.startsWith("news/") && /"@type"\s*:\s*(?:"(?:Analysis)?NewsArticle"|\[[^\]]*"(?:Analysis)?NewsArticle")/i.test(html);
+      return pathName.startsWith("news/") && /"@type"\s*:\s*(?:"(?:Analysis|Opinion)?NewsArticle"|\[[^\]]*"(?:Analysis|Opinion)?NewsArticle")/i.test(html);
     })()
   };
 }).sort((a,b) => a.url.localeCompare(b.url));
@@ -182,7 +183,7 @@ const freshNewsPages = allNewsPages
   .filter(p => isRecentPublication(p.published, discoveryTime.getTime()))
   .slice(0, 1000);
 const newsPages = freshNewsPages;
-fs.writeFileSync("news-sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n${newsPages.map(p => `  <url><loc>${escapeXml(p.url)}</loc><news:news><news:publication><news:name>thenitishkr</news:name><news:language>en</news:language></news:publication><news:publication_date>${escapeXml(p.published)}</news:publication_date><news:title>${escapeXml(p.newsTitle || p.title)}</news:title></news:news></url>`).join("\n")}\n</urlset>\n`);
+fs.writeFileSync("news-sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n${newsPages.map(p => `  <url><loc>${escapeXml(p.url)}</loc><news:news><news:publication><news:name>thenitishkr</news:name><news:language>${escapeXml(p.language)}</news:language></news:publication><news:publication_date>${escapeXml(p.published)}</news:publication_date><news:title>${escapeXml(p.newsTitle || p.title)}</news:title></news:news></url>`).join("\n")}\n</urlset>\n`);
 if (fs.existsSync("robots.txt")) {
   let robots = read("robots.txt")
     .replace(/(?:\r?\n)?Sitemap: https:\/\/thenitishkr\.in\/news-sitemap\.xml\s*/g, "\n")
