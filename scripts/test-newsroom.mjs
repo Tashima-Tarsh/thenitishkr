@@ -7,7 +7,7 @@ import {auditArticle,renderArticle,parseRecord,validateArticle,newsletter} from 
 import {buildNewsroom} from './build-newsroom-index.mjs';
 import {onRequest} from '../functions/api/newsroom.js';
 import {onRequest as page} from '../functions/[[path]].js';
-import {createSession,authenticated,credentialsValid} from './newsroom-auth.mjs';
+import {createSession,authenticated,credentialsValid,parseClerkPublishableKey,verifyClerkToken} from './newsroom-auth.mjs';
 const base={slug:'verified-report',title:'Example of a verified public-interest report',description:'This is a sample description for the newsroom tests, with an identifiable subject and evidence.',body:'This is an editorial test article, not actual news. All statements are placeholders used to test static rendering.\n\n## What the record shows\nAn example of a sourced paragraph. <script>alert(1)</script>',lang:'en-IN',type:'NewsArticle',sources:[{title:'Example source',url:'https://example.org/report'}],image:'',alt:'',translation:''};
 const date='2026-12-23T00:00:00Z';
 test('validated original article, safe HTML, one title, actual dates, and newsletter URL',()=>{
@@ -73,6 +73,10 @@ test('private editor fails closed; credential login, signed session, logout and 
   assert.equal((await navPost('null','cross-site')).status,403);
   assert.equal((await navPost('https://foreign.example.org','same-origin')).status,403);
   assert.equal((await navPost(null,'cross-site')).status,403);
+  const refererPost=(referer,originValue,site)=>page({request:new Request(origin+'/newsroom-admin/',{method:'POST',headers:{...(originValue?{origin:originValue}:{}),...(site?{'sec-fetch-site':site}:{}),...(referer?{referer}:{}),'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({username:'thenitishkr',password:admin,action:'login'})}),env,next});
+  assert.equal((await refererPost(origin+'/newsroom-admin/',null,null)).status,303);
+  assert.equal((await refererPost('https://foreign.example.org/newsroom-admin/',null,null)).status,403);
+  assert.equal((await refererPost(origin+'/newsroom-admin/',null,'cross-site')).status,403);
   const login=await post(admin);assert.equal(login.status,303);
   const cookie=login.headers.get('set-cookie');assert.match(cookie,/Secure; HttpOnly; SameSite=Strict/);
   assert.equal(await (await get('/newsroom-admin/',cookie.split(';')[0])).text(),'PRIVATE_EDITOR');
@@ -93,4 +97,45 @@ test('preview is authenticated, private, rendered without tracking or published 
   assert.equal(parseRecord(html),null);
   assert.equal((await onRequest({request:req({action:'preview',article:base},'bad'),env:config})).status,401);
   assert.equal((await onRequest({request:req({action:'publish',article:base,confirm:true}),env:config})).status,503);
+});
+
+test('Clerk RS256 JWT verification enforces issuer, expiry, signature, verified email and allowlist',async()=>{
+  const fapi='clerk.thenitishkr.in';
+  const pk='pk_live_'+Buffer.from(fapi+'$').toString('base64').replace(/=+$/,'');
+  assert.equal(parseClerkPublishableKey(pk),fapi);
+  assert.equal(parseClerkPublishableKey('invalid'),null);
+  const {publicKey,privateKey}=await crypto.subtle.generateKey({name:'RSASSA-PKCS1-v1_5',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['sign','verify']);
+  const jwk={...(await crypto.subtle.exportKey('jwk',publicKey)),kid:'test-key-1',alg:'RS256',use:'sig'};
+  const jwks={keys:[jwk]};
+  const b64u=buf=>Buffer.from(buf).toString('base64').replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  const signJwt=async(claims,headerOverrides={})=>{
+    const header=b64u(JSON.stringify({alg:'RS256',typ:'JWT',kid:'test-key-1',...headerOverrides}));
+    const payload=b64u(JSON.stringify(claims));
+    const sig=await crypto.subtle.sign('RSASSA-PKCS1-v1_5',privateKey,new TextEncoder().encode(`${header}.${payload}`));
+    return `${header}.${payload}.${b64u(sig)}`;
+  };
+  const nowSec=Math.floor(Date.now()/1000);
+  const clerkEnv={NEWSROOM_SESSION_SECRET:env.NEWSROOM_SESSION_SECRET,CLERK_PUBLISHABLE_KEY:pk,NEWSROOM_ALLOWED_EMAIL:'editor@thenitishkr.in'};
+  const valid=await signJwt({iss:`https://${fapi}`,sub:'user_123',azp:origin,exp:nowSec+300,nbf:nowSec-10,email:'editor@thenitishkr.in',email_verified:true});
+  assert.equal((await verifyClerkToken(valid,clerkEnv,{jwks})).ok,true);
+  const wrongEmail=await signJwt({iss:`https://${fapi}`,sub:'user_456',azp:origin,exp:nowSec+300,email:'intruder@example.com',email_verified:true});
+  assert.equal((await verifyClerkToken(wrongEmail,clerkEnv,{jwks})).ok,false);
+  const unverified=await signJwt({iss:`https://${fapi}`,sub:'user_123',azp:origin,exp:nowSec+300,email:'editor@thenitishkr.in',email_verified:false});
+  assert.equal((await verifyClerkToken(unverified,clerkEnv,{jwks})).ok,false);
+  const expired=await signJwt({iss:`https://${fapi}`,sub:'user_123',azp:origin,exp:nowSec-120,email:'editor@thenitishkr.in',email_verified:true});
+  assert.equal((await verifyClerkToken(expired,clerkEnv,{jwks})).ok,false);
+  const wrongIssuer=await signJwt({iss:'https://evil.example',sub:'user_123',azp:origin,exp:nowSec+300,email:'editor@thenitishkr.in',email_verified:true});
+  assert.equal((await verifyClerkToken(wrongIssuer,clerkEnv,{jwks})).ok,false);
+  const wrongAzp=await signJwt({iss:`https://${fapi}`,sub:'user_123',azp:'https://evil.example',exp:nowSec+300,email:'editor@thenitishkr.in',email_verified:true});
+  assert.equal((await verifyClerkToken(wrongAzp,clerkEnv,{jwks})).ok,false);
+  const tampered=valid.slice(0,-4)+'AAAA';
+  assert.equal((await verifyClerkToken(tampered,clerkEnv,{jwks})).ok,false);
+  // Check login page renders Clerk container and CSP allows Clerk Frontend API origin
+  const loginRes=await page({request:new Request(origin+'/newsroom-admin/'),env:clerkEnv,next:()=>new Response('PRIVATE_EDITOR')});
+  assert.match(loginRes.headers.get('content-security-policy'),new RegExp(`https://${fapi.replace(/\./g,'\\.')}`));
+  const loginHtml=await loginRes.text();
+  assert.match(loginHtml,/id="clerk-auth-root"/);
+  assert.match(loginHtml,/data-clerk-fapi="clerk\.thenitishkr\.in"/);
+  assert.match(loginHtml,/clerk-login\.js/);
+  assert.equal((await page({request:new Request(origin+'/newsroom-admin/login-bg.jpg'),env:clerkEnv,next:()=>new Response('IMG')})).status,200);
 });
