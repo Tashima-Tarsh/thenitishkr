@@ -22,7 +22,7 @@ export function buildNewsroom(root) {
   if(!records.length)return 0;
   const cards=records.sort((a,b)=>Date.parse(b.published)-Date.parse(a.published)).map(r=>{
     const url=`/news/${r.slug}/`;
-    return `<article class="news-record-card"><div class="news-record-body"><div class="news-record-meta"><span>THENITISHKR</span><time datetime="${escape(r.published)}">${escape(r.published.slice(0,10))}</time></div><h2><a href="${url}">${escape(r.title)}</a></h2><p>${escape(r.description)}</p><a class="record-link" href="${url}">${r.lang==='hi-IN'?'पूरा लेख पढ़ें':'Read the article'}</a></div></article>`;
+    return `<article class="news-record-card">${r.image?`<a class="news-record-image" href="${url}"><img src="${escape(r.image)}" alt="${escape(r.alt)}" width="${r.imageWidth}" height="${r.imageHeight}" loading="lazy" decoding="async"></a>`: ''}<div class="news-record-body"><div class="news-record-meta"><span>THENITISHKR</span><time datetime="${escape(r.published)}">${escape(r.published.slice(0,10))}</time></div><h2><a href="${url}">${escape(r.title)}</a></h2><p>${escape(r.description)}</p><a class="record-link" href="${url}">${r.lang==='hi-IN'?'पूरा लेख पढ़ें':'Read the article'}</a></div></article>`;
   }).join('\n');
   const index=path.join(news,'index.html');const html=fs.readFileSync(index,'utf8');
   const marker='<!-- newsroom-native-articles -->';if(!html.includes(marker))throw Error('Newsroom index marker missing');

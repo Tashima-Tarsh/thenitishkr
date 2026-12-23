@@ -1,3 +1,5 @@
+import { onRequest as newsroomPage } from '../scripts/newsroom-page.mjs';
+
 const GONE_HTML = `<!doctype html>
 <html lang="en-IN">
 <head>
@@ -55,6 +57,11 @@ export async function onRequest(context) {
     return Response.redirect(url.toString(), 301);
   }
 
+  let decodedPath;
+  try { decodedPath = decodeURIComponent(path).toLowerCase(); }
+  catch { return new Response("Bad request", {status: 400}); }
+  if (/^\/newsroom-admin(?:\/|$)/.test(decodedPath.replace(/\/+/g, "/"))) return newsroomPage(context);
+
   if (GONE_PATHS.has(path)) {
     return new Response(GONE_HTML, {
       status: 410,
@@ -88,3 +95,4 @@ export async function onRequest(context) {
 
   return context.next();
 }
+
