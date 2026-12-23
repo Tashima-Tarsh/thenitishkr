@@ -1,8 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
-const source = await readFile(new URL("../functions/[[path]].js", import.meta.url), "utf8");
-const { onRequest } = await import("data:text/javascript;base64," + Buffer.from(source).toString("base64"));
+import { onRequest } from "../functions/[[path]].js";
 test("news sitemap expires old and future entries without redeployment", async () => {
   const now = Date.now();
   const entry = (name, date) => `<url><loc>https://thenitishkr.in/news/${name}/</loc><news:news><news:publication_date>${new Date(date).toISOString()}</news:publication_date></news:news></url>`;
