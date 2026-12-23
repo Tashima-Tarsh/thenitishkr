@@ -383,11 +383,37 @@ export function renderArticle(input, now, previous = null, { preview = false } =
   <meta name="twitter:description" content="${escape(a.description)}">
   <meta name="twitter:image" content="${escape(image)}">
   <meta name="twitter:image:alt" content="${escape(imageAlt)}">
+  <style>
+    .reading-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:99;background:linear-gradient(90deg,#c98f3f,#f0c678,#1d4878);transform-origin:0 50%;transform:scaleX(0)}
+    @supports (animation-timeline:scroll()){.reading-progress{animation:rp linear both;animation-timeline:scroll()}}
+    @keyframes rp{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+    .article-hero-band{background:radial-gradient(640px 260px at 85% 15%,rgba(229,178,98,.24),transparent 62%),linear-gradient(135deg,#0d1b2f 0%,#163456 58%,#1c426a 100%);color:#fff;padding:42px 24px 36px;border-bottom:3px solid #c98f3f}
+    .article-hero-inner{max-width:820px;margin:auto}
+    .article-hero-band .eyebrow{color:#f0c678!important;letter-spacing:.18em;font-weight:700;font-size:.74rem;text-transform:uppercase;margin:0 0 10px}
+    .article-hero-band h1{color:#fff!important;margin:0 0 14px;font-size:clamp(2rem,4.5vw,3.1rem)!important;line-height:1.12}
+    .article-hero-band .lead{color:rgba(241,245,249,.88)!important;font-size:1.12rem;line-height:1.58;margin:0 0 18px}
+    .article-hero-band .article-byline{color:rgba(226,232,240,.84);font-size:.9rem;margin:0 0 18px}
+    .article-hero-band .article-byline a{color:#f3cd86;text-decoration:none}
+    .article-share{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+    .article-hero-band .article-share .button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:8px 16px;font-size:.82rem;text-decoration:none}
+    .article-hero-band .article-share .button:hover{background:rgba(240,198,120,.24);border-color:#f0c678}
+    .article-quick-answer{margin:24px 0;padding:20px 22px;border-radius:12px;border:1px solid rgba(201,143,63,.42);background:linear-gradient(135deg,#fffaf0 0%,#f5f0e6 100%);box-shadow:0 8px 24px rgba(13,27,46,.06)}
+    .article-takeaways{margin:24px 0;padding:20px 22px;border-radius:12px;border-left:4px solid #c98f3f;background:linear-gradient(135deg,#f8fafc 0%,#eef3f8 100%)}
+    .article-takeaways h2{margin:0 0 10px;font-size:1.3rem!important}
+    .editorial-quote{margin:24px 0;padding:18px 22px;border-left:4px solid #c98f3f;background:linear-gradient(135deg,#fffaf0 0%,#ffffff 100%);font:italic 1.15rem/1.6 Georgia,serif;color:#142033;border-radius:0 10px 10px 0}
+    .article-update-note{margin:22px 0;padding:14px 18px;border-radius:8px;background:#fff3df;border:1px solid #ebc893;font-size:.92rem}
+    .article-faq details{padding:14px 16px;margin:10px 0;border:1px solid #dce3eb;border-radius:10px;background:#fff}
+    .article-faq summary{font-weight:700;cursor:pointer}
+    .article-body > p:first-of-type::first-letter{float:left;font:700 3.2rem/0.86 Georgia,serif;padding:4px 10px 0 0;color:#132f50}
+    .article-related{margin:28px 0;padding:20px;border-radius:12px;border:1px solid #e2ddd2;background:linear-gradient(135deg,#faf8f4 0%,#f2efe9 100%)}
+    .article-tags span{display:inline-block;margin:0 6px 6px 0;padding:4px 10px;border-radius:999px;background:#eef3f8;color:#153a5a;font-size:.8rem;font-weight:600}
+  </style>
   ${preview ? '' : `<script async src="https://www.googletagmanager.com/gtag/js?id=G-YJ314E1YHG"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});gtag('set','ads_data_redaction',true);gtag('js',new Date());gtag('config','G-YJ314E1YHG',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
   <script type="application/ld+json">${json(schema)}</script>
   <script type="application/json" id="${MARKER}">${json(record)}</script>`}
 </head>
 <body>
+  <div class="reading-progress" aria-hidden="true"></div>
   <header class="site-header">
     <nav class="nav" aria-label="Primary navigation">
       <a class="brand" href="/">THENITISHKR<span>INDIA | RESEARCH - EVIDENCE - INTELLIGENCE</span></a>
@@ -407,21 +433,27 @@ export function renderArticle(input, now, previous = null, { preview = false } =
       <span aria-current="page">${escape(a.section)}</span>
     </div>
   </nav>
-  <main id="main-content" class="section">
-    <article class="editorial-article" style="max-width:820px;margin:auto;padding:24px 0">
-      <p class="eyebrow">${escape(a.section)} · ${isHindi ? 'जनहित रिपोर्ट' : 'Public-interest reporting'}</p>
-      <h1>${escape(a.title)}</h1>
-      <p class="lead">${escape(a.description)}</p>
-      <p class="article-byline">
-        <a href="/about/"><strong>Nitish Kumar</strong></a> ·
-        ${preview ? '<span>Unpublished preview</span>' : `<time datetime="${published}">${published.slice(0, 10)}</time>`}${published !== date ? ` · Updated <time datetime="${date}">${date.slice(0, 10)}</time>` : ''} ·
-        <span>${readMins} min read</span>
-      </p>
-      ${shareBar('Share this article')}
-      ${a.image ? `<figure style="margin:24px 0"><img src="${escape(a.image)}" alt="${escape(a.alt)}" width="${a.imageWidth}" height="${a.imageHeight}" loading="eager" fetchpriority="high" style="width:100%;height:auto;border-radius:4px"><figcaption>${escape(a.alt)}</figcaption></figure>` : ''}
+  <main id="main-content">
+    <section class="article-hero-band">
+      <div class="article-hero-inner">
+        <p class="eyebrow">${escape(a.section)} · ${isHindi ? 'जनहित रिपोर्ट' : 'Public-interest reporting'}</p>
+        <h1>${escape(a.title)}</h1>
+        <p class="lead">${escape(a.description)}</p>
+        <p class="article-byline">
+          <a href="/about/"><strong>Nitish Kumar</strong></a> ·
+          ${preview ? '<span>Unpublished preview</span>' : `<time datetime="${published}">${published.slice(0, 10)}</time>`}${published !== date ? ` · Updated <time datetime="${date}">${date.slice(0, 10)}</time>` : ''} ·
+          <span>${readMins} min read</span>
+        </p>
+        ${shareBar('Share this article')}
+      </div>
+    </section>
+    <article class="editorial-article section" style="max-width:820px;margin:auto;padding:28px 24px">
+      ${a.image ? `<figure style="margin:0 0 28px"><img src="${escape(a.image)}" alt="${escape(a.alt)}" width="${a.imageWidth}" height="${a.imageHeight}" loading="eager" fetchpriority="high" style="width:100%;height:auto;border-radius:10px;box-shadow:0 14px 36px rgba(13,27,46,.12)"><figcaption>${escape(a.alt)}</figcaption></figure>` : ''}
       ${quickAnswerBlock}
       ${takeawaysBlock}
-      ${bodyHTML(a.body)}
+      <div class="article-body">
+        ${bodyHTML(a.body)}
+      </div>
       ${updateBlock}
       ${faqBlock}
       <h2>${isHindi ? 'स्रोत और संदर्भ' : 'Sources and references'}</h2>
