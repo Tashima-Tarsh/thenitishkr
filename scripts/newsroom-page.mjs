@@ -62,39 +62,44 @@ function jsonReply(data, status = 200, extraHeaders = {}) {
 
 function login(message = '', status = 200, env = {}) {
   const useClerk = clerkConfigured(env);
-  const usePassword = passwordConfigured(env);
   const fapi = useClerk ? parseClerkPublishableKey(env.CLERK_PUBLISHABLE_KEY) : null;
-  const clerkBlock = useClerk
-    ? `<div id="clerk-auth-root" class="clerk-auth-root" data-clerk-pk="${escape(env.CLERK_PUBLISHABLE_KEY.trim())}" data-clerk-fapi="${escape(fapi)}">
-        <div id="clerk-sign-in" class="clerk-sign-in-mount"><p class="clerk-loading">Loading secure sign-in…</p></div>
-        <p id="clerk-status" class="login-message" role="status" aria-live="polite" hidden></p>
-      </div>`
-    : '';
 
-  const passwordFormMarkup = `<form method="post" action="/newsroom-admin/" class="login-form">
-    <input type="hidden" name="action" value="login">
-    <label for="login-username">Login ID
-      <input id="login-username" name="username" autocomplete="username" value="${USERNAME}" required maxlength="80">
-    </label>
-    <label for="login-password">Password
-      <span class="password-input-wrap">
-        <input id="login-password" type="password" name="password" autocomplete="current-password" required minlength="12" maxlength="512">
-        <button type="button" class="toggle-password" data-toggle-password aria-label="Show password" aria-pressed="false">Show</button>
-      </span>
-    </label>
-    <button type="submit">Sign in</button>
-  </form>`;
-
-  const passwordSection = usePassword
-    ? useClerk
-      ? `<details class="password-fallback">
-          <summary>Or sign in with administrator password</summary>
-          ${passwordFormMarkup}
-        </details>`
-      : passwordFormMarkup
-    : !useClerk
-      ? passwordFormMarkup
-      : '';
+  const mainContent = useClerk
+    ? `<main id="main-content" class="login-canvas-shell" aria-label="Editorial sign-in">
+        <div class="login-canvas-intro">
+          <p class="login-eyebrow">PRIVATE EDITORIAL WORKSPACE</p>
+        </div>
+        ${message ? `<p role="status" class="login-glass-message">${escape(message)}</p>` : ''}
+        <div id="clerk-auth-root" class="clerk-canvas-root" data-clerk-pk="${escape(env.CLERK_PUBLISHABLE_KEY.trim())}" data-clerk-fapi="${escape(fapi)}">
+          <div id="clerk-sign-in" class="clerk-canvas-mount">
+            <p class="clerk-glass-loading">Preparing secure sign-in…</p>
+          </div>
+          <p id="clerk-status" class="login-glass-message" role="status" aria-live="polite" hidden></p>
+        </div>
+        <p class="login-canvas-footer"><a href="/news/">← Back to public news</a></p>
+      </main>`
+    : `<main id="main-content" class="login-shell">
+        <section class="panel login-card" aria-labelledby="login-heading">
+          <p class="eyebrow">PRIVATE EDITORIAL WORKSPACE</p>
+          <h1 id="login-heading">Sign in</h1>
+          <p class="login-subtitle">Only authorized editors can write, preview, or publish articles in the THENITISHKR newsroom.</p>
+          ${message ? `<p role="status" class="login-message">${escape(message)}</p>` : ''}
+          <form method="post" action="/newsroom-admin/" class="login-form">
+            <input type="hidden" name="action" value="login">
+            <label for="login-username">Login ID
+              <input id="login-username" name="username" autocomplete="username" value="${USERNAME}" required maxlength="80">
+            </label>
+            <label for="login-password">Password
+              <span class="password-input-wrap">
+                <input id="login-password" type="password" name="password" autocomplete="current-password" required minlength="12" maxlength="512">
+                <button type="button" class="toggle-password" data-toggle-password aria-label="Show password" aria-pressed="false">Show</button>
+              </span>
+            </label>
+            <button type="submit">Sign in</button>
+          </form>
+          <p class="login-footer-link"><a href="/news/">← Back to public news</a></p>
+        </section>
+      </main>`;
 
   return new Response(
     `<!doctype html>
@@ -104,10 +109,10 @@ function login(message = '', status = 200, env = {}) {
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>THENITISHKR | Editorial sign-in</title>
-  <link rel="stylesheet" href="/newsroom-admin/admin.css">
-  <script src="/newsroom-admin/clerk-login.js" defer></script>
+  <link rel="stylesheet" href="/newsroom-admin/admin.css?v=20261224-glass">
+  <script src="/newsroom-admin/clerk-login.js?v=20261224-glass" defer></script>
 </head>
-<body class="login-page">
+<body class="login-page${useClerk ? ' login-page--glass' : ''}">
   <div class="login-backdrop" aria-hidden="true"></div>
   <header class="login-header">
     <div class="admin-shell header-row">
@@ -118,17 +123,7 @@ function login(message = '', status = 200, env = {}) {
       <a class="login-header-link" href="/news/">Public news</a>
     </div>
   </header>
-  <main id="main-content" class="login-shell">
-    <section class="panel login-card" aria-labelledby="login-heading">
-      <p class="eyebrow">PRIVATE EDITORIAL WORKSPACE</p>
-      <h1 id="login-heading">Sign in</h1>
-      <p class="login-subtitle">Only authorized editors can write, preview, or publish articles in the THENITISHKR newsroom.</p>
-      ${message ? `<p role="status" class="login-message">${escape(message)}</p>` : ''}
-      ${clerkBlock}
-      ${passwordSection}
-      <p class="login-footer-link"><a href="/news/">← Back to public news</a></p>
-    </section>
-  </main>
+  ${mainContent}
 </body>
 </html>`,
     { status, headers: loginHeaders(env) }
@@ -228,7 +223,11 @@ export async function onRequest(context) {
     return jsonReply({ ok: true, redirect: '/newsroom-admin/' }, 200, { 'set-cookie': cookie });
   }
 
-  if (action !== 'login' || !await credentialsValid(data.get('username'), data.get('password'), env)) {
+  if (clerkConfigured(env)) {
+    return login('Password sign-in is disabled. Please sign in with Clerk.', 403, env);
+  }
+
+  if (action !== 'login' || !passwordConfigured(env) || !await credentialsValid(data.get('username'), data.get('password'), env)) {
     return login('Incorrect login ID or password.', 401, env);
   }
 
