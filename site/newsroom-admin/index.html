@@ -1,7 +1,199 @@
 <!doctype html>
-<html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>THENITISHKR | Newsroom</title><meta name="description" content="Private editorial workspace for THENITISHKR."><link rel="canonical" href="https://thenitishkr.in/newsroom-admin/"><link rel="stylesheet" href="/styles/site.css"><link rel="stylesheet" href="/newsroom-admin/admin.css"><script src="/newsroom-admin/app.js" defer></script></head>
-<body><header><div class="admin-shell header-row"><div><a href="/news/" class="brand">THENITISHKR</a><span class="caption">NEWSROOM</span></div><div class="header-actions"><a href="/news/">View public newsroom</a><form method="post" action="/newsroom-admin/"><input type="hidden" name="action" value="logout"><button class="signout" type="submit">Sign out</button></form></div></div></header>
-<main class="admin-shell" id="main-content"><div class="top"><div><p class="eyebrow">EDITORIAL WORKSPACE</p><h1>Article studio</h1><p>Write original reporting, review search metadata, and release it to your website.</p></div><span id="state" role="status">Draft · not published</span></div>
-<form id="story" autocomplete="off"><div class="layout"><section class="panel editor" aria-label="Article content"><label>Headline<input id="title" required maxlength="180" placeholder="A clear, descriptive headline"></label><div class="two"><label>URL slug<input id="slug" required maxlength="100" pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="your-story-slug"></label><label>Language<select id="lang"><option value="en-IN">English (India)</option><option value="hi-IN">हिन्दी (भारत)</option></select></label></div><div class="two"><label>Article type<select id="type"><option value="NewsArticle">News / Investigation</option><option value="AnalysisNewsArticle">Analysis</option><option value="OpinionNewsArticle">Opinion</option></select></label><label>Translation slug (optional)<input id="translation" maxlength="100" placeholder="Existing translated article"></label></div><label>SEO title (optional if headline fits)<input id="seoTitle" maxlength="60" placeholder="Search title, up to 60 characters"></label><label>Search summary<textarea id="description" required maxlength="160" rows="3" placeholder="What does this article establish, and why does it matter?"></textarea></label><label>Article<textarea id="body" rows="17" required maxlength="80000" placeholder="Write here. Use ## and ### for section headings. Separate paragraphs with a blank line."></textarea></label><div class="two"><label>Cover image HTTPS URL (optional)<input id="image" type="url"></label><label>Image alt text<input id="alt" maxlength="250"></label></div><div class="two"><label>Cover width (pixels)<input id="imageWidth" type="number" min="1" max="10000"></label><label>Cover height (pixels)<input id="imageHeight" type="number" min="1" max="10000"></label></div><label>Sources and evidence<textarea id="sources" rows="4" required placeholder="Document title | https://example.org/source (one source per line)"></textarea></label><p class="caption">Include public sources only. Do not enter private records, credentials or personal identifiers in a public article.</p></section>
-<aside class="stack"><section class="panel"><h2>Article preview</h2><button id="articlePreview" type="button">Preview full article</button><p class="caption">Review the article in the public-site layout before publishing.</p><h2>Search preview</h2><div class="search-preview"><span>thenitishkr.in › news</span><p id="previewTitle">Your article title</p><p id="previewDescription">Your article summary</p></div><div id="checks" aria-live="polite"></div><p class="caption">Checks are editorial guidance, not Google ranking or AI citation predictions.</p><button type="button" id="audit" class="secondary">Run editorial checks</button></section><section class="panel"><h2>Editorial tools</h2><button type="button" id="prompt" class="secondary">Copy AI editorial brief</button><button type="button" id="ai" class="secondary">Request AI suggestions</button><p class="caption">AI suggestions send your article to the optional provider configured by you. No automatic publishing.</p><pre id="aiResult" hidden></pre><button type="button" id="newsletter" class="secondary">Copy Substack newsletter excerpt</button><button type="button" id="download" class="secondary">Download draft</button><label class="file-label">Restore draft<input id="upload" type="file" accept="application/json,.json"></label></section><section class="panel"><h2>Release</h2><button id="load" type="button" class="secondary">Load article by slug</button><label class="confirm"><input type="checkbox" id="confirmed"> I verified the sources, public-safe content, and title. Publish this version publicly.</label><button id="publish" type="submit">Publish article</button><p class="caption">Creates an authorized GitHub commit. Your existing production pipeline will validate, deploy and notify discovery services.</p><p id="message" role="status" aria-live="polite"></p></section></aside></div></form>
-</main><dialog id="articleDialog" class="article-dialog"><div class="dialog-bar"><div><strong>Private article preview</strong><span class="caption">Not published · not indexed</span></div><button id="closePreview" type="button">Close preview</button></div><iframe id="articleFrame" title="Preview of public article layout" sandbox="" referrerpolicy="no-referrer"></iframe></dialog></body></html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>THENITISHKR | Newsroom</title>
+  <meta name="description" content="Private editorial workspace for THENITISHKR.">
+  <link rel="canonical" href="https://thenitishkr.in/newsroom-admin/">
+  <link rel="stylesheet" href="/styles/site.css">
+  <link rel="stylesheet" href="/newsroom-admin/admin.css?v=20261224-studio">
+  <script src="/newsroom-admin/app.js?v=20261224-studio" defer></script>
+</head>
+<body>
+  <header>
+    <div class="admin-shell header-row">
+      <div><a href="/news/" class="brand">THENITISHKR</a><span class="caption">NEWSROOM</span></div>
+      <div class="header-actions">
+        <a href="/news/">View public newsroom</a>
+        <form method="post" action="/newsroom-admin/"><input type="hidden" name="action" value="logout"><button class="signout" type="submit">Sign out</button></form>
+      </div>
+    </div>
+  </header>
+  <main class="admin-shell" id="main-content">
+    <div class="top">
+      <div>
+        <p class="eyebrow">EDITORIAL WORKSPACE</p>
+        <h1>Article studio</h1>
+        <p>Write human-first reporting, optimize for Google Discover &amp; AI answers, and generate your social kit in one click.</p>
+      </div>
+      <div class="status-pills">
+        <span id="wordStats" class="stat-pill">0 words · 1 min read</span>
+        <span id="state" role="status">Draft · not published</span>
+      </div>
+    </div>
+    <div id="restoreBanner" class="restore-banner" hidden>
+      <span>Unsaved local draft found.</span>
+      <div>
+        <button type="button" id="restoreLocal" class="secondary">Restore draft</button>
+        <button type="button" id="discardLocal" class="secondary">Discard</button>
+      </div>
+    </div>
+    <form id="story" autocomplete="off">
+      <div class="layout">
+        <section class="panel editor" aria-label="Article content">
+          <label>Headline <span class="counter" id="titleCount">0/180</span>
+            <input id="title" required maxlength="180" placeholder="Direct, human headline with a clear fact or conflict">
+          </label>
+          <div class="two">
+            <label>URL slug <span class="counter">auto-generated</span>
+              <input id="slug" required maxlength="100" pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="your-story-slug">
+            </label>
+            <label>Language
+              <select id="lang">
+                <option value="en-IN">English (India)</option>
+                <option value="hi-IN">हिन्दी (भारत)</option>
+              </select>
+            </label>
+          </div>
+          <div class="three">
+            <label>Article type
+              <select id="type">
+                <option value="NewsArticle">News / Investigation</option>
+                <option value="AnalysisNewsArticle">Analysis</option>
+                <option value="OpinionNewsArticle">Opinion</option>
+              </select>
+            </label>
+            <label>Section
+              <select id="section">
+                <option value="Investigation">Investigation</option>
+                <option value="Governance">Governance</option>
+                <option value="Digital Rights">Digital Rights</option>
+                <option value="DISHA">DISHA</option>
+                <option value="Court Record">Court Record</option>
+                <option value="Analysis">Analysis</option>
+                <option value="Opinion">Opinion</option>
+              </select>
+            </label>
+            <label>Translation slug (optional)
+              <input id="translation" maxlength="100" placeholder="hindi-or-english-slug">
+            </label>
+          </div>
+          <label>SEO title (optional if headline fits) <span class="counter" id="seoTitleCount">0/60</span>
+            <input id="seoTitle" maxlength="60" placeholder="Search &amp; Discover title, 30–60 characters">
+          </label>
+          <label>Search summary / dek <span class="counter" id="descCount">0/160</span>
+            <textarea id="description" required maxlength="160" rows="2" placeholder="One sharp sentence stating what happened and why it matters."></textarea>
+          </label>
+          <label>Tags (comma-separated, up to 8)
+            <input id="tags" placeholder="CERT-In, Aadhaar, Digital Arrest, Supreme Court">
+          </label>
+
+          <fieldset class="aeo-box">
+            <legend>AEO &amp; Discover summary (optional, strongly recommended)</legend>
+            <label>In brief / Quick answer (40–60 words for AI Overviews &amp; voice) <span class="counter" id="quickCount">0/420</span>
+              <textarea id="quickAnswer" maxlength="420" rows="2" placeholder="Direct factual answer a reader or AI search engine can quote verbatim."></textarea>
+            </label>
+            <label>Key takeaways (one bullet per line, up to 6)
+              <textarea id="takeaways" rows="3" placeholder="Fact or filing 1&#10;Fact or number 2&#10;What remains unanswered"></textarea>
+            </label>
+            <label>Reader FAQs (Question | Answer, one per line, enables FAQPage schema)
+              <textarea id="faqs" rows="3" placeholder="What happened? | Direct 1–2 sentence factual answer.&#10;Which record backs this? | Cite the exact filing or RTI reference."></textarea>
+            </label>
+          </fieldset>
+
+          <div class="editor-head">
+            <label for="body">Article body</label>
+            <div class="md-toolbar" role="toolbar" aria-label="Formatting">
+              <button type="button" data-md="h2" title="Section heading">H2</button>
+              <button type="button" data-md="h3" title="Subheading">H3</button>
+              <button type="button" data-md="bold" title="Bold">B</button>
+              <button type="button" data-md="italic" title="Italic">I</button>
+              <button type="button" data-md="link" title="HTTPS link">Link</button>
+              <button type="button" data-md="quote" title="Pull quote">Quote</button>
+              <button type="button" data-md="bullet" title="Bullet list">List</button>
+            </div>
+          </div>
+          <textarea id="body" rows="17" required maxlength="80000" placeholder="Start with the sharpest fact in sentence one. Use ## for sections, ### for sub-sections, **bold**, *italic*, [label](https://...), > pull quotes, and - lists."></textarea>
+
+          <div class="two">
+            <label>Cover image HTTPS URL (≥ 1200px wide for Discover)
+              <input id="image" type="url" placeholder="https://thenitishkr.in/assets/images/news/...">
+            </label>
+            <label>Image alt text (describes what's shown)
+              <input id="alt" maxlength="250">
+            </label>
+          </div>
+          <div class="two">
+            <label>Cover width (pixels)
+              <input id="imageWidth" type="number" min="1" max="10000" placeholder="1600">
+            </label>
+            <label>Cover height (pixels)
+              <input id="imageHeight" type="number" min="1" max="10000" placeholder="900">
+            </label>
+          </div>
+          <label>Sources and evidence (one per line: Label | https://...)
+            <textarea id="sources" rows="4" required placeholder="Supreme Court order PDF | https://example.org/order.pdf"></textarea>
+          </label>
+          <label>Update / correction note (optional, shown visibly when updating)
+            <input id="updateNote" maxlength="500" placeholder="Updated on 2026-12-24 to add the ministry reply.">
+          </label>
+          <p class="caption">Include public sources only. Do not enter private records, credentials or personal identifiers.</p>
+        </section>
+
+        <aside class="stack">
+          <section class="panel">
+            <h2>Preview &amp; SEO / AEO audit</h2>
+            <button id="articlePreview" type="button">Preview full article</button>
+            <div class="search-preview">
+              <span>thenitishkr.in › news</span>
+              <p id="previewTitle">Your article title</p>
+              <p id="previewDescription">Your article summary</p>
+            </div>
+            <div id="checks" aria-live="polite"></div>
+            <p class="caption">Checks cover Google Discover, AEO Q&amp;A, links, and AI-tell phrases.</p>
+            <button type="button" id="audit" class="secondary">Run full editorial &amp; SEO checks</button>
+          </section>
+
+          <section class="panel">
+            <h2>Viral distribution kit</h2>
+            <p class="caption">Generated locally from your headline, quick answer, and takeaways.</p>
+            <button type="button" id="copyX" class="secondary">Copy X thread</button>
+            <button type="button" id="copyLinkedIn" class="secondary">Copy LinkedIn post</button>
+            <button type="button" id="copyWhatsApp" class="secondary">Copy WhatsApp summary</button>
+            <button type="button" id="newsletter" class="secondary">Copy Substack excerpt</button>
+          </section>
+
+          <section class="panel">
+            <h2>Editorial tools</h2>
+            <button type="button" id="prompt" class="secondary">Copy AI editorial brief</button>
+            <button type="button" id="ai" class="secondary">Request AI suggestions</button>
+            <pre id="aiResult" hidden></pre>
+            <button type="button" id="download" class="secondary">Download draft JSON</button>
+            <label class="file-label">Restore draft JSON<input id="upload" type="file" accept="application/json,.json"></label>
+          </section>
+
+          <section class="panel">
+            <h2>Release</h2>
+            <button id="listArticles" type="button" class="secondary">Browse published folders</button>
+            <select id="articlePicker" hidden aria-label="Select published article folder"></select>
+            <button id="load" type="button" class="secondary">Load CMS article by slug</button>
+            <label class="confirm"><input type="checkbox" id="confirmed"> I verified the sources, public-safe content, and human tone. Publish this version publicly.</label>
+            <button id="publish" type="submit">Publish article</button>
+            <p class="caption">Creates an authorized GitHub commit. Production CI validates, deploys, and notifies IndexNow.</p>
+            <p id="message" role="status" aria-live="polite"></p>
+          </section>
+        </aside>
+      </div>
+    </form>
+  </main>
+  <dialog id="articleDialog" class="article-dialog">
+    <div class="dialog-bar">
+      <div><strong>Private article preview</strong><span class="caption">Not published · not indexed</span></div>
+      <button id="closePreview" type="button">Close preview</button>
+    </div>
+    <iframe id="articleFrame" title="Preview of public article layout" sandbox="" referrerpolicy="no-referrer"></iframe>
+  </dialog>
+</body>
+</html>

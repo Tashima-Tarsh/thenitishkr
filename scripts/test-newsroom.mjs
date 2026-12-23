@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {auditArticle,renderArticle,parseRecord,validateArticle,newsletter} from './newsroom.mjs';
+import {auditArticle,renderArticle,parseRecord,validateArticle,newsletter,bodyHTML,socialKit} from './newsroom.mjs';
 import {buildNewsroom} from './build-newsroom-index.mjs';
 import {onRequest} from '../functions/api/newsroom.js';
 import {onRequest as page} from '../functions/[[path]].js';
@@ -141,4 +141,47 @@ test('Clerk RS256 JWT verification enforces issuer, expiry, signature, verified 
   const blockedPw=await page({request:new Request(origin+'/newsroom-admin/',{method:'POST',headers:{origin,'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({username:'thenitishkr',password:admin,action:'login'})}),env:{...clerkEnv,NEWSROOM_ADMIN_TOKEN:admin},next:()=>new Response('PRIVATE_EDITOR')});
   assert.equal(blockedPw.status,403);
   assert.equal((await page({request:new Request(origin+'/newsroom-admin/login-bg.jpg'),env:clerkEnv,next:()=>new Response('IMG')})).status,200);
+});
+
+test('Article Studio Pro renders safe Markdown, AEO boxes, full Discover/OG/JSON-LD, social kit and human-voice checks',()=>{
+  const rich={
+    ...base,
+    section:'Investigation',
+    tags:['CERT-In','Data Privacy'],
+    quickAnswer:'India has no public citizen-notification audit for the breaches recorded between 2012 and 2026.',
+    takeaways:['Seven documented episodes span 2012–2026','Primary filing linked directly','CERT-In response remains unanswered'],
+    faqs:[{question:'What does the filing ask?',answer:'It asks for a public audit and citizen notice.'},{question:'Which court is cited?',answer:'Supreme Court of India, W.P.(Crl.) No. 163/2026.'}],
+    updateNote:'Added official docket reference on 2026-12-24.',
+    body:'First fact in **bold** with *emphasis* and [official record](https://example.org/doc) and [bad](javascript:alert(1)).\n\n## Key record\n\n- Point one\n- Point two\n\n> Quoted from the order.\n\n### Detail\n\nThis paragraph is normal prose with <script>alert(1)</script> safely escaped.',
+  };
+  const html=renderArticle(rich,date);
+  assert.match(html,/<strong>bold<\/strong>/);
+  assert.match(html,/<em>emphasis<\/em>/);
+  assert.match(html,/<a href="https:\/\/example\.org\/doc" target="_blank" rel="noopener noreferrer">official record<\/a>/);
+  assert.doesNotMatch(html,/href="javascript:/);
+  assert.doesNotMatch(html,/<script>alert\(1\)<\/script>/);
+  assert.match(html,/<ul>\s*<li>Point one<\/li>/);
+  assert.match(html,/<blockquote class="editorial-quote">/);
+  assert.match(html,/<h3>Detail<\/h3>/);
+  assert.match(html,/property="og:image:alt"/);
+  assert.match(html,/name="twitter:image:alt"/);
+  assert.match(html,/property="article:section" content="Investigation"/);
+  assert.match(html,/property="article:tag" content="CERT-In"/);
+  assert.match(html,/"BreadcrumbList"/);
+  assert.match(html,/"FAQPage"/);
+  assert.match(html,/"SpeakableSpecification"/);
+  assert.match(html,/thenitishkr-logo\.png/);
+  assert.match(html,/article-quick-answer/);
+  assert.match(html,/article-takeaways/);
+  assert.match(html,/article-update-note/);
+  assert.match(html,/api\.whatsapp\.com\/send/);
+  assert.match(html,/article-author-box/);
+  const kit=socialKit(rich);
+  assert.match(kit.xThread,/1\/ /);
+  assert.match(kit.whatsapp,/\*/);
+  assert.match(kit.linkedin,/Key findings:/);
+  const sloppy=auditArticle({...rich,body:'This page explains a robust, seamless, holistic framework designed to delve into records. '.repeat(6)});
+  const voiceCheck=sloppy.find(c=>/Human voice check/i.test(c.label));
+  assert.equal(voiceCheck.ok,false);
+  assert.match(bodyHTML('1. First\n2. Second'),/<ol>/);
 });
