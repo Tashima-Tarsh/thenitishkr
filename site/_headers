@@ -113,3 +113,11 @@
 /e927842198f34a79921fdd3bf7239093.txt
   Content-Type: text/plain; charset=utf-8
   Cache-Control: no-cache
+
+# Editorial UI and write API must never be indexed or cached.
+/newsroom-admin/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+/api/newsroom
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store

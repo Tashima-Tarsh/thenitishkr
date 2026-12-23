@@ -246,7 +246,7 @@ function updateFile(file) {
 
   const hasHarness = /<script\s+id=["']entity-consolidation-schema["'][\s\S]*?<\/script>/i.test(html);
   const hasPageSpecificArticleSchema =
-    /"@type"\s*:\s*(?:"(?:NewsArticle|Article|ScholarlyArticle|TechArticle|Report|DigitalDocument)"|\[[^\]]*"(?:NewsArticle|Article|ScholarlyArticle|TechArticle|Report|DigitalDocument)")/i.test(html);
+    /"@type"\s*:\s*(?:"(?:(?:Analysis|Opinion)?NewsArticle|Article|ScholarlyArticle|TechArticle|Report|DigitalDocument)"|\[[^\]]*"(?:(?:Analysis|Opinion)?NewsArticle|Article|ScholarlyArticle|TechArticle|Report|DigitalDocument)")/i.test(html);
 
   if (hasHarness && hasPageSpecificArticleSchema) {
     html = html.replace(/\s*<script\s+id=["']entity-consolidation-schema["'][\s\S]*?<\/script>/i, "");
