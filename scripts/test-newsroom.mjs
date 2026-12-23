@@ -30,7 +30,7 @@ test('release indexes original cards and only confirmed reciprocal translations'
     assert.match(fs.readFileSync(path.join(dir,base.slug,'index.html'),'utf8'),/hreflang="hi-IN"/);
   }finally{fs.rmSync(root,{recursive:true,force:true});}
 });
-const admin='really-long-test-token-with-32-characters';const origin='https://thenitishkr.in';const env={NEWSROOM_ADMIN_TOKEN:admin,NEWSROOM_GITHUB_TOKEN:'not-a-real-key'};
+const admin='really-long-test-token-with-32-characters';const origin='https://thenitishkr.in';const env={NEWSROOM_ADMIN_TOKEN:admin,NEWSROOM_SESSION_SECRET:'test-cookie-signing-secret-at-least-32-characters',NEWSROOM_GITHUB_TOKEN:'not-a-real-key'};
 const session=(await createSession(env)).split(';')[0];
 function req(body,cookie=session,site=origin){return new Request(site+'/api/newsroom',{method:'POST',headers:{origin:site,'content-type':'application/json',cookie},body:JSON.stringify(body)});}
 test('admin API fails closed without configuration, rejects invalid session and foreign origin, audits only authenticated users',async()=>{
@@ -58,22 +58,27 @@ test('private editor fails closed; credential login, signed session, logout and 
   const get=(pathname='/newsroom-admin/',cookie='',config=env)=>page({request:new Request(origin+pathname,{headers:{cookie}}),env:config,next});
   const post=(password,action='login',site=origin)=>page({request:new Request(origin+'/newsroom-admin/',{method:'POST',headers:{origin:site,'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({username:'thenitishkr',password,action})}),env,next});
   assert.match(await (await get()).text(),/Sign in/);
-  assert.match(await (await get('/newsroom-admin/',session,{})).text(),/not been configured/);
+  assert.match(await (await get('/newsroom-admin/',session,{})).text(),/not configured/);
   assert.doesNotMatch(await (await get('/newsroom-admin/index.html')).text(),/PRIVATE_EDITOR/);
   assert.equal((await get('/newsroom-admin/%69ndex.html')).status,404);
   assert.equal((await post('wrong')).status,401);
   assert.equal((await post(admin,'login','https://foreign.example.org')).status,403);
   assert.equal(await credentialsValid('wrong',admin,env),false);
+  const shortPasswordEnv={...env,NEWSROOM_ADMIN_TOKEN:'TwelveChars!'};
+  assert.equal(await credentialsValid('thenitishkr','TwelveChars!',shortPasswordEnv),true);
+  assert.equal(await credentialsValid('thenitishkr','TwelveChars!',{...shortPasswordEnv,NEWSROOM_SESSION_SECRET:undefined}),false);
+  assert.equal(await authenticated(new Request(origin,{headers:{cookie:session}}),{...env,NEWSROOM_SESSION_SECRET:'different-session-secret-at-least-32-characters'}),false);
   const login=await post(admin);assert.equal(login.status,303);
   const cookie=login.headers.get('set-cookie');assert.match(cookie,/Secure; HttpOnly; SameSite=Strict/);
   assert.equal(await (await get('/newsroom-admin/',cookie.split(';')[0])).text(),'PRIVATE_EDITOR');
   assert.equal(await authenticated(new Request(origin,{headers:{cookie:session.slice(0,-1)+(session.endsWith('f')?'e':'f')}}),env),false);
+  assert.equal(await authenticated(new Request(origin,{headers:{cookie:session}}),{...env,NEWSROOM_ADMIN_TOKEN:'different-admin-password'}),false);
   const expired=(await createSession(env,Date.now()-9*60*60*1000)).split(';')[0];
   assert.equal(await authenticated(new Request(origin,{headers:{cookie:expired}}),env),false);
   assert.match((await post('', 'logout')).headers.get('set-cookie'),/Max-Age=0/);
 });
 test('preview is authenticated, private, rendered without tracking or published record; repository secret is needed only to publish',async()=>{
-  const config={NEWSROOM_ADMIN_TOKEN:admin};
+  const config={NEWSROOM_ADMIN_TOKEN:admin,NEWSROOM_SESSION_SECRET:env.NEWSROOM_SESSION_SECRET};
   const result=await onRequest({request:req({action:'preview',article:base}),env:config});
   assert.equal(result.status,200);assert.equal(result.headers.get('cache-control'),'no-store');
   const {html}=await result.json();
