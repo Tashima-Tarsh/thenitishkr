@@ -57,7 +57,7 @@ test('private editor fails closed; credential login, signed session, logout and 
   const next=()=>new Response('PRIVATE_EDITOR');
   const get=(pathname='/newsroom-admin/',cookie='',config=env)=>page({request:new Request(origin+pathname,{headers:{cookie}}),env:config,next});
   const post=(password,action='login',site=origin)=>page({request:new Request(origin+'/newsroom-admin/',{method:'POST',headers:{origin:site,'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({username:'thenitishkr',password,action})}),env,next});
-  assert.match(await (await get()).text(),/Sign in/);
+  const loginPage=await get();assert.match(await loginPage.text(),/Sign in/);assert.equal(loginPage.headers.get('referrer-policy'),'same-origin');
   assert.match(await (await get('/newsroom-admin/',session,{})).text(),/not configured/);
   assert.doesNotMatch(await (await get('/newsroom-admin/index.html')).text(),/PRIVATE_EDITOR/);
   assert.equal((await get('/newsroom-admin/%69ndex.html')).status,404);
@@ -68,6 +68,11 @@ test('private editor fails closed; credential login, signed session, logout and 
   assert.equal(await credentialsValid('thenitishkr','TwelveChars!',shortPasswordEnv),true);
   assert.equal(await credentialsValid('thenitishkr','TwelveChars!',{...shortPasswordEnv,NEWSROOM_SESSION_SECRET:undefined}),false);
   assert.equal(await authenticated(new Request(origin,{headers:{cookie:session}}),{...env,NEWSROOM_SESSION_SECRET:'different-session-secret-at-least-32-characters'}),false);
+  const navPost=(originValue,site)=>page({request:new Request(origin+'/newsroom-admin/',{method:'POST',headers:{...(originValue?{origin:originValue}:{}),'sec-fetch-site':site,'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({username:'thenitishkr',password:admin,action:'login'})}),env,next});
+  assert.equal((await navPost('null','same-origin')).status,303);
+  assert.equal((await navPost('null','cross-site')).status,403);
+  assert.equal((await navPost('https://foreign.example.org','same-origin')).status,403);
+  assert.equal((await navPost(null,'cross-site')).status,403);
   const login=await post(admin);assert.equal(login.status,303);
   const cookie=login.headers.get('set-cookie');assert.match(cookie,/Secure; HttpOnly; SameSite=Strict/);
   assert.equal(await (await get('/newsroom-admin/',cookie.split(';')[0])).text(),'PRIVATE_EDITOR');
