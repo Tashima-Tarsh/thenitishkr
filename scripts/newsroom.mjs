@@ -54,7 +54,7 @@ export function parseRecord(html) {
   const record = html.match(/<script type="application\/json" id="newsroom-record">([^<]+)<\/script>/);
   return record ? JSON.parse(record[1]) : null;
 }
-export function renderArticle(input, now, previous = null) {
+export function renderArticle(input, now, previous = null, {preview=false}={}) {
   const a = validateArticle(input);
   const date = new Date(now).toISOString();
   const published = previous?.published || date;
@@ -68,15 +68,15 @@ export function renderArticle(input, now, previous = null) {
   return `<!doctype html>
 <html lang="${a.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(a.seoTitle)}</title>
-<meta name="description" content="${escape(a.description)}"><meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-<link rel="canonical" href="${canonical}"><link rel="alternate" type="application/rss+xml" href="${SITE}/feed.xml"><link rel="stylesheet" href="/styles/site.css"><link rel="stylesheet" href="/styles/editorial.css">
+<meta name="description" content="${escape(a.description)}"><meta name="robots" content="${preview?"noindex, nofollow":"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"}">
+<link rel="canonical" href="${canonical}"><link rel="alternate" type="application/rss+xml" href="${SITE}/feed.xml"><link rel="stylesheet" href="${preview?SITE:''}/styles/site.css"><link rel="stylesheet" href="${preview?SITE:''}/styles/editorial.css">
 <meta property="og:type" content="article"><meta property="og:title" content="${escape(a.seoTitle)}"><meta property="og:description" content="${escape(a.description)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${escape(image)}"><meta property="article:published_time" content="${published}"><meta property="article:modified_time" content="${date}"><meta name="twitter:card" content="summary_large_image">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-YJ314E1YHG"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});gtag('set','ads_data_redaction',true);gtag('js',new Date());gtag('config','G-YJ314E1YHG',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
-<script type="application/ld+json">${json(schema)}</script><script type="application/json" id="${MARKER}">${json(record)}</script></head>
+${preview?'':`<script async src="https://www.googletagmanager.com/gtag/js?id=G-YJ314E1YHG"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});gtag('set','ads_data_redaction',true);gtag('js',new Date());gtag('config','G-YJ314E1YHG',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+<script type="application/ld+json">${json(schema)}</script><script type="application/json" id="${MARKER}">${json(record)}</script>` }</head>
 <body><header class="site-header"><nav aria-label="Main navigation"><a href="/">THENITISHKR</a> · <a href="/news/">News</a> · <a href="/about/">About</a></nav></header>
 <main id="main-content" class="section"><article class="editorial-article" style="max-width:820px;margin:auto;padding:24px">
 <p class="eyebrow">THENITISHKR · ${a.lang === 'hi-IN' ? 'जनहित पत्रकारिता' : 'Public-interest journalism'}</p><h1>${escape(a.title)}</h1><p class="lead">${escape(a.description)}</p>
-<p><a href="/about/">Nitish Kumar</a> · <time datetime="${published}">${published.slice(0,10)}</time>${published!==date?` · Updated <time datetime="${date}">${date.slice(0,10)}</time>`:''}</p>
+<p><a href="/about/">Nitish Kumar</a> · ${preview?'<span>Unpublished preview</span>':`<time datetime="${published}">${published.slice(0,10)}</time>`}${published!==date?` · Updated <time datetime="${date}">${date.slice(0,10)}</time>`:''}</p>
 ${a.image ? `<figure><img src="${escape(a.image)}" alt="${escape(a.alt)}" width="${a.imageWidth}" height="${a.imageHeight}" style="width:100%;height:auto"><figcaption>${escape(a.alt)}</figcaption></figure>`:''}
 ${bodyHTML(a.body)}
 <h2>${a.lang === 'hi-IN' ? 'स्रोत और संदर्भ' : 'Sources and references'}</h2><ul>${a.sources.map(s=>`<li><a href="${escape(s.url)}">${escape(s.title)}</a></li>`).join('')}</ul>

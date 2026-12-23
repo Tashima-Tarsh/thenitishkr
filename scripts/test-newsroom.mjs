@@ -6,6 +6,8 @@ import path from 'node:path';
 import {auditArticle,renderArticle,parseRecord,validateArticle,newsletter} from './newsroom.mjs';
 import {buildNewsroom} from './build-newsroom-index.mjs';
 import {onRequest} from '../functions/api/newsroom.js';
+import {onRequest as page} from '../functions/[[path]].js';
+import {createSession,authenticated,credentialsValid} from './newsroom-auth.mjs';
 const base={slug:'verified-report',title:'Example of a verified public-interest report',description:'This is a sample description for the newsroom tests, with an identifiable subject and evidence.',body:'This is an editorial test article, not actual news. All statements are placeholders used to test static rendering.\n\n## What the record shows\nAn example of a sourced paragraph. <script>alert(1)</script>',lang:'en-IN',type:'NewsArticle',sources:[{title:'Example source',url:'https://example.org/report'}],image:'',alt:'',translation:''};
 const date='2026-12-23T00:00:00Z';
 test('validated original article, safe HTML, one title, actual dates, and newsletter URL',()=>{
@@ -23,14 +25,15 @@ test('reject unsafe slug, HTTP source, missing evidence, overlong SEO and unmeas
 test('release indexes original cards and only confirmed reciprocal translations',()=>{
   const root=fs.mkdtempSync(path.join(os.tmpdir(),'newsroom-'));try{
     const dir=path.join(root,'news');fs.mkdirSync(dir);fs.writeFileSync(path.join(dir,'index.html'),'<main><!-- newsroom-native-articles --><p>Legacy feed</p></main>');
-    for(const a of [{...base,translation:'hindi-report'},{...base,slug:'hindi-report',lang:'hi-IN',title:'एक सार्वजनिक हित की रिपोर्ट',translation:base.slug}]){fs.mkdirSync(path.join(dir,a.slug));fs.writeFileSync(path.join(dir,a.slug,'index.html'),renderArticle(a,date));}
-    assert.equal(buildNewsroom(root),2);const index=fs.readFileSync(path.join(dir,'index.html'),'utf8');assert.match(index,/Legacy feed/);assert.match(index,/\/news\/verified-report\//);assert.match(index,/\/news\/hindi-report\//);
+    for(const a of [{...base,image:'https://example.org/cover.jpg',alt:'Example report cover',imageWidth:1200,imageHeight:630,translation:'hindi-report'},{...base,slug:'hindi-report',lang:'hi-IN',title:'एक सार्वजनिक हित की रिपोर्ट',translation:base.slug}]){fs.mkdirSync(path.join(dir,a.slug));fs.writeFileSync(path.join(dir,a.slug,'index.html'),renderArticle(a,date));}
+    assert.equal(buildNewsroom(root),2);const index=fs.readFileSync(path.join(dir,'index.html'),'utf8');assert.match(index,/Legacy feed/);assert.match(index,/<img src="https:\/\/example.org\/cover.jpg" alt="Example report cover" width="1200" height="630"/);assert.match(index,/\/news\/verified-report\//);assert.match(index,/\/news\/hindi-report\//);
     assert.match(fs.readFileSync(path.join(dir,base.slug,'index.html'),'utf8'),/hreflang="hi-IN"/);
   }finally{fs.rmSync(root,{recursive:true,force:true});}
 });
 const admin='really-long-test-token-with-32-characters';const origin='https://thenitishkr.in';const env={NEWSROOM_ADMIN_TOKEN:admin,NEWSROOM_GITHUB_TOKEN:'not-a-real-key'};
-function req(body,token=admin,site=origin){return new Request(site+'/api/newsroom',{method:'POST',headers:{origin:site,'content-type':'application/json',authorization:'Bearer '+token},body:JSON.stringify(body)});}
-test('admin API fails closed without configuration, rejects wrong token and foreign origin, audits only authenticated users',async()=>{
+const session=(await createSession(env)).split(';')[0];
+function req(body,cookie=session,site=origin){return new Request(site+'/api/newsroom',{method:'POST',headers:{origin:site,'content-type':'application/json',cookie},body:JSON.stringify(body)});}
+test('admin API fails closed without configuration, rejects invalid session and foreign origin, audits only authenticated users',async()=>{
   assert.equal((await onRequest({request:req({action:'audit',article:base}),env:{}})).status,503);
   assert.equal((await onRequest({request:req({action:'audit',article:base},'bad'),env})).status,401);
   assert.equal((await onRequest({request:req({action:'audit',article:base},admin,'https://preview.example.org'),env})).status,403);
@@ -48,4 +51,36 @@ test('publish requires review, refuses legacy overwrite, writes only one approve
     globalThis.fetch=async(url,o)=>new Response('',{status:o.method==='PUT'?422:404});
     assert.equal((await onRequest({request:req({action:'publish',article:base,confirm:true}),env})).status,409);
   }finally{globalThis.fetch=original;}
+});
+
+test('private editor fails closed; credential login, signed session, logout and aliases',async()=>{
+  const next=()=>new Response('PRIVATE_EDITOR');
+  const get=(pathname='/newsroom-admin/',cookie='',config=env)=>page({request:new Request(origin+pathname,{headers:{cookie}}),env:config,next});
+  const post=(password,action='login',site=origin)=>page({request:new Request(origin+'/newsroom-admin/',{method:'POST',headers:{origin:site,'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({username:'thenitishkr',password,action})}),env,next});
+  assert.match(await (await get()).text(),/Sign in/);
+  assert.match(await (await get('/newsroom-admin/',session,{})).text(),/not been configured/);
+  assert.doesNotMatch(await (await get('/newsroom-admin/index.html')).text(),/PRIVATE_EDITOR/);
+  assert.equal((await get('/newsroom-admin/%69ndex.html')).status,404);
+  assert.equal((await post('wrong')).status,401);
+  assert.equal((await post(admin,'login','https://foreign.example.org')).status,403);
+  assert.equal(await credentialsValid('wrong',admin,env),false);
+  const login=await post(admin);assert.equal(login.status,303);
+  const cookie=login.headers.get('set-cookie');assert.match(cookie,/Secure; HttpOnly; SameSite=Strict/);
+  assert.equal(await (await get('/newsroom-admin/',cookie.split(';')[0])).text(),'PRIVATE_EDITOR');
+  assert.equal(await authenticated(new Request(origin,{headers:{cookie:session.slice(0,-1)+(session.endsWith('f')?'e':'f')}}),env),false);
+  const expired=(await createSession(env,Date.now()-9*60*60*1000)).split(';')[0];
+  assert.equal(await authenticated(new Request(origin,{headers:{cookie:expired}}),env),false);
+  assert.match((await post('', 'logout')).headers.get('set-cookie'),/Max-Age=0/);
+});
+test('preview is authenticated, private, rendered without tracking or published record; repository secret is needed only to publish',async()=>{
+  const config={NEWSROOM_ADMIN_TOKEN:admin};
+  const result=await onRequest({request:req({action:'preview',article:base}),env:config});
+  assert.equal(result.status,200);assert.equal(result.headers.get('cache-control'),'no-store');
+  const {html}=await result.json();
+  assert.match(html,/name="robots" content="noindex, nofollow"/);assert.match(html,/Unpublished preview/);
+  assert.match(html,/<h1>Example of a verified public-interest report<\/h1>/);
+  assert.doesNotMatch(html,/<script|G-YJ314E1YHG|newsroom-record/);
+  assert.equal(parseRecord(html),null);
+  assert.equal((await onRequest({request:req({action:'preview',article:base},'bad'),env:config})).status,401);
+  assert.equal((await onRequest({request:req({action:'publish',article:base,confirm:true}),env:config})).status,503);
 });
