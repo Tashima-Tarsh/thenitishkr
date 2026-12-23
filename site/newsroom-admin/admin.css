@@ -34,3 +34,19 @@
 .login-footer-link a{color:#153a5a;font-weight:600;text-decoration:none}
 .login-footer-link a:hover{text-decoration:underline}
 .header-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.signout,.dialog-bar button{font:inherit;cursor:pointer;border:1px solid #b5c8d6;background:transparent;border-radius:4px;color:inherit;padding:8px 12px}.article-dialog{width:min(1100px,96vw);height:94vh;max-width:96vw;max-height:94vh;padding:0;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:white}.article-dialog[open]{display:flex;flex-direction:column}.article-dialog::backdrop{background:#142d46ad}.dialog-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px;border-bottom:1px solid var(--line)}.dialog-bar .caption{display:block}.article-dialog iframe{border:0;width:100%;flex:1;min-height:0;background:white}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.status-pills{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.stat-pill{background:#fff;border:1px solid var(--line);padding:8px 12px;border-radius:4px;font-size:.82rem;color:var(--muted);font-weight:600;white-space:nowrap}
+.restore-banner{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#fff3df;border:1px solid #ebc893;border-radius:6px;padding:12px 16px;margin-bottom:18px;font-size:.9rem}
+.restore-banner[hidden]{display:none}
+.restore-banner button{padding:6px 12px;font-size:.82rem;margin-left:6px;cursor:pointer;border:1px solid var(--brand);border-radius:4px;color:var(--brand);background:#fff;font-weight:600}
+.counter{font-size:.75rem;font-weight:600;color:var(--muted);float:right}
+.counter.over{color:#9a2a1f}
+.aeo-box{border:1px solid var(--line);background:#f9fafb;border-radius:6px;padding:14px 16px;margin:6px 0 18px}
+.aeo-box legend{font-size:.8rem;font-weight:700;color:var(--brand);padding:0 6px}
+.editor-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.editor-head label{margin:0}
+.md-toolbar{display:flex;gap:4px;flex-wrap:wrap}
+.md-toolbar button{width:auto;margin:0;padding:4px 9px;font-size:.78rem;background:#eef3f8;color:var(--brand);border:1px solid #c4ced9;border-radius:4px;cursor:pointer}
+.md-toolbar button:hover{background:#dfeaf4}
+@media(max-width:800px){.three{grid-template-columns:1fr}}
