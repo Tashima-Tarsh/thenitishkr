@@ -21,11 +21,6 @@ document.querySelectorAll(".reveal").forEach((element) => observer.observe(eleme
 
 const publicationGrid = document.querySelector("[data-publication-grid]");
 const mediaGrid = document.querySelector("[data-media-grid]");
-const publicationSection = publicationGrid?.closest("#news-publications");
-const latestRecordsSection = document.querySelector("#current-records");
-if (publicationSection && latestRecordsSection) {
-  latestRecordsSection.parentNode.insertBefore(publicationSection, latestRecordsSection);
-}
 const ALLOWED_PUBLICATION_URLS = new Set([
   "https://thenitishkr.substack.com/p/we-record-everything-we-remember",
   "https://thenitishkr.substack.com/p/india-arrested-the-operators-but",

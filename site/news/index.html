@@ -40,7 +40,7 @@
   <link rel="me" href="https://www.amazon.com/author/nikukr">
   <link rel="stylesheet" href="/styles/site.css?v=20260611news">
   <link rel="stylesheet" href="/styles/editorial.css?v=20260611news">
-  <link rel="stylesheet" href="/news/news-room.css?v=20261224-flagship">
+  <link rel="stylesheet" href="/news/news-room.css?v=20261224-eseye">
   <style>
     .media-meta-row { display:flex; flex-wrap:wrap; gap:6px 10px; margin:6px 0 2px; align-items:center; }
     .media-pub-date { font-size:11px; color:var(--muted); font-weight:600; }
@@ -69,8 +69,7 @@
         ]
       },
       {
-        "@type": "Organization",
-        "@id": "https://thenitishkr.in/#organization",
+        "@type": ["NewsMediaOrganization", "Organization"], "logo": {"@type": "ImageObject", "url": "https://thenitishkr.in/assets/brand/thenitishkr-logo.png", "width": 512, "height": 512}, "correctionsPolicy": "https://thenitishkr.in/corrections-policy/", "@id": "https://thenitishkr.in/#organization",
         "name": "thenitishkr Public Interest Research Archive",
         "url": "https://thenitishkr.in/",
         "founder": {"@id": "https://thenitishkr.in/about/#person"},
@@ -94,7 +93,7 @@
         "url": "https://thenitishkr.in/news/",
         "name": "News | THENITISHKR INDIA",
         "description": "News and analysis desk for public records, court-facing material, DISHA analysis, constitutional accountability, and digital-governance reporting.",
-        "dateModified": "2026-07-04T00:00:00+05:30",
+        "dateModified": "2026-12-24T00:00:00+05:30", "isAccessibleForFree": true, "inLanguage": "en-IN", "speakable": {"@type": "SpeakableSpecification", "cssSelector": ["h1", ".section-intro", ".news-record-card h2"]},
         "isPartOf": {"@id": "https://thenitishkr.in/#website"},
         "publisher": {"@id": "https://thenitishkr.in/#organization"},
         "mainEntity": {"@id": "https://thenitishkr.in/news/#reports"},
@@ -108,7 +107,7 @@
         "@type": "ItemList",
         "@id": "https://thenitishkr.in/news/#reports",
         "name": "Current news and analysis records",
-        "numberOfItems": 12,
+        "numberOfItems": 13,
         "itemListElement": [
           {"@type":"ListItem","position":1,"url":"https://thenitishkr.in/news/india-data-breach-surveillance-pipeline-cert-in/","name":"India's Regulator Slept. Your Data Was Sold."},
           {"@type":"ListItem","position":2,"url":"https://thenitishkr.in/news/national-security-disclosure-disha-6-6-ghost/","name":"The GHOST India Could Not Find: DISHA 6.6 Disclosure"},
@@ -121,7 +120,7 @@
           {"@type":"ListItem","position":9,"url":"https://thenitishkr.in/intelligence/niti-aayog-certification-funds/","name":"NITI Aayog and ODF Claims: Certification, Surveys and Funds"},
           {"@type":"ListItem","position":10,"url":"https://thenitishkr.in/intelligence/sir-constitutional-scam/","name":"Bihar SIR: Constitutional Process Analysis"},
           {"@type":"ListItem","position":11,"url":"https://thenitishkr.in/intelligence/meity-digital-governance/","name":"W.P.(Crl.) No. 163/2026 and the MeitY Record"},
-          {"@type":"ListItem","position":12,"url":"https://thenitishkr.in/intelligence/ndma-disaster-governance/","name":"NDMA and Disaster Governance Case Record"}
+          {"@type":"ListItem","position":12,"url":"https://thenitishkr.in/intelligence/ndma-disaster-governance/","name":"NDMA and Disaster Governance Case Record"},{"@type":"ListItem","position":13,"url":"https://thenitishkr.in/news/governance-monitor/","name":"Governance Monitor: Policy, Courts & Regional"}
         ]
       },
       {
@@ -199,11 +198,6 @@
 
   <nav aria-label="Breadcrumb" class="breadcrumb-nav"><div class="breadcrumb"><a href="/">Home</a><span class="breadcrumb-sep" aria-hidden="true">&#8250;</span><span aria-current="page">News</span></div></nav>
 <main id="main-content" class="news-room">
-    <nav class="news-room-nav" aria-label="Newsroom navigation">
-      <a class="news-room-nav__brand" href="/news/"><strong>THENITISHKR Newsroom</strong><span>Public-interest reporting</span></a>
-      <div class="news-room-nav__links"><a href="#current-records">Latest</a><a href="#current-records">Investigations</a><a href="#press-coverage">Press coverage</a><a href="#news-publications">Publications</a></div>
-      <a class="news-room-nav__cta" href="/feed.xml">Follow via RSS</a>
-    </nav>
     <section class="section news-desk-hero">
       <div class="reveal">
         <p class="eyebrow">THENITISHKR INDIA | RESEARCH - EVIDENCE - INTELLIGENCE</p>
@@ -217,53 +211,6 @@
         <a href="/news/national-security-disclosure-disha-6-6-ghost/"><span>National security disclosure · 3 July 2026</span><strong>The GHOST India Could Not Find</strong></a>
         <a href="#press-coverage"><span>Independent references</span><strong>Read national press coverage</strong></a>
       </aside>
-    </section>
-
-    <section class="section traffic-shelf" id="most-read-news" aria-labelledby="most-read-news-heading">
-      <div class="section-head reveal">
-        <div>
-          <p class="eyebrow">Most read paths</p>
-          <h2 id="most-read-news-heading">Published records and investigations.</h2>
-        </div>
-        <p>Each entry introduces the subject, identifies the record type and links to the relevant article.</p>
-      </div>
-      <div class="traffic-grid reveal">
-        <a class="traffic-card" href="/news/india-data-breach-surveillance-pipeline-cert-in/">
-          <span class="traffic-card__meta"><span>Investigation brief</span><time datetime="2026-07-10">10 July 2026</time></span>
-          <h3>India's data-breach pipeline</h3>
-          <p class="traffic-card__question">What happens when identity, health, bank and mobile-SDK exposure are treated as paperwork instead of citizen harm?</p>
-          <p>Read the article for the CERT-In timeline, breach-reporting records and accountability questions.</p>
-          <span class="traffic-card__action">Read the investigation brief</span>
-        </a>
-        <a class="traffic-card" href="/news/national-security-disclosure-disha-6-6-ghost/">
-          <span class="traffic-card__meta"><span>Disclosure</span><time datetime="2026-07-03">3 July 2026</time></span>
-          <h3>The GHOST India Could Not Find</h3>
-          <p class="traffic-card__question">What is the July 2026 DISHA 6.6 disclosure asking public institutions to confront?</p>
-          <p>The article includes the PMO reference, links to DISHA's origins and a guide to its sources.</p>
-          <span class="traffic-card__action">Read the disclosure</span>
-        </a>
-        <a class="traffic-card" href="/news/disha-6-6-taxpayer-money-misuse-adtech-sdk-loan-app-surveillance/">
-          <span class="traffic-card__meta"><span>Public evidence report</span><time datetime="2026-06-30">30 June 2026</time></span>
-          <h3>Taxpayer money and adtech surveillance</h3>
-          <p class="traffic-card__question">How does the archive connect money misuse, SDKs, loan-app networks and citizen-data harm?</p>
-          <p>Read this for the bridge between The Empty Vault and Follow the Data.</p>
-          <span class="traffic-card__action">Read the evidence report</span>
-        </a>
-        <a class="traffic-card" href="/news/disha-version-6-6-public-intelligence-architecture-announcement/">
-          <span class="traffic-card__meta"><span>Announcement</span><time datetime="2026-06-29">29 June 2026</time></span>
-          <h3>DISHA Version 6.6 announced</h3>
-          <p class="traffic-card__question">What does DISHA 6.6 mean when it says signals become evidence, memory and accountability?</p>
-          <p>This announcement introduces DISHA 6.6 and links to the full architecture.</p>
-          <span class="traffic-card__action">Read the announcement</span>
-        </a>
-        <a class="traffic-card" href="/intelligence/meity-digital-governance/">
-          <span class="traffic-card__meta"><span>Court-facing record</span><span>Case 02</span></span>
-          <h3>W.P.(Crl.) No. 163/2026</h3>
-          <p class="traffic-card__question">What did the public court-facing record preserve about stolen citizen data and MeitY?</p>
-          <p>Read the full case record for the supporting documents.</p>
-          <span class="traffic-card__action">Open the case file</span>
-        </a>
-      </div>
     </section>
 
     <section class="section" id="current-records">
@@ -324,18 +271,6 @@
         <article class="news-record-card reveal">
           <div class="news-record-body"><div class="news-record-meta"><span>Live monitor</span><time datetime="2026-06-19">19 June 2026</time><span>External feeds</span></div><h2><a href="/news/governance-monitor/">Governance Monitor: Policy, Courts &amp; Regional</a></h2><p>Server-fetched live feeds from PIB (Government of India), Live Law (Supreme Court), and The Hindu (National) — updated every 30 minutes through the thenitishkr server. No third-party proxy.</p><a class="record-link" href="/news/governance-monitor/">Open the monitor</a></div>
         </article>
-      </div>
-    </section>
-
-    <section class="section" id="planned-disha-explainers">
-      <div class="section-head reveal">
-        <div><p class="eyebrow">Planned explainers</p><h2>DISHA pages not marked as published news yet.</h2></div>
-      </div>
-      <div class="news-record-grid">
-        <article class="news-record-card reveal"><div class="news-record-body"><div class="news-record-meta"><span>Planned</span><span>No published article link yet</span></div><h2>DISHA No-First-Use Cyber Doctrine Explained</h2><p>This item will be linked only after a complete article page is published.</p></div></article>
-        <article class="news-record-card reveal"><div class="news-record-body"><div class="news-record-meta"><span>Planned</span><span>No published article link yet</span></div><h2>DISHA Claim-to-Source System Introduced for Public Record Traceability</h2><p>This item will be linked only after a complete article page is published.</p></div></article>
-        <article class="news-record-card reveal"><div class="news-record-body"><div class="news-record-meta"><span>Planned</span><span>No published article link yet</span></div><h2>NYAYA Layer Added to DISHA for Legal and Governance Mapping</h2><p>This item will be linked only after a complete article page is published.</p></div></article>
-        <article class="news-record-card reveal"><div class="news-record-body"><div class="news-record-meta"><span>Planned</span><span>No published article link yet</span></div><h2>VARUNA x SETU Model Explained for Environmental and Infrastructure Risk</h2><p>This item will be linked only after a complete article page is published.</p></div></article>
       </div>
     </section>
 
