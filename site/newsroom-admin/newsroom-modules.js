@@ -392,6 +392,7 @@
           mode: $('aiMode').value,
           wordCount: Number($('aiWordCount').value),
           lang: $('aiLang').value,
+          model: $('aiModelOverride')?.value?.trim() || '',
           notes: $('aiNotes').value,
         },
       });

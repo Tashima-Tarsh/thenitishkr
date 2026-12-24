@@ -1,10 +1,14 @@
-import { requireAdminApi, jsonReply, newId } from '../../../scripts/newsroom-utils.mjs';
+import { requireAdminApi, jsonReply, newId, sha256Hex } from '../../../scripts/newsroom-utils.mjs';
 import { createDbAdapter, logActivity } from '../../../scripts/storage-adapter.mjs';
 
 const DEFAULT_TIMEOUT_MS = 30_000;
 const MAX_RETRIES = 2;
+const MODEL_ID_RX = /^[a-zA-Z0-9._:/-]{2,140}$/;
 
-function resolveModel(env, taskType) {
+function resolveModel(env, taskType, overrideModel = '') {
+  if (overrideModel && MODEL_ID_RX.test(String(overrideModel).trim())) {
+    return String(overrideModel).trim();
+  }
   const map = {
     generate_article: env?.NEWSROOM_AI_MODEL_GENERATE,
     writing_assist: env?.NEWSROOM_AI_MODEL_GENERATE,
@@ -17,7 +21,41 @@ function resolveModel(env, taskType) {
   return (map[taskType] && String(map[taskType]).trim()) || String(env?.NEWSROOM_AI_MODEL || '').trim();
 }
 
+function isBedrockConverseMode(env) {
+  const url = String(env?.NEWSROOM_AI_URL || '').toLowerCase();
+  const provider = String(env?.NEWSROOM_AI_PROVIDER || '').toLowerCase();
+  if (provider === 'bedrock' || provider === 'aws-bedrock') return true;
+  if (url.includes('bedrock-runtime.') && !url.includes('/openai/')) return true;
+  if (!url && env?.AWS_REGION && (env?.NEWSROOM_AI_KEY || (env?.AWS_ACCESS_KEY_ID && env?.AWS_SECRET_ACCESS_KEY))) return true;
+  return false;
+}
+
+function bedrockRegion(env) {
+  if (env?.AWS_REGION) return String(env.AWS_REGION).trim();
+  if (env?.NEWSROOM_AWS_REGION) return String(env.NEWSROOM_AWS_REGION).trim();
+  const m = String(env?.NEWSROOM_AI_URL || '').match(/bedrock-runtime\.([a-z0-9-]+)\.amazonaws\.com/i);
+  return m ? m[1] : 'us-east-1';
+}
+
 function validateAiEndpoint(env) {
+  const bedrock = isBedrockConverseMode(env);
+  if (bedrock) {
+    if (!env?.NEWSROOM_AI_MODEL) {
+      return { ok: false, error: 'Set NEWSROOM_AI_MODEL (e.g. anthropic.claude-3-5-sonnet-20241022-v2:0 or amazon.nova-pro-v1:0).', missing: ['NEWSROOM_AI_MODEL'] };
+    }
+    const hasBearer = Boolean(env?.NEWSROOM_AI_KEY);
+    const hasIam = Boolean((env?.AWS_ACCESS_KEY_ID || env?.NEWSROOM_AWS_ACCESS_KEY_ID) && (env?.AWS_SECRET_ACCESS_KEY || env?.NEWSROOM_AWS_SECRET_ACCESS_KEY));
+    if (!hasBearer && !hasIam) {
+      return {
+        ok: false,
+        error: 'AWS Bedrock credentials missing. Set NEWSROOM_AI_KEY (Bedrock API Key) or AWS_ACCESS_KEY_ID + AWS_SECRET_ACCESS_KEY + AWS_REGION.',
+        missing: ['NEWSROOM_AI_KEY'],
+      };
+    }
+    const region = bedrockRegion(env);
+    return { ok: true, mode: 'bedrock-converse', region, url: `https://bedrock-runtime.${region}.amazonaws.com` };
+  }
+
   if (!env?.NEWSROOM_AI_URL || !env?.NEWSROOM_AI_MODEL) {
     return {
       ok: false,
@@ -33,15 +71,129 @@ function validateAiEndpoint(env) {
     if (u.protocol !== 'https:' || u.username || u.password) {
       return { ok: false, error: 'NEWSROOM_AI_URL must be a clean HTTPS URL without embedded credentials.', missing: ['NEWSROOM_AI_URL'] };
     }
-    return { ok: true, url: u.href };
+    return { ok: true, mode: 'openai-compatible', url: u.href };
   } catch {
     return { ok: false, error: 'NEWSROOM_AI_URL is not a valid URL.', missing: ['NEWSROOM_AI_URL'] };
   }
 }
 
+async function hmacSha256(key, data) {
+  const raw = typeof key === 'string' ? new TextEncoder().encode(key) : key;
+  const k = await crypto.subtle.importKey('raw', raw, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  return new Uint8Array(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode(data)));
+}
+
+async function signBedrockRequest(urlStr, region, bodyStr, env) {
+  const accessKey = env.AWS_ACCESS_KEY_ID || env.NEWSROOM_AWS_ACCESS_KEY_ID;
+  const secretKey = env.AWS_SECRET_ACCESS_KEY || env.NEWSROOM_AWS_SECRET_ACCESS_KEY;
+  const sessionToken = env.AWS_SESSION_TOKEN || env.NEWSROOM_AWS_SESSION_TOKEN || '';
+  const url = new URL(urlStr);
+  const now = new Date();
+  const amzDate = now.toISOString().replace(/[:-]|\.\d{3}/g, '');
+  const dateStamp = amzDate.slice(0, 8);
+  const payloadHash = await sha256Hex(bodyStr);
+
+  const headerPairs = [
+    ['content-type', 'application/json'],
+    ['host', url.host],
+    ['x-amz-date', amzDate],
+  ];
+  if (sessionToken) headerPairs.push(['x-amz-security-token', sessionToken]);
+  headerPairs.sort((a, b) => a[0].localeCompare(b[0]));
+
+  const canonicalHeaders = headerPairs.map(([k, v]) => `${k}:${v}\n`).join('');
+  const signedHeaders = headerPairs.map(([k]) => k).join(';');
+  const encodedPath = url.pathname.split('/').map(seg => encodeURIComponent(decodeURIComponent(seg))).join('/');
+  const canonicalRequest = `POST\n${encodedPath}\n\n${canonicalHeaders}\n${signedHeaders}\n${payloadHash}`;
+  const scope = `${dateStamp}/${region}/bedrock/aws4_request`;
+  const stringToSign = `AWS4-HMAC-SHA256\n${amzDate}\n${scope}\n${await sha256Hex(canonicalRequest)}`;
+  const kDate = await hmacSha256(`AWS4${secretKey}`, dateStamp);
+  const kRegion = await hmacSha256(kDate, region);
+  const kService = await hmacSha256(kRegion, 'bedrock');
+  const kSigning = await hmacSha256(kService, 'aws4_request');
+  const sigBytes = await hmacSha256(kSigning, stringToSign);
+  const signature = Array.from(sigBytes, b => b.toString(16).padStart(2, '0')).join('');
+
+  return {
+    'Content-Type': 'application/json',
+    'x-amz-date': amzDate,
+    ...(sessionToken ? { 'x-amz-security-token': sessionToken } : {}),
+    Authorization: `AWS4-HMAC-SHA256 Credential=${accessKey}/${scope}, SignedHeaders=${signedHeaders}, Signature=${signature}`,
+  };
+}
+
+async function callBedrockConverse(env, endpoint, { model, messages, maxTokens = 2500, temperature = 0.4, timeoutMs = DEFAULT_TIMEOUT_MS }) {
+  const systemMsgs = messages.filter(m => m.role === 'system').map(m => ({ text: String(m.content || '') }));
+  const convoMsgs = messages.filter(m => m.role !== 'system').map(m => ({
+    role: m.role === 'assistant' ? 'assistant' : 'user',
+    content: [{ text: String(m.content || '') }],
+  }));
+
+  const targetUrl = `https://bedrock-runtime.${endpoint.region}.amazonaws.com/model/${encodeURIComponent(model)}/converse`;
+  const bodyStr = JSON.stringify({
+    ...(systemMsgs.length ? { system: systemMsgs } : {}),
+    messages: convoMsgs,
+    inferenceConfig: {
+      maxTokens: Math.min(Number(env.NEWSROOM_AI_MAX_TOKENS || 4096), maxTokens),
+      temperature,
+    },
+  });
+
+  const hasIam = Boolean((env?.AWS_ACCESS_KEY_ID || env?.NEWSROOM_AWS_ACCESS_KEY_ID) && (env?.AWS_SECRET_ACCESS_KEY || env?.NEWSROOM_AWS_SECRET_ACCESS_KEY));
+  const headers = hasIam
+    ? await signBedrockRequest(targetUrl, endpoint.region, bodyStr, env)
+    : { 'Content-Type': 'application/json', Authorization: `Bearer ${env.NEWSROOM_AI_KEY}` };
+
+  const started = Date.now();
+  const res = await fetch(targetUrl, {
+    method: 'POST',
+    headers,
+    body: bodyStr,
+    signal: AbortSignal.timeout(timeoutMs),
+  });
+  if (!res.ok) {
+    const errText = await res.text().catch(() => '');
+    throw Object.assign(new Error(`AWS Bedrock error (${res.status}): ${errText.slice(0, 220)}`), { status: res.status === 429 ? 502 : 502 });
+  }
+  const data = await res.json();
+  const textParts = (data?.output?.message?.content || []).map(c => c.text).filter(Boolean);
+  const content = textParts.join('\n');
+  if (!content) {
+    throw Object.assign(new Error('AWS Bedrock returned an empty message payload.'), { status: 502 });
+  }
+  return {
+    content,
+    usage: {
+      prompt_tokens: data?.usage?.inputTokens || 0,
+      completion_tokens: data?.usage?.outputTokens || 0,
+      total_tokens: data?.usage?.totalTokens || 0,
+    },
+    durationMs: Date.now() - started,
+    model,
+  };
+}
+
 async function callOpenAiCompatible(env, { model, messages, maxTokens = 2500, temperature = 0.4, responseFormat = null, timeoutMs = DEFAULT_TIMEOUT_MS }) {
   const endpoint = validateAiEndpoint(env);
   if (!endpoint.ok) throw Object.assign(new Error(endpoint.error), { status: 503, missing: endpoint.missing });
+
+  if (endpoint.mode === 'bedrock-converse') {
+    let lastErr;
+    for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
+      try {
+        return await callBedrockConverse(env, endpoint, { model, messages, maxTokens, temperature, timeoutMs });
+      } catch (err) {
+        if (err?.name === 'TimeoutError' || err?.name === 'AbortError') {
+          lastErr = Object.assign(new Error(`AWS Bedrock timed out after ${timeoutMs}ms.`), { status: 504 });
+        } else {
+          lastErr = err;
+        }
+        if (attempt >= MAX_RETRIES) throw lastErr;
+        await new Promise(r => setTimeout(r, 400 * (attempt + 1)));
+      }
+    }
+    throw lastErr;
+  }
 
   const body = {
     model,
@@ -146,8 +298,10 @@ export async function onRequest({ request, env }) {
 
     return jsonReply({
       configured: endpoint.ok,
+      mode: endpoint.mode || 'unconfigured',
+      region: endpoint.region || null,
       missing: endpoint.missing || [],
-      hasApiKey: Boolean(env?.NEWSROOM_AI_KEY),
+      hasApiKey: Boolean(env?.NEWSROOM_AI_KEY || env?.AWS_ACCESS_KEY_ID || env?.NEWSROOM_AWS_ACCESS_KEY_ID),
       models,
       recentJobs,
     });
@@ -155,7 +309,7 @@ export async function onRequest({ request, env }) {
 
   const input = auth.body || {};
   const taskType = String(input.taskType || 'generate_article');
-  const model = resolveModel(env, taskType);
+  const model = resolveModel(env, taskType, input.model);
   const endpoint = validateAiEndpoint(env);
 
   if (!endpoint.ok) {
@@ -270,7 +424,7 @@ Respect the provided glossary. Return ONLY JSON: {"title": "...", "seoTitle": ".
           newId('ai'),
           taskType,
           result.model,
-          new URL(env.NEWSROOM_AI_URL).origin,
+          endpoint.url,
           'completed',
           result.usage?.prompt_tokens || 0,
           result.usage?.completion_tokens || 0,

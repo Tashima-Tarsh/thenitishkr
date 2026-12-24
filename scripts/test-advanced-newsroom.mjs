@@ -181,3 +181,45 @@ test('SEO & Workflow APIs: SSRF-safe link check, GSC unconfigured status, IST->U
   assert.equal(redacted.nested.apiKey, '[REDACTED]');
   assert.equal(redacted.safe, 'ok');
 });
+
+test('AWS Bedrock Converse API: supports Bedrock API key, IAM SigV4 signing, and dynamic model override', async () => {
+  const db = createMemoryDbAdapter();
+  const bedrockEnv = {
+    ...baseEnv,
+    __TEST_DB_STORE: db,
+    NEWSROOM_AI_PROVIDER: 'bedrock',
+    AWS_REGION: 'ap-south-1',
+    NEWSROOM_AI_MODEL: 'amazon.nova-pro-v1:0',
+    AWS_ACCESS_KEY_ID: 'AKIAIOSFODNN7EXAMPLE',
+    AWS_SECRET_ACCESS_KEY: 'wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY',
+  };
+
+  const origFetch = globalThis.fetch;
+  let capturedUrl = '';
+  let capturedHeaders = {};
+  try {
+    globalThis.fetch = async (u, opts) => {
+      capturedUrl = u;
+      capturedHeaders = opts.headers;
+      return new Response(JSON.stringify({
+        output: { message: { role: 'assistant', content: [{ text: 'Bedrock revised output.' }] } },
+        usage: { inputTokens: 50, outputTokens: 25, totalTokens: 75 },
+      }), { status: 200 });
+    };
+
+    const res = await aiApi({
+      request: makeReq('/api/newsroom/ai', {
+        body: { taskType: 'humanise', text: 'Original draft', model: 'anthropic.claude-3-5-sonnet-20241022-v2:0' },
+      }),
+      env: bedrockEnv,
+    });
+    assert.equal(res.status, 200);
+    const data = await res.json();
+    assert.equal(data.content, 'Bedrock revised output.');
+    assert.equal(data.model, 'anthropic.claude-3-5-sonnet-20241022-v2:0');
+    assert.match(capturedUrl, /bedrock-runtime\.ap-south-1\.amazonaws\.com\/model\/anthropic\.claude-3-5-sonnet-20241022-v2%3A0\/converse$/);
+    assert.match(capturedHeaders.Authorization, /^AWS4-HMAC-SHA256 /);
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});

@@ -15,7 +15,17 @@
 - `NEWSROOM_MEDIA_PUBLIC_URL`: Optional custom domain for public R2 media.
 - S3-Compatible Fallback (if not using R2): `NEWSROOM_S3_ENDPOINT`, `NEWSROOM_S3_BUCKET`, `NEWSROOM_S3_ACCESS_KEY_ID`, `NEWSROOM_S3_SECRET_ACCESS_KEY`, `NEWSROOM_S3_REGION`.
 
-### Optional External AI API (OpenAI-Compatible)
+### Optional External AI API (AWS Bedrock or OpenAI-Compatible)
+**Option A: AWS Bedrock Converse API (Recommended for Claude, Llama, Nova, Mistral, etc.)**
+- `NEWSROOM_AI_PROVIDER`: `bedrock`
+- `AWS_REGION`: e.g. `ap-south-1` or `us-east-1`
+- `NEWSROOM_AI_MODEL`: Default Bedrock model ID (e.g. `anthropic.claude-3-5-sonnet-20241022-v2:0` or `amazon.nova-pro-v1:0`)
+- Authentication (choose one):
+  - **Bedrock API Key**: `NEWSROOM_AI_KEY`
+  - **IAM Credentials (SigV4)**: `AWS_ACCESS_KEY_ID` + `AWS_SECRET_ACCESS_KEY`
+- Per-task model overrides & in-UI model override supported.
+
+**Option B: OpenAI-Compatible Endpoint (OpenAI, Groq, OpenRouter, Gemini)**
 - `NEWSROOM_AI_URL`: HTTPS chat completions endpoint.
 - `NEWSROOM_AI_MODEL`: Default model ID.
 - `NEWSROOM_AI_KEY`: Bearer API key (never exposed to browser).
