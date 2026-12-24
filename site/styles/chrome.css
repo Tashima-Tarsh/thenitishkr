@@ -791,3 +791,57 @@ body:not(.disha-architecture-page):not(.home-page) main .dcp-command .button.sec
   color: #ffffff !important;
   border-color: #ffffff !important;
 }
+
+/* Contrast safeguard: any white .panel / .card / figure inside a dark .hero keeps dark ink */
+body:not(.disha-architecture-page):not(.home-page) main .hero .panel h1,
+body:not(.disha-architecture-page):not(.home-page) main .hero .panel h2,
+body:not(.disha-architecture-page):not(.home-page) main .hero .panel h3,
+body:not(.disha-architecture-page):not(.home-page) main .hero .card h1,
+body:not(.disha-architecture-page):not(.home-page) main .hero .card h2,
+body:not(.disha-architecture-page):not(.home-page) main .hero .card h3 {
+  color: #0f112b !important;
+}
+
+body:not(.disha-architecture-page):not(.home-page) main .hero .panel p,
+body:not(.disha-architecture-page):not(.home-page) main .hero .panel .lead,
+body:not(.disha-architecture-page):not(.home-page) main .hero .panel li,
+body:not(.disha-architecture-page):not(.home-page) main .hero .card p,
+body:not(.disha-architecture-page):not(.home-page) main .hero .card .lead,
+body:not(.disha-architecture-page):not(.home-page) main .hero .card li,
+body:not(.disha-architecture-page):not(.home-page) main .hero figcaption {
+  color: #111322 !important;
+}
+
+body:not(.disha-architecture-page):not(.home-page) main .hero .panel .eyebrow,
+body:not(.disha-architecture-page):not(.home-page) main .hero .card .eyebrow {
+  color: #d9044d !important;
+}
+
+body:not(.disha-architecture-page):not(.home-page) main .hero .panel .breadcrumb,
+body:not(.disha-architecture-page):not(.home-page) main .hero .panel .breadcrumb a,
+body:not(.disha-architecture-page):not(.home-page) main .hero .card .breadcrumb,
+body:not(.disha-architecture-page):not(.home-page) main .hero .card .breadcrumb a {
+  color: #52576e !important;
+}
+
+body:not(.disha-architecture-page):not(.home-page) main .hero .panel .button.secondary,
+body:not(.disha-architecture-page):not(.home-page) main .hero .card .button.secondary {
+  background: #ffffff !important;
+  color: #0f112b !important;
+  border: 1px solid #cdd2df !important;
+}
+
+body:not(.disha-architecture-page):not(.home-page) main .hero .panel .button.secondary:hover,
+body:not(.disha-architecture-page):not(.home-page) main .hero .card .button.secondary:hover {
+  border-color: #0f112b !important;
+  color: #d9044d !important;
+}
+
+body:not(.disha-architecture-page):not(.home-page) main .hero .a12-visual picture {
+  background: #0b0d22 !important;
+}
+
+body:not(.disha-architecture-page):not(.home-page) main .hero .a12-visual img {
+  padding: 0 !important;
+  object-fit: cover !important;
+}
