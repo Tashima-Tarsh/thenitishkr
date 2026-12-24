@@ -237,9 +237,11 @@ function pageNode(type, canonical, title, description, html) {
 
 function ensureSpeakable(html) {
   if (/SpeakableSpecification|"speakable"/i.test(html)) return html;
+  let injected = false;
   return html.replace(
-    /(<script[^>]+type=["']application\/ld\+json["'][^>]*>)([\s\S]*?)(<\/script>)/i,
+    /(<script\b[^>]*type=["']application\/ld\+json["'][^>]*>)([\s\S]*?)(<\/script>)/gi,
     (full, open, body, close) => {
+      if (injected) return full;
       try {
         const parsed = JSON.parse(body);
         const nodes = parsed["@graph"] || [parsed];
@@ -252,6 +254,7 @@ function ensureSpeakable(html) {
           "@type": "SpeakableSpecification",
           cssSelector: ["h1", "main p:first-of-type"],
         };
+        injected = true;
         return `${open}${JSON.stringify(parsed)}${close}`;
       } catch {
         return full;
