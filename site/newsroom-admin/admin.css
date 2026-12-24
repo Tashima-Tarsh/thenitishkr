@@ -415,3 +415,4 @@ body.studio-page .nav-item.is-active{
 }
 body.studio-page.theme-dark .nav-item.is-active{background:rgba(234,179,8,.14);color:#fde68a;border-left-color:#eab308}
 body.studio-page input::placeholder,body.studio-page textarea::placeholder{color:var(--st-muted);opacity:.78}
+body.studio-page .studio-brand-logo{width:36px;height:36px;border-radius:8px;object-fit:cover;display:block;flex-shrink:0;border:1px solid rgba(201,143,63,.45)}
