@@ -200,7 +200,7 @@ if (fs.existsSync("robots.txt")) {
   }
   fs.writeFileSync(
     "robots.txt",
-    `${robots}\nSitemap: https://thenitishkr.in/news-sitemap.xml\n`
+    newsPages.length ? `${robots}\nSitemap: https://thenitishkr.in/news-sitemap.xml\n` : `${robots}\n`
   );
 }
 fs.mkdirSync("api", { recursive: true });
