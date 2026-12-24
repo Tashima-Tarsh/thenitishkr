@@ -24,6 +24,7 @@ export const Articles: CollectionConfig = {
       async ({ doc, previousDoc }) => {
         if (doc._status === 'published' && previousDoc?._status !== 'published') {
           const url = `https://thenitishkr.in/news/${doc.slug}/`
+          // 1. Instant IndexNow ping
           try {
             await fetch('https://api.indexnow.org/indexnow', {
               method: 'POST',
@@ -36,7 +37,51 @@ export const Articles: CollectionConfig = {
               }),
             })
           } catch {
-            // Non-blocking IndexNow ping
+            // Non-blocking
+          }
+
+          // 2. Trigger static site + news-sitemap.xml + sitemap.xml + feed.xml rebuild
+          const ghToken = process.env.NEWSROOM_GITHUB_TOKEN
+          if (ghToken) {
+            try {
+              await fetch(
+                'https://api.github.com/repos/Tashima-Tarsh/thenitishkr/actions/workflows/production.yml/dispatches',
+                {
+                  method: 'POST',
+                  headers: {
+                    Authorization: `Bearer ${ghToken}`,
+                    Accept: 'application/vnd.github+json',
+                    'X-GitHub-Api-Version': '2022-11-28',
+                    'User-Agent': 'THENITISHKR-Payload-CMS',
+                  },
+                  body: JSON.stringify({ ref: 'main' }),
+                },
+              )
+            } catch {
+              // Non-blocking
+            }
+          }
+
+          // 3. Optional Substack / LinkedIn automation webhooks
+          for (const envKey of ['SUBSTACK_WEBHOOK_URL', 'LINKEDIN_WEBHOOK_URL']) {
+            const hookUrl = process.env[envKey]
+            if (!hookUrl) continue
+            try {
+              await fetch(hookUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  title: doc.title,
+                  slug: doc.slug,
+                  url,
+                  excerpt: doc.excerpt,
+                  quickAnswer: doc.quickAnswer,
+                  publishedAt: doc.publishedAt || doc.updatedAt,
+                }),
+              })
+            } catch {
+              // Non-blocking
+            }
           }
         }
       },
@@ -95,6 +140,15 @@ export const Articles: CollectionConfig = {
     { name: 'excerpt', type: 'textarea', required: true },
     { name: 'coverImage', type: 'upload', relationTo: 'media' },
     { name: 'content', type: 'richText', required: true },
+    {
+      name: 'editorialTools',
+      type: 'ui',
+      admin: {
+        components: {
+          Field: '/components/EditorialAssistant#EditorialAssistant',
+        },
+      },
+    },
     {
       type: 'collapsible',
       label: 'AEO / GEO Optimization (Quick Answer, Takeaways & FAQs)',
