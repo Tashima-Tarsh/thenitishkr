@@ -1,26 +1,82 @@
 /* Unified Design Tokens — thenitishkr.in
-   Shared institutional palette, typography, radii, and elevation across all pages */
+   Single source of truth for palette, gradients, typography, spacing, radii, elevation, and motion. */
 :root {
+  /* Core Brand & Institutional Palette */
   --tnk-navy: #0f112b;
   --tnk-navy-deep: #0b0d22;
   --tnk-navy-soft: #1a1c42;
-  --tnk-crimson: #d9044d;
-  --tnk-crimson-hover: #b80340;
-  --tnk-lime: #b8f400;
-  --tnk-lime-hover: #c9ff1a;
-  --tnk-cyan: #009fe3;
-  --tnk-ink: #111322;
-  --tnk-muted: #52576e;
+  --tnk-indigo: #181544;
+  --tnk-indigo-deep: #0b0e26;
+  --tnk-indigo-mid: #262163;
+  --tnk-indigo-line: #2f2c57;
+
+  /* Accents */
+  --tnk-crimson: #ce1c59;
+  --tnk-crimson-hi: #ec1e79;
+  --tnk-crimson-hover: #aa1a55;
+  --tnk-lime: #c7ff11;
+  --tnk-lime-hover: #d4ff47;
+  --tnk-cyan: #00ccde;
+  --tnk-cyan-deep: #009fe3;
+
+  /* Ink & Surfaces */
+  --tnk-ink: #181544;
+  --tnk-ink-body: #3c3a5c;
+  --tnk-muted: #5c5b75;
+  --tnk-ink-on-dark: #ffffff;
+  --tnk-ink-on-dark-muted: #c2c1d6;
   --tnk-surface: #ffffff;
   --tnk-surface-alt: #f2f3f4;
   --tnk-surface-tint: #f8f9fb;
-  --tnk-border: #e4e6ed;
-  --tnk-border-strong: #cdd2df;
-  --tnk-font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --tnk-border: #dedede;
+  --tnk-border-strong: #c8c7d4;
+
+  /* Layered Gradients */
+  --tnk-grad-hero: radial-gradient(900px 520px at 85% 15%, rgba(0, 204, 222, 0.14), transparent 60%),
+                   radial-gradient(760px 460px at 12% 85%, rgba(206, 28, 89, 0.14), transparent 62%),
+                   linear-gradient(155deg, var(--tnk-indigo-deep) 0%, var(--tnk-indigo) 54%, var(--tnk-navy-soft) 100%);
+  --tnk-grad-surface: linear-gradient(180deg, #ffffff 0%, #f8f9fb 100%);
+  --tnk-grad-accent: linear-gradient(135deg, var(--tnk-crimson) 0%, var(--tnk-crimson-hi) 100%);
+  --tnk-grad-bar: linear-gradient(90deg, var(--tnk-cyan) 0%, var(--tnk-lime) 52%, var(--tnk-crimson) 100%);
+
+  /* Typography */
+  --tnk-font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   --tnk-font-serif: "Playfair Display", Georgia, serif;
-  --tnk-radius-sm: 4px;
+  --tnk-text-xs: 0.75rem;
+  --tnk-text-sm: 0.875rem;
+  --tnk-text-base: 1rem;
+  --tnk-text-lg: 1.125rem;
+  --tnk-text-xl: 1.3125rem;
+  --tnk-text-2xl: clamp(1.5rem, 2.4vw, 2rem);
+  --tnk-text-3xl: clamp(1.875rem, 3.2vw, 2.625rem);
+  --tnk-text-4xl: clamp(2.25rem, 4.4vw, 3.5rem);
+  --tnk-weight-normal: 400;
+  --tnk-weight-semibold: 600;
+  --tnk-weight-bold: 700;
+
+  /* Spacing & Layout */
+  --tnk-space-1: 0.25rem;
+  --tnk-space-2: 0.5rem;
+  --tnk-space-3: 0.75rem;
+  --tnk-space-4: 1rem;
+  --tnk-space-6: 1.5rem;
+  --tnk-space-8: 2rem;
+  --tnk-space-12: 3rem;
+  --tnk-space-16: 4rem;
+  --tnk-max-width: 1280px;
+
+  /* Radii & Elevation */
+  --tnk-radius-sm: 3px;
   --tnk-radius-md: 8px;
   --tnk-radius-lg: 12px;
+  --tnk-radius-pill: 9999px;
   --tnk-shadow-header: 0 12px 32px rgba(10, 12, 32, 0.16);
   --tnk-shadow-card: 0 8px 24px rgba(15, 17, 43, 0.06);
+  --tnk-shadow-lift: 0 16px 36px rgba(15, 17, 43, 0.12);
+
+  /* Motion */
+  --tnk-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --tnk-duration-fast: 160ms;
+  --tnk-duration-base: 320ms;
+  --tnk-duration-slow: 520ms;
 }

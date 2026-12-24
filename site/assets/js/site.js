@@ -759,3 +759,64 @@ function installDishaProductJourney() {
 }
 
 installDishaProductJourney();
+
+
+/* === Phase 1: Unified Motion, Scroll Progress & Header Elevation === */
+(function initUnifiedMotion() {
+  const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // 1. Reading progress bar (GPU scaleX)
+  const progressBar = document.createElement("div");
+  progressBar.className = "tnk-scroll-progress";
+  progressBar.setAttribute("aria-hidden", "true");
+  document.body.appendChild(progressBar);
+
+  const header = document.querySelector(".site-header");
+  let ticking = false;
+
+  const updateScroll = () => {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+    const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const ratio = Math.min(1, Math.max(0, scrollTop / docHeight));
+    if (!prefersReduced) {
+      progressBar.style.transform = `scaleX(${ratio})`;
+    }
+    if (header) {
+      header.classList.toggle("is-scrolled", scrollTop > 16);
+    }
+    ticking = false;
+  };
+
+  window.addEventListener("scroll", () => {
+    if (!ticking) {
+      window.requestAnimationFrame(updateScroll);
+      ticking = true;
+    }
+  }, { passive: true });
+  updateScroll();
+
+  if (prefersReduced) return;
+
+  // 2. Staggered reveal on key sections and cards below the fold
+  const targets = document.querySelectorAll(
+    "main > section:not(:first-child), main .card, main .evidence-card, main .news-card, main .pillar-card, main .case-card, [data-motion='reveal']"
+  );
+  if (!targets.length || !("IntersectionObserver" in window)) return;
+
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
+
+  targets.forEach((el, idx) => {
+    if (!el.classList.contains("tnk-reveal")) {
+      el.classList.add("tnk-reveal");
+      el.style.transitionDelay = `${Math.min((idx % 4) * 55, 165)}ms`;
+    }
+    revealObserver.observe(el);
+  });
+})();

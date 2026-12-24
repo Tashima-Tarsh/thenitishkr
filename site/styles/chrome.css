@@ -2,41 +2,41 @@
    Loaded last in <head> so every page (/intelligence/, /disha/, /article-12/,
    /news/, /about/, /books/, etc.) shares the exact homepage header, footer,
    colors (#181544, #ce1c59, #c7ff11, #00ccde, #f2f3f4), and Inter typography. */
-@import url("/styles/tokens.css?v=20261224-v1");
+@import url("/styles/tokens.css?v=20261224-v2");
 
 :root {
-  --ivory: #ffffff;
-  --paper: #ffffff;
-  --paper-2: #f2f3f4;
-  --ink: #3c3a5c;
-  --muted: #5c5b75;
-  --line: #dedede;
-  --navy: #181544;
-  --blue: #262163;
-  --red: #181544;
-  --red-2: #ce1c59;
-  --gold: #ce1c59;
-  --charcoal: #181544;
-  --shadow: 0 6px 20px rgba(24, 21, 68, 0.06);
-  --glow: 0 6px 20px rgba(24, 21, 68, 0.06);
-  --radius: 3px;
-  --max: 1280px;
-  --serif: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --ivory: var(--tnk-surface);
+  --paper: var(--tnk-surface);
+  --paper-2: var(--tnk-surface-alt);
+  --ink: var(--tnk-ink-body);
+  --muted: var(--tnk-muted);
+  --line: var(--tnk-border);
+  --navy: var(--tnk-indigo);
+  --blue: var(--tnk-indigo-mid);
+  --red: var(--tnk-indigo);
+  --red-2: var(--tnk-crimson);
+  --gold: var(--tnk-crimson);
+  --charcoal: var(--tnk-indigo);
+  --shadow: var(--tnk-shadow-card);
+  --glow: var(--tnk-shadow-card);
+  --radius: var(--tnk-radius-sm);
+  --max: var(--tnk-max-width);
+  --serif: var(--tnk-font-sans);
 
-  --chrome-indigo: #181544;
-  --chrome-indigo-deep: #0b0e26;
-  --chrome-indigo-line: #2f2c57;
-  --chrome-magenta: #ce1c59;
-  --chrome-magenta-dark: #aa1a55;
-  --chrome-lime: #c7ff11;
-  --chrome-cyan: #00ccde;
-  --chrome-footer: #f2f3f4;
-  --chrome-border: #dedede;
-  --chrome-border-mid: #c8c7d4;
-  --chrome-body: #3c3a5c;
-  --chrome-muted: #5c5b75;
-  --chrome-on-dark-muted: #c2c1d6;
-  --chrome-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --chrome-indigo: var(--tnk-indigo);
+  --chrome-indigo-deep: var(--tnk-indigo-deep);
+  --chrome-indigo-line: var(--tnk-indigo-line);
+  --chrome-magenta: var(--tnk-crimson);
+  --chrome-magenta-dark: var(--tnk-crimson-hover);
+  --chrome-lime: var(--tnk-lime);
+  --chrome-cyan: var(--tnk-cyan);
+  --chrome-footer: var(--tnk-surface-alt);
+  --chrome-border: var(--tnk-border);
+  --chrome-border-mid: var(--tnk-border-strong);
+  --chrome-body: var(--tnk-ink-body);
+  --chrome-muted: var(--tnk-muted);
+  --chrome-on-dark-muted: var(--tnk-ink-on-dark-muted);
+  --chrome-font: var(--tnk-font-sans);
 }
 
 body {
@@ -907,4 +907,54 @@ body:not(.disha-architecture-page):not(.home-page) main .hero .a12-visual {
 body:not(.disha-architecture-page):not(.home-page) main .hero .a12-visual figcaption {
   background: #ffffff !important;
   color: #111322 !important;
+}
+
+/* === Phase 1 Unified Motion, Gradient Bar & Glass Header === */
+.tnk-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 9999;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: var(--tnk-grad-bar);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.site-header {
+  transition: box-shadow var(--tnk-duration-base) var(--tnk-ease-out),
+              background-color var(--tnk-duration-base) var(--tnk-ease-out),
+              backdrop-filter var(--tnk-duration-base) var(--tnk-ease-out);
+}
+
+.site-header.is-scrolled {
+  box-shadow: var(--tnk-shadow-header);
+  backdrop-filter: saturate(140%) blur(10px);
+}
+
+.tnk-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity var(--tnk-duration-slow) var(--tnk-ease-out),
+              transform var(--tnk-duration-slow) var(--tnk-ease-out);
+  will-change: opacity, transform;
+}
+
+.tnk-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tnk-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .tnk-scroll-progress {
+    display: none !important;
+  }
 }

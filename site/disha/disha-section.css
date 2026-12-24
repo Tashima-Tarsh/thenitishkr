@@ -11,10 +11,10 @@ body.disha-architecture-page {
   --mantle-border-strong: rgba(255, 255, 255, 0.24);
   --mantle-ink: #f5f2f7;
   --mantle-muted: #b8b2c2;
-  --mantle-pink: #ce1c59;
+  --mantle-pink: var(--tnk-crimson);
   --mantle-pink-glow: #ec487e;
-  --mantle-lime: #c7ff11;
-  --mantle-cyan: #00ccde;
+  --mantle-lime: var(--tnk-lime);
+  --mantle-cyan: var(--tnk-cyan);
   --mantle-max: 1220px;
   background: var(--mantle-bg) !important;
   color: var(--mantle-ink) !important;
