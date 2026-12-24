@@ -40,6 +40,16 @@ jobs:
       - name: Typecheck Payload CMS
         run: npx tsc --noEmit
 
+      - name: Migrate D1 database
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          NODE_ENV: production
+          PAYLOAD_SECRET: ${{ secrets.PAYLOAD_SECRET || 'thenitishkr-cms-build-secret-2026' }}
+        run: |
+          npx payload migrate
+          npx wrangler d1 execute D1 --command "PRAGMA optimize" --remote
+
       - name: Build OpenNext Cloudflare Worker
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
