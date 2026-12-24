@@ -242,15 +242,48 @@
   text-decoration: none;
 }
 
-/* ---------- National Press Coverage Grid ---------- */
+/* ---------- National Press Coverage Grid (site.js renders .archive-featured + .archive-sequence inside) ---------- */
 .news-room #press-coverage {
   border-top: 1px solid #dedede;
 }
 
-.media-coverage-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+.news-room .media-coverage-grid {
+  display: block !important;
+}
+
+.news-room .media-coverage-grid .archive-featured,
+.news-room .media-coverage-grid .archive-sequence {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+  margin-bottom: 18px;
+}
+
+.news-room .archive-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.news-room .archive-pagination button {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid #c8c7d4;
+  border-radius: 3px;
+  background: #ffffff;
+  color: #181544;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.news-room .archive-pagination button.is-active {
+  border-color: #181544;
+  background: #181544;
+  color: #ffffff;
 }
 
 .media-card {
@@ -334,7 +367,7 @@
   text-decoration: none;
 }
 
-/* ---------- Compact Live Publications Feed (no 17,000px wall) ---------- */
+/* ---------- Compact Live Publications Feed (2x2 balanced rows for 4-item chunks) ---------- */
 .news-room #news-publications {
   border-top: 1px solid #dedede;
 }
@@ -345,10 +378,16 @@
   font-size: 13px;
 }
 
-.publication-grid .archive-featured {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+.news-room .publication-grid {
+  display: block !important;
+}
+
+.news-room .publication-grid .archive-featured,
+.news-room .publication-grid .archive-sequence {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 18px !important;
+  margin-bottom: 18px;
 }
 
 .publication-card {
@@ -413,55 +452,85 @@
 }
 
 /* ---------- External Press Records & Trust ---------- */
-.external-press-records {
-  width: min(100% - 48px, 1280px);
-  margin-inline: auto;
-  padding: 48px 0;
-  border-top: 1px solid #dedede;
+.news-room .external-press-records {
+  width: min(100% - 48px, 1280px) !important;
+  margin-inline: auto !important;
+  padding: 48px 0 !important;
+  border-top: 1px solid #dedede !important;
+  border-bottom: 0 !important;
+  background: transparent !important;
 }
 
-.external-press-records__grid,
-.news-trust-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-  margin-top: 22px;
+.news-room .external-press-records__inner {
+  width: 100% !important;
+  max-width: none !important;
+  padding: 0 !important;
 }
 
-.press-record-card,
-.news-trust-grid article {
-  padding: 22px;
-  border: 1px solid #dedede;
-  border-top: 2px solid #181544;
-  background: #ffffff;
-  display: flex;
-  flex-direction: column;
+.news-room .section-kicker {
+  color: #ce1c59 !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
 }
 
-.press-record-card__label,
-.news-trust-grid span {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #ce1c59;
-  margin-bottom: 8px;
+.news-room .external-press-records__grid,
+.news-room .news-trust-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 20px !important;
+  margin-top: 22px !important;
 }
 
-.press-record-card h3,
-.news-trust-grid h2 {
-  margin: 0 0 10px;
+.news-room .press-record-card,
+.news-room .news-trust-grid article {
+  padding: 24px !important;
+  border: 1px solid #dedede !important;
+  border-top: 2px solid #181544 !important;
+  border-radius: 3px !important;
+  background: #ffffff !important;
+  box-shadow: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.news-room .press-record-card__label,
+.news-room .news-trust-grid span {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  color: #ce1c59 !important;
+  margin-bottom: 8px !important;
+}
+
+.news-room .press-record-card h3,
+.news-room .news-trust-grid h2 {
+  margin: 0 0 10px !important;
   font-size: 18px !important;
-  color: #181544;
+  color: #181544 !important;
 }
 
-.press-record-card a,
-.news-trust-grid a {
-  margin-top: auto;
-  color: #ce1c59;
-  font-size: 13px;
-  font-weight: 700;
-  text-decoration: none;
+.news-room .press-record-card p,
+.news-room .news-trust-grid p {
+  margin: 0 0 18px !important;
+  color: #3c3a5c !important;
+  font-size: 14px !important;
+}
+
+.news-room .press-record-card a,
+.news-room .news-trust-grid a {
+  align-self: flex-start !important;
+  margin-top: auto !important;
+  padding: 8px 14px !important;
+  border: 1px solid #ce1c59 !important;
+  border-radius: 3px !important;
+  background: transparent !important;
+  color: #ce1c59 !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
 }
 
 @media (hover: hover) {
@@ -492,10 +561,12 @@
     border-bottom: 1px solid #dedede;
   }
   .news-record-grid,
-  .media-coverage-grid,
-  .publication-grid .archive-featured,
-  .external-press-records__grid,
-  .news-trust-grid {
+  .news-room .media-coverage-grid .archive-featured,
+  .news-room .media-coverage-grid .archive-sequence,
+  .news-room .publication-grid .archive-featured,
+  .news-room .publication-grid .archive-sequence,
+  .news-room .external-press-records__grid,
+  .news-room .news-trust-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 }
@@ -503,14 +574,16 @@
 @media (max-width: 680px) {
   .news-room > .section,
   .news-room .tone-band > .section,
-  .external-press-records {
-    width: min(100% - 32px, 1280px);
+  .news-room .external-press-records {
+    width: min(100% - 32px, 1280px) !important;
   }
   .news-record-grid,
-  .media-coverage-grid,
-  .publication-grid .archive-featured,
-  .external-press-records__grid,
-  .news-trust-grid {
+  .news-room .media-coverage-grid .archive-featured,
+  .news-room .media-coverage-grid .archive-sequence,
+  .news-room .publication-grid .archive-featured,
+  .news-room .publication-grid .archive-sequence,
+  .news-room .external-press-records__grid,
+  .news-room .news-trust-grid {
     grid-template-columns: 1fr !important;
   }
 }
