@@ -862,3 +862,49 @@ body .breadcrumbs a {
   align-items: center;
   min-height: 24px;
 }
+
+/* Article 12 & DCP sub-nav CTA + hero contrast/visual fixes */
+body:not(.disha-architecture-page):not(.home-page) main .a12-page-nav__cta,
+body:not(.disha-architecture-page):not(.home-page) main .dcp-page-nav__cta {
+  background: #181544 !important;
+  border-color: #181544 !important;
+  color: #ffffff !important;
+}
+body:not(.disha-architecture-page):not(.home-page) main .a12-page-nav__cta:hover,
+body:not(.disha-architecture-page):not(.home-page) main .dcp-page-nav__cta:hover {
+  background: #ffffff !important;
+  color: #181544 !important;
+}
+
+body:not(.disha-architecture-page):not(.home-page) main .hero .a12-hero-copy h1,
+body:not(.disha-architecture-page):not(.home-page) main .hero .a12-hero-copy h2,
+body:not(.disha-architecture-page):not(.home-page) main .hero .a12-hero-copy h3 {
+  color: #0f112b !important;
+}
+body:not(.disha-architecture-page):not(.home-page) main .hero .a12-hero-copy p,
+body:not(.disha-architecture-page):not(.home-page) main .hero .a12-hero-copy .lead,
+body:not(.disha-architecture-page):not(.home-page) main .hero .a12-hero-copy .hero-line {
+  color: #111322 !important;
+}
+body:not(.disha-architecture-page):not(.home-page) main .hero .a12-hero-copy .eyebrow {
+  color: #d9044d !important;
+}
+body:not(.disha-architecture-page):not(.home-page) main .hero .a12-hero-copy .button.secondary {
+  background: #ffffff !important;
+  color: #0f112b !important;
+  border: 1px solid #cdd2df !important;
+}
+body:not(.disha-architecture-page):not(.home-page) main .hero .a12-hero-copy .button.secondary:hover {
+  border-color: #0f112b !important;
+  color: #d9044d !important;
+}
+
+body:not(.disha-architecture-page):not(.home-page) main .hero .a12-visual {
+  border-left: 0 !important;
+  padding-left: 0 !important;
+  background: #0b0d22 !important;
+}
+body:not(.disha-architecture-page):not(.home-page) main .hero .a12-visual figcaption {
+  background: #ffffff !important;
+  color: #111322 !important;
+}
