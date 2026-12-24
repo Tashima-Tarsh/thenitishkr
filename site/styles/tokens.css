@@ -1,0 +1,26 @@
+/* Unified Design Tokens — thenitishkr.in
+   Shared institutional palette, typography, radii, and elevation across all pages */
+:root {
+  --tnk-navy: #0f112b;
+  --tnk-navy-deep: #0b0d22;
+  --tnk-navy-soft: #1a1c42;
+  --tnk-crimson: #d9044d;
+  --tnk-crimson-hover: #b80340;
+  --tnk-lime: #b8f400;
+  --tnk-lime-hover: #c9ff1a;
+  --tnk-cyan: #009fe3;
+  --tnk-ink: #111322;
+  --tnk-muted: #52576e;
+  --tnk-surface: #ffffff;
+  --tnk-surface-alt: #f2f3f4;
+  --tnk-surface-tint: #f8f9fb;
+  --tnk-border: #e4e6ed;
+  --tnk-border-strong: #cdd2df;
+  --tnk-font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --tnk-font-serif: "Playfair Display", Georgia, serif;
+  --tnk-radius-sm: 4px;
+  --tnk-radius-md: 8px;
+  --tnk-radius-lg: 12px;
+  --tnk-shadow-header: 0 12px 32px rgba(10, 12, 32, 0.16);
+  --tnk-shadow-card: 0 8px 24px rgba(15, 17, 43, 0.06);
+}

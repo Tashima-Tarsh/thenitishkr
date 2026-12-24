@@ -2,6 +2,7 @@
    Loaded last in <head> so every page (/intelligence/, /disha/, /article-12/,
    /news/, /about/, /books/, etc.) shares the exact homepage header, footer,
    colors (#181544, #ce1c59, #c7ff11, #00ccde, #f2f3f4), and Inter typography. */
+@import url("/styles/tokens.css?v=20261224-v1");
 
 :root {
   --ivory: #ffffff;
