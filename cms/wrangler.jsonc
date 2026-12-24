@@ -22,5 +22,8 @@
       "database_name": "thenitishkr-payload-cms",
       "remote": true
     }
-  ]
+  ],
+  "observability": {
+    "enabled": true
+  }
 }
