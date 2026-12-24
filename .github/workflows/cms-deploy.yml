@@ -46,9 +46,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           NODE_ENV: production
           PAYLOAD_SECRET: ${{ secrets.PAYLOAD_SECRET || 'thenitishkr-cms-build-secret-2026' }}
-        run: |
-          npx payload migrate
-          npx wrangler d1 execute D1 --command "PRAGMA optimize" --remote
+        run: npx payload migrate
 
       - name: Build OpenNext Cloudflare Worker
         env:
