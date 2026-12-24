@@ -60,24 +60,25 @@ jobs:
             const path = require("path");
             const previewPropsPath = ".next/server/preview-props.json";
             const previewProps = fs.existsSync(previewPropsPath) ? fs.readFileSync(previewPropsPath, "utf8") : "{}";
+            let patched = 0;
             function walk(dir) {
               for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
                 const p = path.join(dir, ent.name);
                 if (ent.isDirectory()) walk(p);
                 else if (ent.name.endsWith(".mjs") || ent.name.endsWith(".js")) {
                   let c = fs.readFileSync(p, "utf8");
-                  if (c.includes("p.endsWith(\"prefetch-hints\")")) {
-                    c = c.replace(
-                      "p.endsWith(\"prefetch-hints\")",
-                      "p.endsWith(\"prefetch-hints\")) return {}; if (p.endsWith(\"preview-props\")) return " + previewProps + "; if (false"
-                    );
+                  const re = /throw new Error\((`|\x27|")Unexpected loadManifest\(/g;
+                  if (re.test(c)) {
+                    c = c.replace(re, "if(String(arguments[0]).endsWith(\"preview-props.json\"))return " + previewProps + ";throw new Error($1Unexpected loadManifest(");
                     fs.writeFileSync(p, c);
+                    patched++;
                     console.log("Patched preview-props.json in", p);
                   }
                 }
               }
             }
             walk(".open-next");
+            if (!patched) throw new Error("Did not find Unexpected loadManifest in .open-next");
           '
 
       - name: Deploy Payload CMS Worker
