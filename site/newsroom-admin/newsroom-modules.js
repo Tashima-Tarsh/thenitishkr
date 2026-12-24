@@ -558,7 +558,17 @@
           text: pg.text,
         });
       }
-      if (st) st.textContent = `Extracted ${res.pageCount} page(s) via ${res.method}.`;
+      let syncNote = 'Saved locally (IndexedDB).';
+      try {
+        const fd = new FormData();
+        fd.append('file', file);
+        fd.append('title', file.name);
+        fd.append('visibility', $('resVisibility')?.value || 'private');
+        fd.append('pagesJson', JSON.stringify(res.pages.slice(0, 120)));
+        const upRes = await fetch('/api/newsroom/research', { method: 'POST', body: fd, credentials: 'same-origin' });
+        if (upRes.ok) syncNote = 'Synced to Cloudflare R2 + D1.';
+      } catch {}
+      if (st) st.textContent = `Extracted ${res.pageCount} page(s) via ${res.method}. ${syncNote}`;
       refreshResearchDocs();
     } catch (err) {
       if (st) st.textContent = err.message;
@@ -567,12 +577,24 @@
 
   async function refreshResearchDocs() {
     const list = $('researchDocsList');
-    if (!list || !window.NewsroomLibs) return;
-    const docs = await window.NewsroomLibs.newsroomDb.research.orderBy('createdAt').reverse().toArray();
-    list.replaceChildren(...docs.map(d => {
+    if (!list) return;
+    let serverDocs = [];
+    try {
+      const sr = await apiJson('/api/newsroom/research');
+      if (sr.configured && Array.isArray(sr.documents)) serverDocs = sr.documents;
+    } catch {}
+    const localDocs = window.NewsroomLibs
+      ? await window.NewsroomLibs.newsroomDb.research.orderBy('createdAt').reverse().toArray()
+      : [];
+    const seen = new Set(serverDocs.map(d => d.title || d.filename));
+    const combined = [
+      ...serverDocs.map(d => ({ title: d.title || d.filename, visibility: d.visibility || 'private', pageCount: d.page_count || 1, method: 'Cloud R2/D1' })),
+      ...localDocs.filter(d => !seen.has(d.title)).map(d => ({ title: d.title, visibility: d.visibility || 'private', pageCount: d.pageCount || 1, method: d.extractionMethod || 'Local' })),
+    ];
+    list.replaceChildren(...combined.map(d => {
       const row = document.createElement('div');
       row.className = 'nr-list-item';
-      row.innerHTML = `<div><strong>${d.title}</strong><small>${d.visibility.toUpperCase()} · ${d.pageCount} page(s) · ${d.extractionMethod}</small></div>`;
+      row.innerHTML = `<div><strong>${d.title}</strong><small>${String(d.visibility).toUpperCase()} · ${d.pageCount} page(s) · ${d.method}</small></div>`;
       return row;
     }));
   }
