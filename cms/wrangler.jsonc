@@ -13,7 +13,8 @@
   },
   "vars": {
     "CLERK_PUBLISHABLE_KEY": "pk_live_Y2xlcmsuYXV0aC50aGVuaXRpc2hrci5pbiQ",
-    "CLERK_FRONTEND_API": "clerk.auth.thenitishkr.in"
+    "CLERK_FRONTEND_API": "clerk.auth.thenitishkr.in",
+    "NEWSROOM_ALLOWED_EMAIL": "nitish@thenitishkr.in"
   },
   "d1_databases": [
     {
