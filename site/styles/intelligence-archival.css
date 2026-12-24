@@ -487,6 +487,9 @@ body.intel-archival .arch-card h3 {
   color: var(--arch-ink);
 }
 .docket-title a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   color: var(--arch-ink);
   text-decoration: none;
 }
