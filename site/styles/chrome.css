@@ -244,6 +244,9 @@ body .utility-bar__wrap {
 }
 
 body .utility-bar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   color: var(--chrome-on-dark-muted);
   text-decoration: none;
   white-space: nowrap;
@@ -484,10 +487,13 @@ body .site-footer .footer-col ul {
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 8px;
+  gap: 4px;
 }
 
 body .site-footer .footer-col a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   color: var(--chrome-body);
   font-size: 13px;
   text-decoration: none;
@@ -515,6 +521,9 @@ body .site-footer .footer-legal {
 
 body .site-footer .footer-legal a,
 body .site-footer .footer-legal button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   padding: 0;
   border: 0;
   background: none;
@@ -844,4 +853,12 @@ body:not(.disha-architecture-page):not(.home-page) main .hero .a12-visual pictur
 body:not(.disha-architecture-page):not(.home-page) main .hero .a12-visual img {
   padding: 0 !important;
   object-fit: cover !important;
+}
+
+/* WCAG 2.2 touch target floor */
+body .breadcrumb a,
+body .breadcrumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
 }
