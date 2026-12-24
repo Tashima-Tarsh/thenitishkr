@@ -73,7 +73,7 @@ export const clerkAuthStrategy: AuthStrategy = {
     const verified = await verifyClerkJwt(token, fapi)
     if (!verified?.email) return { user: null }
 
-    const allowed = (process.env.NEWSROOM_ALLOWED_EMAIL || '')
+    const allowed = (process.env.NEWSROOM_ALLOWED_EMAIL || 'nitish@thenitishkr.in')
       .split(',')
       .map((s) => s.trim().toLowerCase())
       .filter(Boolean)
@@ -95,7 +95,7 @@ export const clerkAuthStrategy: AuthStrategy = {
       collection: 'users',
       data: {
         email: verified.email.toLowerCase(),
-        password: crypto.randomUUID() + crypto.randomUUID(),
+        
       },
     })
     return { user: { ...created, collection: 'users' } }

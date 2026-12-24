@@ -7,7 +7,15 @@ export const Users: CollectionConfig = {
     useAsTitle: 'email',
   },
   auth: {
+    disableLocalStrategy: true,
     strategies: [clerkAuthStrategy],
   },
-  fields: [],
+  fields: [
+    {
+      name: 'email',
+      type: 'email',
+      required: true,
+      unique: true,
+    },
+  ],
 }
