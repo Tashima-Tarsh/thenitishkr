@@ -3,7 +3,7 @@ import type { Adapter } from '@payloadcms/plugin-cloud-storage/types'
 import { getStorageFilePath } from '@payloadcms/plugin-cloud-storage/utilities'
 import type { Config, Plugin } from 'payload'
 
-const CHUNK_SIZE = 512 * 1024 // 512 KB binary (~683 KB base64, safely under D1 1 MB row limit)
+const CHUNK_SIZE = 256 * 1024 // 256 KB binary (~349 KB base64, safely under D1 1 MB statement limit)
 
 let schemaReady = false
 
@@ -28,16 +28,13 @@ function createD1Adapter(db: D1Database): Adapter {
       await db.prepare('DELETE FROM _media_blobs WHERE key = ?').bind(storageFilePath).run()
 
       const totalChunks = Math.max(1, Math.ceil(buf.length / CHUNK_SIZE))
-      const statements: D1PreparedStatement[] = []
       for (let i = 0; i < totalChunks; i++) {
         const slice = buf.subarray(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE)
-        statements.push(
-          db
-            .prepare('INSERT INTO _media_blobs (key, chunk_index, mime_type, data) VALUES (?, ?, ?, ?)')
-            .bind(storageFilePath, i, mimeType, slice.toString('base64')),
-        )
+        await db
+          .prepare('INSERT INTO _media_blobs (key, chunk_index, mime_type, data) VALUES (?, ?, ?, ?)')
+          .bind(storageFilePath, i, mimeType, slice.toString('base64'))
+          .run()
       }
-      await db.batch(statements)
     },
     handleDelete: async ({ storageFilePath }) => {
       await ensureMediaBlobsTable(db)

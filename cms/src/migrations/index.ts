@@ -1,5 +1,6 @@
 import * as migration_20261224_123715_initial from './20261224_123715_initial';
 import * as migration_20261224_213022_add_distribution_checkboxes from './20261224_213022_add_distribution_checkboxes';
+import * as migration_20261224_213804_media_alt_optional from './20261224_213804_media_alt_optional';
 
 export const migrations = [
   {
@@ -10,6 +11,11 @@ export const migrations = [
   {
     up: migration_20261224_213022_add_distribution_checkboxes.up,
     down: migration_20261224_213022_add_distribution_checkboxes.down,
-    name: '20261224_213022_add_distribution_checkboxes'
+    name: '20261224_213022_add_distribution_checkboxes',
+  },
+  {
+    up: migration_20261224_213804_media_alt_optional.up,
+    down: migration_20261224_213804_media_alt_optional.down,
+    name: '20261224_213804_media_alt_optional'
   },
 ];

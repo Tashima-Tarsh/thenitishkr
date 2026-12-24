@@ -5,11 +5,20 @@ export const Media: CollectionConfig = {
   access: {
     read: () => true,
   },
+  hooks: {
+    beforeValidate: [
+      ({ data }) => {
+        if (data && !data.alt && data.filename) {
+          data.alt = String(data.filename).replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ')
+        }
+        return data
+      },
+    ],
+  },
   fields: [
     {
       name: 'alt',
       type: 'text',
-      required: true,
     },
   ],
   upload: {
