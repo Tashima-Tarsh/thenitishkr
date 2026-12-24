@@ -92,10 +92,10 @@ async function signAwsV4Headers(opts: {
   const dateStamp = amzDate.slice(0, 8)
   const payloadHash = await sha256Hex(opts.body)
 
-  // Path segments in URL.pathname are already percent-encoded once; SigV4 requires canonical URI
+  // Non-S3 AWS services (including Bedrock) require double-encoding of URI path segments in SigV4
   const canonicalUri = opts.url.pathname
     .split('/')
-    .map((seg) => encodeURIComponent(decodeURIComponent(seg)))
+    .map((seg) => encodeURIComponent(seg))
     .join('/')
 
   const headerPairs: Array<[string, string]> = [
