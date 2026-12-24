@@ -53,7 +53,32 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           PAYLOAD_SECRET: ${{ secrets.PAYLOAD_SECRET || 'thenitishkr-cms-build-secret-2026' }}
-        run: npx opennextjs-cloudflare build
+        run: |
+          npx opennextjs-cloudflare build
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            const previewPropsPath = ".next/server/preview-props.json";
+            const previewProps = fs.existsSync(previewPropsPath) ? fs.readFileSync(previewPropsPath, "utf8") : "{}";
+            function walk(dir) {
+              for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+                const p = path.join(dir, ent.name);
+                if (ent.isDirectory()) walk(p);
+                else if (ent.name.endsWith(".mjs") || ent.name.endsWith(".js")) {
+                  let c = fs.readFileSync(p, "utf8");
+                  if (c.includes("p.endsWith(\"prefetch-hints\")")) {
+                    c = c.replace(
+                      "p.endsWith(\"prefetch-hints\")",
+                      "p.endsWith(\"prefetch-hints\")) return {}; if (p.endsWith(\"preview-props\")) return " + previewProps + "; if (false"
+                    );
+                    fs.writeFileSync(p, c);
+                    console.log("Patched preview-props.json in", p);
+                  }
+                }
+              }
+            }
+            walk(".open-next");
+          '
 
       - name: Deploy Payload CMS Worker
         uses: cloudflare/wrangler-action@v3
