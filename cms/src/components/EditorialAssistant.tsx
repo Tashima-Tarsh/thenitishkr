@@ -2,49 +2,129 @@
 import React, { useState } from 'react'
 import { useAllFormFields } from '@payloadcms/ui'
 
+type AuditResult = {
+  score: number
+  wordCount: number
+  checks: Array<{ pillar: 'SEO' | 'AEO' | 'GEO'; label: string; passed: boolean; detail: string; weight: number }>
+  keywords: string[]
+  hashtags: string[]
+  llmsTxtEntry: string
+  jsonLd: string
+}
+
+type TrendsResult = {
+  items: Array<{ source: string; title: string; link: string }>
+  keywords: string[]
+  hashtags: string[]
+}
+
+type InspectionResult = {
+  url: string
+  title: string
+  metaDesc: string
+  canonical: string
+  hasJsonLd: boolean
+  wordCount: number
+  h1s: string[]
+  h2s: string[]
+  outboundDomains: string[]
+}
+
 export const EditorialAssistant: React.FC = () => {
   const [fields] = useAllFormFields()
   const [busy, setBusy] = useState(false)
   const [status, setStatus] = useState('')
+  const [competitorUrl, setCompetitorUrl] = useState('')
+  const [audit, setAudit] = useState<AuditResult | null>(null)
+  const [trends, setTrends] = useState<TrendsResult | null>(null)
+  const [inspection, setInspection] = useState<InspectionResult | null>(null)
   const [kit, setKit] = useState<{
     canonical?: string
     linkedinPost?: string
     linkedinShareUrl?: string
+    xPost?: string
+    xShareUrl?: string
     substackPost?: string
     substackPublishUrl?: string
     aiOutput?: string
   } | null>(null)
+
+  const readArrayRows = (prefix: string) => {
+    const rows: Array<Record<string, string>> = []
+    if (!fields) return rows
+    const indices = new Set<number>()
+    for (const key of Object.keys(fields)) {
+      const m = key.match(new RegExp(`^${prefix}\\.(\\d+)\\.`))
+      if (m) indices.add(Number(m[1]))
+    }
+    for (const idx of [...indices].sort((a, b) => a - b)) {
+      const row: Record<string, string> = {}
+      for (const [k, v] of Object.entries(fields)) {
+        const m = k.match(new RegExp(`^${prefix}\\.${idx}\\.(.+)$`))
+        if (m && v?.value !== undefined) row[m[1]] = String(v.value)
+      }
+      rows.push(row)
+    }
+    return rows
+  }
 
   const readArticle = () => ({
     title: String(fields?.title?.value || ''),
     slug: String(fields?.slug?.value || ''),
     excerpt: String(fields?.excerpt?.value || ''),
     quickAnswer: String(fields?.quickAnswer?.value || ''),
+    articleType: String(fields?.articleType?.value || 'NewsArticle'),
+    language: String(fields?.language?.value || 'en-IN'),
     content: fields?.content?.value,
-    takeaways: [] as Array<{ point?: string }>,
+    takeaways: readArrayRows('takeaways') as Array<{ point?: string }>,
+    faqs: readArrayRows('faqs') as Array<{ question?: string; answer?: string }>,
+    sources: readArrayRows('sources') as Array<{ title?: string; url?: string; organization?: string }>,
   })
 
-  const runTool = async (action: 'humanise' | 'translate' | 'distribution', targetLang?: 'en-IN' | 'hi-IN') => {
+  const runTool = async (
+    action: 'humanise' | 'translate' | 'distribution' | 'audit' | 'trends' | 'inspect_url',
+    targetLang?: 'en-IN' | 'hi-IN',
+  ) => {
     setBusy(true)
     setStatus('Running…')
     try {
       const res = await fetch('/api/editorial-tools', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action, targetLang, article: readArticle() }),
+        body: JSON.stringify({
+          action,
+          targetLang,
+          targetUrl: action === 'inspect_url' ? competitorUrl.trim() : undefined,
+          article: readArticle(),
+        }),
       })
       const data = (await res.json()) as Record<string, unknown>
       if (!res.ok) {
         setStatus(String(data.error || `Error ${res.status}`))
+      } else if (action === 'audit') {
+        const a = data.audit as AuditResult
+        setAudit(a)
+        setStatus(`SEO/AEO/GEO Audit complete: ${a.score}/100 (${a.wordCount} words).`)
+      } else if (action === 'trends') {
+        const t = data.trends as TrendsResult
+        setTrends(t)
+        setStatus(`Loaded ${t.items.length} live India trends & hashtags.`)
+      } else if (action === 'inspect_url') {
+        const insp = data.inspection as InspectionResult
+        setInspection(insp)
+        setStatus(`Inspected ${insp.url} (${insp.wordCount} words).`)
       } else if (action === 'distribution') {
-        setKit({
+        setKit((prev) => ({
+          ...(prev || {}),
           canonical: String(data.canonical || ''),
           linkedinPost: String(data.linkedinPost || ''),
           linkedinShareUrl: String(data.linkedinShareUrl || ''),
+          xPost: String(data.xPost || ''),
+          xShareUrl: String(data.xShareUrl || ''),
           substackPost: String(data.substackPost || ''),
           substackPublishUrl: String(data.substackPublishUrl || ''),
-        })
-        setStatus('Substack & LinkedIn distribution kit ready.')
+        }))
+        setStatus('Substack, LinkedIn & X distribution kit ready.')
       } else {
         setKit((prev) => ({ ...(prev || {}), aiOutput: String(data.output || '') }))
         setStatus(action === 'translate' ? `Translated (${targetLang}).` : 'Humanised draft ready.')
@@ -64,11 +144,17 @@ export const EditorialAssistant: React.FC = () => {
   return (
     <div style={{ border: '1px solid var(--theme-elevation-150)', borderRadius: 8, padding: 16, marginTop: 12 }}>
       <p style={{ margin: '0 0 10px', fontWeight: 700, fontSize: 13 }}>
-        Editorial AI &amp; Distribution (Humaniser · Translator · Substack · LinkedIn)
+        Newsroom Growth Suite (SEO/AEO/GEO · Live Trends · Competitor Inspector · AI · Distribution)
       </p>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-        <button type="button" disabled={busy} onClick={() => runTool('distribution')} style={btnStyle}>
-          Generate Substack &amp; LinkedIn Kit
+        <button type="button" disabled={busy} onClick={() => runTool('audit')} style={btnStyle}>
+          Run SEO / AEO / GEO Audit
+        </button>
+        <button type="button" disabled={busy} onClick={() => runTool('trends')} style={btnSecStyle}>
+          Live Trends &amp; Hashtags (IN)
+        </button>
+        <button type="button" disabled={busy} onClick={() => runTool('distribution')} style={btnSecStyle}>
+          Substack, LinkedIn &amp; X Kit
         </button>
         <button type="button" disabled={busy} onClick={() => runTool('humanise')} style={btnSecStyle}>
           Humanise Prose
@@ -80,7 +166,98 @@ export const EditorialAssistant: React.FC = () => {
           Translate → English
         </button>
       </div>
+
+      <div style={{ display: 'flex', gap: 8, marginTop: 10 }}>
+        <input
+          type="url"
+          value={competitorUrl}
+          onChange={(e) => setCompetitorUrl(e.target.value)}
+          placeholder="https://example.com/competitor-article (inspect SEO, headings & outbound links)"
+          style={{
+            flex: 1,
+            padding: '6px 10px',
+            borderRadius: 6,
+            border: '1px solid var(--theme-elevation-200)',
+            background: 'var(--theme-input-bg)',
+            color: 'var(--theme-text)',
+            fontSize: 12,
+          }}
+        />
+        <button
+          type="button"
+          disabled={busy || !competitorUrl.trim()}
+          onClick={() => runTool('inspect_url')}
+          style={btnSecStyle}
+        >
+          Inspect URL
+        </button>
+      </div>
+
       {status ? <p style={{ margin: '10px 0 0', fontSize: 12, color: 'var(--theme-elevation-600)' }}>{status}</p> : null}
+
+      {audit ? (
+        <div style={{ marginTop: 12, borderTop: '1px solid var(--theme-elevation-150)', paddingTop: 10 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
+            <strong style={{ fontSize: 12 }}>
+              SEO / AEO / GEO Score: {audit.score}/100 · {audit.wordCount} words
+            </strong>
+            <div style={{ display: 'flex', gap: 8 }}>
+              <button type="button" onClick={() => copyText(audit.jsonLd, 'JSON-LD schema')} style={btnMiniStyle}>
+                Copy JSON-LD
+              </button>
+              <button type="button" onClick={() => copyText(audit.llmsTxtEntry, 'llms.txt entry')} style={btnMiniStyle}>
+                Copy llms.txt
+              </button>
+            </div>
+          </div>
+          <div style={{ display: 'grid', gap: 4, fontSize: 12 }}>
+            {audit.checks.map((c, idx) => (
+              <div key={idx} style={{ display: 'flex', justifyContent: 'space-between' }}>
+                <span>
+                  {c.passed ? '✓' : '✗'} [{c.pillar}] {c.label}
+                </span>
+                <span style={{ color: 'var(--theme-elevation-600)' }}>{c.detail}</span>
+              </div>
+            ))}
+          </div>
+          {audit.hashtags.length ? (
+            <p style={{ margin: '8px 0 0', fontSize: 12 }}>
+              <strong>Keywords:</strong> {audit.keywords.join(', ')} · <strong>Hashtags:</strong> {audit.hashtags.join(' ')}
+            </p>
+          ) : null}
+        </div>
+      ) : null}
+
+      {trends ? (
+        <div style={{ marginTop: 12, borderTop: '1px solid var(--theme-elevation-150)', paddingTop: 10 }}>
+          <strong style={{ fontSize: 12 }}>Live Trends &amp; Viral Hashtags (India)</strong>
+          <p style={{ margin: '4px 0 6px', fontSize: 12 }}>{trends.hashtags.join(' ')}</p>
+          <ul style={{ margin: 0, paddingLeft: 18, fontSize: 12 }}>
+            {trends.items.map((item, idx) => (
+              <li key={idx}>
+                <span style={{ color: 'var(--theme-elevation-600)' }}>[{item.source}]</span> {item.title}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+
+      {inspection ? (
+        <div style={{ marginTop: 12, borderTop: '1px solid var(--theme-elevation-150)', paddingTop: 10, fontSize: 12 }}>
+          <strong>Competitor URL Inspection: {inspection.title || inspection.url}</strong>
+          <p style={{ margin: '4px 0' }}>
+            Words: {inspection.wordCount} · JSON-LD: {inspection.hasJsonLd ? 'Yes' : 'No'} · Canonical:{' '}
+            {inspection.canonical || 'None'}
+          </p>
+          {inspection.metaDesc ? <p style={{ margin: '4px 0' }}>Meta: {inspection.metaDesc}</p> : null}
+          {inspection.h2s.length ? (
+            <p style={{ margin: '4px 0' }}>H2s: {inspection.h2s.join(' | ')}</p>
+          ) : null}
+          {inspection.outboundDomains.length ? (
+            <p style={{ margin: '4px 0' }}>Outbound domains: {inspection.outboundDomains.join(', ')}</p>
+          ) : null}
+        </div>
+      ) : null}
 
       {kit?.linkedinPost ? (
         <div style={{ marginTop: 12, display: 'grid', gap: 10 }}>
@@ -98,6 +275,23 @@ export const EditorialAssistant: React.FC = () => {
             </div>
             <textarea readOnly rows={5} value={kit.linkedinPost} style={taStyle} />
           </div>
+
+          {kit.xPost ? (
+            <div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
+                <strong style={{ fontSize: 12 }}>X / Twitter Post</strong>
+                <div style={{ display: 'flex', gap: 8 }}>
+                  <button type="button" onClick={() => copyText(kit.xPost!, 'X post')} style={btnMiniStyle}>
+                    Copy
+                  </button>
+                  <a href={kit.xShareUrl} target="_blank" rel="noopener noreferrer" style={btnMiniStyle}>
+                    Post on X →
+                  </a>
+                </div>
+              </div>
+              <textarea readOnly rows={3} value={kit.xPost} style={taStyle} />
+            </div>
+          ) : null}
 
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
