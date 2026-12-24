@@ -14,7 +14,9 @@
   "vars": {
     "CLERK_PUBLISHABLE_KEY": "pk_live_Y2xlcmsuYXV0aC50aGVuaXRpc2hrci5pbiQ",
     "CLERK_FRONTEND_API": "clerk.auth.thenitishkr.in",
-    "NEWSROOM_ALLOWED_EMAIL": "nitish@thenitishkr.in"
+    "NEWSROOM_ALLOWED_EMAIL": "nitish@thenitishkr.in",
+    "SUPABASE_URL": "https://ztxkrhnexcsrsygwsphe.supabase.co",
+    "SUPABASE_STORAGE_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp0eGtyaG5leGNzcnN5Z3dzcGhlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxMzg2NDQsImV4cCI6MjExMzcxNDY0NH0.n5abjAjPwRAbrVnO87zXObtYfq8gJdAH26m-WACQsjk"
   },
   "d1_databases": [
     {

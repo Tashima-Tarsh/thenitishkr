@@ -11,6 +11,7 @@ import { CloudflareContext, getCloudflareContext } from '@opennextjs/cloudflare'
 import { GetPlatformProxyOptions } from 'wrangler'
 import { r2Storage } from '@payloadcms/storage-r2'
 import { d1Storage } from './lib/d1Storage'
+import { supabaseStorage } from './lib/supabaseStorage'
 
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
