@@ -78,20 +78,28 @@ export const Articles: CollectionConfig = {
             }
           }
 
-          // 3. Optional Substack / LinkedIn automation webhooks
-          for (const envKey of ['SUBSTACK_WEBHOOK_URL', 'LINKEDIN_WEBHOOK_URL']) {
-            const hookUrl = process.env[envKey]
+          // 3. Tick-mark controlled Substack / X / LinkedIn automation webhooks
+          const targets: Array<{ enabled: boolean; envKey: string; channel: string }> = [
+            { enabled: Boolean(doc.publishToSubstack), envKey: 'SUBSTACK_WEBHOOK_URL', channel: 'substack' },
+            { enabled: Boolean(doc.publishToX), envKey: 'X_WEBHOOK_URL', channel: 'x' },
+            { enabled: Boolean(doc.publishToLinkedIn), envKey: 'LINKEDIN_WEBHOOK_URL', channel: 'linkedin' },
+          ]
+          for (const target of targets) {
+            if (!target.enabled) continue
+            const hookUrl = process.env[target.envKey]
             if (!hookUrl) continue
             try {
               await fetch(hookUrl, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
+                  channel: target.channel,
                   title: doc.title,
                   slug: doc.slug,
                   url,
                   excerpt: doc.excerpt,
                   quickAnswer: doc.quickAnswer,
+                  takeaways: doc.takeaways || [],
                   publishedAt: doc.publishedAt || doc.updatedAt,
                 }),
               })
