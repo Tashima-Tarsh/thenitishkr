@@ -1,3 +1,5 @@
+@import url("/styles/tokens.css?v=20261224-v2");
+
 /* Homepage: sharp architectural design modeled on eseye.com.
    Midnight indigo (#181544), magenta (#ce1c59), electric lime (#c7ff11),
    cyan (#00ccde), crisp white sections, light-grey footer (#f2f3f4).
@@ -12,27 +14,27 @@
 }
 
 :root {
-  --bg-page: #ffffff;
-  --bg-subtle: #f2f3f4;
-  --bg-indigo: #181544;
-  --bg-indigo-deep: #0b0e26;
-  --bg-indigo-line: #2f2c57;
-  --ink-primary: #181544;
-  --ink-body: #3c3a5c;
-  --ink-muted: #5c5b75;
-  --ink-on-dark: #ffffff;
-  --ink-on-dark-muted: #c2c1d6;
-  --border-light: #dedede;
-  --border-mid: #c8c7d4;
-  --accent-magenta: #ce1c59;
-  --accent-magenta-hi: #ec1e79;
-  --accent-magenta-dark: #aa1a55;
-  --accent-lime: #c7ff11;
-  --accent-cyan: #00ccde;
+  --bg-page: var(--tnk-surface);
+  --bg-subtle: var(--tnk-surface-alt);
+  --bg-indigo: var(--tnk-indigo);
+  --bg-indigo-deep: var(--tnk-indigo-deep);
+  --bg-indigo-line: var(--tnk-indigo-line);
+  --ink-primary: var(--tnk-indigo);
+  --ink-body: var(--tnk-ink-body);
+  --ink-muted: var(--tnk-muted);
+  --ink-on-dark: var(--tnk-ink-on-dark);
+  --ink-on-dark-muted: var(--tnk-ink-on-dark-muted);
+  --border-light: var(--tnk-border);
+  --border-mid: var(--tnk-border-strong);
+  --accent-magenta: var(--tnk-crimson);
+  --accent-magenta-hi: var(--tnk-crimson-hi);
+  --accent-magenta-dark: var(--tnk-crimson-hover);
+  --accent-lime: var(--tnk-lime);
+  --accent-cyan: var(--tnk-cyan);
   --radius-none: 0px;
-  --radius-btn: 3px;
-  --max-width: 1280px;
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --radius-btn: var(--tnk-radius-sm);
+  --max-width: var(--tnk-max-width);
+  --font-sans: var(--tnk-font-sans);
 }
 
 *, *::before, *::after {
@@ -1470,5 +1472,48 @@ a {
   *, *::before, *::after {
     transition-duration: 0.01ms;
     animation-duration: 0.01ms;
+  }
+}
+
+/* === Phase 1 Unified Motion, Gradient Bar & Layered Hero Depth === */
+.tnk-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 9999;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: var(--tnk-grad-bar);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hero {
+  background-image: var(--tnk-grad-hero);
+}
+
+.tnk-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity var(--tnk-duration-slow) var(--tnk-ease-out),
+              transform var(--tnk-duration-slow) var(--tnk-ease-out);
+  will-change: opacity, transform;
+}
+
+.tnk-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tnk-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .tnk-scroll-progress {
+    display: none !important;
   }
 }
