@@ -90,6 +90,7 @@ if ((cloudflare.env as any)?.R2) {
 
 export default buildConfig({
   admin: {
+    meta: { titleSuffix: ' — THENITISHKR Studio' },
     user: Users.slug,
     importMap: {
       baseDir: path.resolve(dirname),
