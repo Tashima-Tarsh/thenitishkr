@@ -1,0 +1,5 @@
+fastapi>=0.115.0
+yake>=0.4.8
+trafilatura>=1.12.0
+beautifulsoup4>=4.12.0
+httpx>=0.27.0
