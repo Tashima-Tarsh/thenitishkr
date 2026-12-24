@@ -5,11 +5,13 @@ import httpx
 import trafilatura
 import yake
 from bs4 import BeautifulSoup
+from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
 import re
 import xml.etree.ElementTree as ET
 from urllib.parse import urlparse
 
-app = FastAPI(title="THENITISHKR Growth & SEO Engine", version="1.0.0")
+app = FastAPI(title="THENITISHKR Growth, SEO & Viral Intelligence Engine", version="1.1.0")
+vader = SentimentIntensityAnalyzer()
 
 app.add_middleware(
     CORSMiddleware,
@@ -29,13 +31,20 @@ class UrlPayload(BaseModel):
     url: str
 
 
+class ViralScorePayload(BaseModel):
+    title: str = ""
+    excerpt: str = ""
+    quick_answer: str = ""
+    has_image: bool = False
+
+
 @app.get("/")
 @app.get("/api/health")
 def health():
     return {
         "ok": True,
         "service": "thenitishkr-seo-engine",
-        "engines": ["yake", "trafilatura", "beautifulsoup4", "google-trends-rss", "google-news-rss"],
+        "engines": ["yake", "vaderSentiment", "trafilatura", "beautifulsoup4", "google-trends-rss", "google-news-rss"],
     }
 
 
@@ -76,6 +85,54 @@ def extract_keywords(payload: TextPayload):
         "avgSentenceLength": avg_sentence_len,
         "keywords": keywords,
         "hashtags": hashtags,
+    }
+
+
+@app.post("/api/viral-score")
+def viral_score(payload: ViralScorePayload):
+    combined = f"{payload.title}. {payload.excerpt} {payload.quick_answer}".strip()
+    scores = vader.polarity_scores(combined)
+    compound = scores["compound"]
+    intensity = abs(compound)
+
+    signals = []
+    x_score = 40
+
+    if 40 <= len(payload.title.strip()) <= 110:
+        x_score += 15
+        signals.append("Hook length fits X feed preview (40-110 chars)")
+    else:
+        signals.append("Adjust hook to 40-110 chars for optimal X feed truncation")
+
+    if intensity >= 0.25:
+        x_score += 15
+        signals.append(f"Strong VADER sentiment signal (compound={compound})")
+    else:
+        signals.append("Neutral tone — add a sharper stakes/contrast hook for higher engagement")
+
+    if re.search(r"\b\d+(?:[.,]\d+)?%?\b", combined):
+        x_score += 10
+        signals.append("Contains concrete numbers/data (boosts shares & bookmarks)")
+
+    if payload.has_image:
+        x_score += 10
+        signals.append("Visual/media attached (boosts X & Instagram dwell time)")
+    else:
+        signals.append("Add a cover image/graphic for higher X & Instagram reach")
+
+    if "?" in payload.title or "?" in payload.excerpt:
+        x_score += 10
+        signals.append("Includes question/reply trigger (X algorithm weights replies heavily)")
+
+    x_score = min(100, x_score)
+    sentiment_label = "positive" if compound >= 0.05 else ("negative" if compound <= -0.05 else "neutral")
+
+    return {
+        "ok": True,
+        "viralScore": x_score,
+        "sentiment": {"label": sentiment_label, **scores},
+        "signals": signals,
+        "xTip": "Keep the main post link-free and place the article URL in the reply tweet to avoid X external-link reach throttling.",
     }
 
 

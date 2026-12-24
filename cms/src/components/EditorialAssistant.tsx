@@ -38,11 +38,20 @@ export const EditorialAssistant: React.FC = () => {
   const [audit, setAudit] = useState<AuditResult | null>(null)
   const [trends, setTrends] = useState<TrendsResult | null>(null)
   const [inspection, setInspection] = useState<InspectionResult | null>(null)
+  const [viral, setViral] = useState<{
+    viralScore: number
+    sentiment: { label: string; compound: number }
+    signals: string[]
+    xTip: string
+  } | null>(null)
   const [kit, setKit] = useState<{
     canonical?: string
     linkedinPost?: string
     linkedinShareUrl?: string
     xPost?: string
+    xThread?: string
+    instagramKit?: string
+    facebookPost?: string
     xShareUrl?: string
     substackPost?: string
     substackPublishUrl?: string
@@ -82,7 +91,7 @@ export const EditorialAssistant: React.FC = () => {
   })
 
   const runTool = async (
-    action: 'humanise' | 'translate' | 'distribution' | 'audit' | 'trends' | 'inspect_url',
+    action: 'humanise' | 'translate' | 'distribution' | 'audit' | 'trends' | 'inspect_url' | 'viral_score',
     targetLang?: 'en-IN' | 'hi-IN',
   ) => {
     setBusy(true)
@@ -113,6 +122,10 @@ export const EditorialAssistant: React.FC = () => {
         const insp = data.inspection as InspectionResult
         setInspection(insp)
         setStatus(`Inspected ${insp.url} (${insp.wordCount} words).`)
+      } else if (action === 'viral_score') {
+        const v = data.viral as { viralScore: number; sentiment: { label: string; compound: number }; signals: string[]; xTip: string }
+        setViral(v)
+        setStatus(`Viral & X-Algorithm Score: ${v.viralScore}/100 (VADER: ${v.sentiment.label}, ${v.sentiment.compound}).`)
       } else if (action === 'distribution') {
         setKit((prev) => ({
           ...(prev || {}),
@@ -120,6 +133,9 @@ export const EditorialAssistant: React.FC = () => {
           linkedinPost: String(data.linkedinPost || ''),
           linkedinShareUrl: String(data.linkedinShareUrl || ''),
           xPost: String(data.xPost || ''),
+          xThread: String(data.xThread || ''),
+          instagramKit: String(data.instagramKit || ''),
+          facebookPost: String(data.facebookPost || ''),
           xShareUrl: String(data.xShareUrl || ''),
           substackPost: String(data.substackPost || ''),
           substackPublishUrl: String(data.substackPublishUrl || ''),
@@ -149,6 +165,9 @@ export const EditorialAssistant: React.FC = () => {
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
         <button type="button" disabled={busy} onClick={() => runTool('audit')} style={btnStyle}>
           Run SEO / AEO / GEO Audit
+        </button>
+        <button type="button" disabled={busy} onClick={() => runTool('viral_score')} style={btnSecStyle}>
+          Viral &amp; X-Algo Score
         </button>
         <button type="button" disabled={busy} onClick={() => runTool('trends')} style={btnSecStyle}>
           Live Trends &amp; Hashtags (IN)
@@ -228,6 +247,22 @@ export const EditorialAssistant: React.FC = () => {
         </div>
       ) : null}
 
+      {viral ? (
+        <div style={{ marginTop: 12, borderTop: '1px solid var(--theme-elevation-150)', paddingTop: 10, fontSize: 12 }}>
+          <strong>
+            Viral &amp; X-Algorithm Score: {viral.viralScore}/100 · Sentiment: {viral.sentiment.label} ({viral.sentiment.compound})
+          </strong>
+          <ul style={{ margin: '4px 0', paddingLeft: 18 }}>
+            {viral.signals.map((s, idx) => (
+              <li key={idx}>{s}</li>
+            ))}
+          </ul>
+          <p style={{ margin: '4px 0 0', color: 'var(--theme-elevation-600)' }}>
+            <strong>X Tip:</strong> {viral.xTip}
+          </p>
+        </div>
+      ) : null}
+
       {trends ? (
         <div style={{ marginTop: 12, borderTop: '1px solid var(--theme-elevation-150)', paddingTop: 10 }}>
           <strong style={{ fontSize: 12 }}>Live Trends &amp; Viral Hashtags (India)</strong>
@@ -276,7 +311,48 @@ export const EditorialAssistant: React.FC = () => {
             <textarea readOnly rows={5} value={kit.linkedinPost} style={taStyle} />
           </div>
 
-          {kit.xPost ? (
+          {kit.xThread ? (
+            <div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
+                <strong style={{ fontSize: 12 }}>X / Twitter Thread (Link-in-Reply Optimized)</strong>
+                <div style={{ display: 'flex', gap: 8 }}>
+                  <button type="button" onClick={() => copyText(kit.xThread!, 'X thread')} style={btnMiniStyle}>
+                    Copy Thread
+                  </button>
+                  <a href={kit.xShareUrl} target="_blank" rel="noopener noreferrer" style={btnMiniStyle}>
+                    Post on X →
+                  </a>
+                </div>
+              </div>
+              <textarea readOnly rows={6} value={kit.xThread} style={taStyle} />
+            </div>
+          ) : null}
+
+          {kit.instagramKit ? (
+            <div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
+                <strong style={{ fontSize: 12 }}>Instagram Carousel &amp; 30s Reels Script</strong>
+                <button type="button" onClick={() => copyText(kit.instagramKit!, 'Instagram kit')} style={btnMiniStyle}>
+                  Copy
+                </button>
+              </div>
+              <textarea readOnly rows={7} value={kit.instagramKit} style={taStyle} />
+            </div>
+          ) : null}
+
+          {kit.facebookPost ? (
+            <div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
+                <strong style={{ fontSize: 12 }}>Facebook / Meta Post</strong>
+                <button type="button" onClick={() => copyText(kit.facebookPost!, 'Facebook post')} style={btnMiniStyle}>
+                  Copy
+                </button>
+              </div>
+              <textarea readOnly rows={4} value={kit.facebookPost} style={taStyle} />
+            </div>
+          ) : null}
+
+          {false && kit.xPost ? (
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
                 <strong style={{ fontSize: 12 }}>X / Twitter Post</strong>

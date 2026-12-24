@@ -82,7 +82,8 @@ function runSeoAeoGeoAudit(article: {
   const slug = (article.slug || '').trim()
   const excerpt = (article.excerpt || '').trim()
   const quickAnswer = (article.quickAnswer || '').trim()
-  const contentText = extractTextFromLexical(article.content).trim()
+  const contentText = extractTextFromLexical(article.content)
+    const seoEngineUrl = (process.env.SEO_ENGINE_URL || 'https://thenitishkr-seo-engine.vercel.app').replace(/\/$/, '').trim()
   const { headings, links } = countLexicalHeadingsAndLinks(article.content)
   const wordCount = contentText ? contentText.split(/\s+/).length : 0
   const quickWords = quickAnswer ? quickAnswer.split(/\s+/).length : 0
@@ -262,6 +263,38 @@ function buildDistributionKit(data: {
     tagLine,
   ].join('\n')
 
+  const xThread = [
+    `1/ ${title}\n\n${summary.slice(0, 160)}`,
+    ...(points.slice(0, 3).map((pt, i) => `${i + 2}/ ${pt}`)),
+    `${Math.min(points.length, 3) + 2}/ Full primary-source record & evidence:\n${canonical}\n\n${tagLine}`,
+  ].join('\n\n---\n\n')
+
+  const instagramKit = [
+    '=== INSTAGRAM CAROUSEL (5 SLIDES) ===',
+    `Slide 1 (Hook): ${title}`,
+    `Slide 2 (Context): ${summary.slice(0, 180)}`,
+    ...(points.slice(0, 2).map((pt, i) => `Slide ${i + 3} (Finding): ${pt}`)),
+    `Slide 5 (CTA): Read the full evidence record at thenitishkr.in (link in bio)`,
+    '',
+    '=== 30s REELS / SHORTS SCRIPT ===',
+    `[0-4s HOOK] ${title}`,
+    `[4-22s EVIDENCE] ${summary} ${points.slice(0, 2).join(' ')}`,
+    `[22-30s CTA] Full primary documents are linked at thenitishkr.in. Follow for more.`,
+    '',
+    '=== CAPTION ===',
+    `${title}\n\n${summary}\n\n${tagLine} #Journalism #IndiaNews`,
+  ].join('\n')
+
+  const facebookPost = [
+    title,
+    '',
+    summary,
+    ...(points.length ? ['', ...points.slice(0, 3).map((p) => `• ${p}`)] : []),
+    '',
+    'What is your view on this? Read the full primary-source report:',
+    canonical,
+  ].join('\n')
+
   const xPost = [`${title}`, '', summary.slice(0, 140), '', canonical, tagLine].filter(Boolean).join('\n')
 
   const substackPost = [
@@ -366,7 +399,7 @@ async function signAwsV4Headers(opts: {
 export async function POST(req: Request) {
   try {
     const body = (await req.json()) as {
-      action?: 'humanise' | 'translate' | 'distribution' | 'audit' | 'trends' | 'inspect_url'
+      action?: 'humanise' | 'translate' | 'distribution' | 'audit' | 'trends' | 'inspect_url' | 'viral_score'
       targetLang?: 'en-IN' | 'hi-IN'
       targetUrl?: string
       article?: {
@@ -385,22 +418,102 @@ export async function POST(req: Request) {
 
     const article = body.article || {}
     const contentText = extractTextFromLexical(article.content)
+    const seoEngineUrl = (process.env.SEO_ENGINE_URL || 'https://thenitishkr-seo-engine.vercel.app').replace(/\/$/, '')
 
     if (body.action === 'audit') {
-      return NextResponse.json({ ok: true, audit: runSeoAeoGeoAudit(article) })
+      const audit = runSeoAeoGeoAudit(article)
+      try {
+        const res = await fetch(`${seoEngineUrl}/api/keywords`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text: `${article.title || ''}\n${article.excerpt || ''}\n${contentText}`, lang: article.language || 'en' }),
+          signal: AbortSignal.timeout(5000),
+        })
+        if (res.ok) {
+          const py = (await res.json()) as { keywords?: Array<{ phrase: string }>; hashtags?: string[] }
+          if (Array.isArray(py.keywords) && py.keywords.length) {
+            audit.keywords = py.keywords.map((k) => k.phrase)
+          }
+          if (Array.isArray(py.hashtags) && py.hashtags.length) {
+            audit.hashtags = py.hashtags
+          }
+        }
+      } catch {
+        // Fallback to built-in Worker extractor
+      }
+      return NextResponse.json({ ok: true, audit })
     }
 
     if (body.action === 'trends') {
+      try {
+        const q = encodeURIComponent((article.title || '').slice(0, 80))
+        const res = await fetch(`${seoEngineUrl}/api/trends?geo=IN&q=${q}`, {
+          signal: AbortSignal.timeout(6000),
+        })
+        if (res.ok) {
+          const py = (await res.json()) as { items?: Array<{ source: string; title: string; link: string }>; keywords?: string[]; hashtags?: string[] }
+          if (Array.isArray(py.items) && py.items.length) {
+            return NextResponse.json({ ok: true, engine: 'vercel-yake', trends: py })
+          }
+        }
+      } catch {
+        // Fallback to built-in Worker trends
+      }
       const trends = await fetchLiveTrends(`${article.title || ''} ${article.excerpt || ''}`)
       return NextResponse.json({ ok: true, trends })
     }
 
     if (body.action === 'inspect_url') {
+      try {
+        const res = await fetch(`${seoEngineUrl}/api/extract`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url: body.targetUrl || '' }),
+          signal: AbortSignal.timeout(8000),
+        })
+        if (res.ok) {
+          const py = await res.json()
+          return NextResponse.json({ ok: true, engine: 'vercel-trafilatura', inspection: py })
+        }
+      } catch {
+        // Fallback to built-in Worker inspector
+      }
       const inspection = await inspectCompetitorUrl(body.targetUrl || '')
       if ('error' in inspection) {
         return NextResponse.json({ ok: false, error: inspection.error }, { status: 400 })
       }
       return NextResponse.json({ ok: true, inspection })
+    }
+
+    if (body.action === 'viral_score') {
+      try {
+        const res = await fetch(`${seoEngineUrl}/api/viral-score`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            title: article.title || '',
+            excerpt: article.excerpt || '',
+            quick_answer: article.quickAnswer || '',
+            has_image: true,
+          }),
+          signal: AbortSignal.timeout(5000),
+        })
+        if (res.ok) {
+          const viral = await res.json()
+          return NextResponse.json({ ok: true, viral })
+        }
+      } catch {
+        // Fallback below
+      }
+      return NextResponse.json({
+        ok: true,
+        viral: {
+          viralScore: 65,
+          sentiment: { label: 'neutral', compound: 0 },
+          signals: ['Fallback scorer active — connect Vercel seo-engine for VADER sentiment'],
+          xTip: 'Keep the main post link-free and place the article URL in the reply tweet.',
+        },
+      })
     }
 
     if (body.action === 'distribution') {
