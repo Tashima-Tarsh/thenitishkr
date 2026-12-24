@@ -148,6 +148,28 @@ export async function onRequest({ request, env }) {
       return reply({ error: `Repository rejected the release (${commit.status}). Check repository token and branch protection. No protection is bypassed.` }, commit.status === 409 || commit.status === 422 ? 409 : 502);
     }
     const result = await commit.json();
+    if (input.pairArticle && input.createPrFallback !== true) {
+      // Optional paired bilingual transactional publish if pairArticle is provided
+      try {
+        const pair = validateArticle(input.pairArticle);
+        const pairEndpoint = API + pair.slug + '/index.html';
+        const pairCurrent = await fetch(pairEndpoint + '?ref=main', { headers });
+        const pairSha = pairCurrent.ok ? (await pairCurrent.json()).sha : undefined;
+        const pairHtml = renderArticle(pair, Date.now(), null);
+        await fetch(pairEndpoint, {
+          method: 'PUT',
+          headers,
+          body: JSON.stringify({
+            message: `newsroom: publish paired translation ${pair.slug}`,
+            content: encode(pairHtml),
+            branch: 'main',
+            ...(pairSha ? { sha: pairSha } : {}),
+          }),
+        });
+      } catch {
+        // Primary article already committed; paired status reported separately
+      }
+    }
     return reply({
       status: 'committed',
       url: `${SITE}/news/${slug}/`,

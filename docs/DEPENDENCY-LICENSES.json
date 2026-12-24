@@ -1,0 +1,212 @@
+[
+  {
+    "name": "@lexical/code",
+    "version": "0.54.0",
+    "license": "MIT",
+    "repository": "https://github.com/meta/lexical",
+    "scope": "runtime"
+  },
+  {
+    "name": "@lexical/history",
+    "version": "0.54.0",
+    "license": "MIT",
+    "repository": "https://github.com/meta/lexical",
+    "scope": "runtime"
+  },
+  {
+    "name": "@lexical/html",
+    "version": "0.54.0",
+    "license": "MIT",
+    "repository": "https://github.com/meta/lexical",
+    "scope": "runtime"
+  },
+  {
+    "name": "@lexical/link",
+    "version": "0.54.0",
+    "license": "MIT",
+    "repository": "https://github.com/meta/lexical",
+    "scope": "runtime"
+  },
+  {
+    "name": "@lexical/list",
+    "version": "0.54.0",
+    "license": "MIT",
+    "repository": "https://github.com/meta/lexical",
+    "scope": "runtime"
+  },
+  {
+    "name": "@lexical/markdown",
+    "version": "0.54.0",
+    "license": "MIT",
+    "repository": "https://github.com/meta/lexical",
+    "scope": "runtime"
+  },
+  {
+    "name": "@lexical/rich-text",
+    "version": "0.54.0",
+    "license": "MIT",
+    "repository": "https://github.com/meta/lexical",
+    "scope": "runtime"
+  },
+  {
+    "name": "@lexical/selection",
+    "version": "0.54.0",
+    "license": "MIT",
+    "repository": "https://github.com/meta/lexical",
+    "scope": "runtime"
+  },
+  {
+    "name": "@lexical/table",
+    "version": "0.54.0",
+    "license": "MIT",
+    "repository": "https://github.com/meta/lexical",
+    "scope": "runtime"
+  },
+  {
+    "name": "@lexical/utils",
+    "version": "0.54.0",
+    "license": "MIT",
+    "repository": "https://github.com/meta/lexical",
+    "scope": "runtime"
+  },
+  {
+    "name": "@uppy/core",
+    "version": "6.4.0",
+    "license": "MIT",
+    "repository": "https://github.com/transloadit/uppy",
+    "scope": "runtime"
+  },
+  {
+    "name": "@uppy/dashboard",
+    "version": "6.0.4",
+    "license": "MIT",
+    "repository": "https://github.com/transloadit/uppy",
+    "scope": "runtime"
+  },
+  {
+    "name": "@uppy/xhr-upload",
+    "version": "6.0.1",
+    "license": "MIT",
+    "repository": "https://github.com/transloadit/uppy",
+    "scope": "runtime"
+  },
+  {
+    "name": "ajv",
+    "version": "8.20.0",
+    "license": "MIT",
+    "repository": "ajv-validator/ajv",
+    "scope": "runtime"
+  },
+  {
+    "name": "browser-image-compression",
+    "version": "2.0.2",
+    "license": "MIT",
+    "repository": "https://github.com/Donaldcwl/browser-image-compression",
+    "scope": "runtime"
+  },
+  {
+    "name": "cheerio",
+    "version": "1.2.0",
+    "license": "MIT",
+    "repository": "git://github.com/cheeriojs/cheerio",
+    "scope": "runtime"
+  },
+  {
+    "name": "cropperjs",
+    "version": "2.3.1",
+    "license": "MIT",
+    "repository": "https://github.com/fengyuanchen/cropperjs",
+    "scope": "runtime"
+  },
+  {
+    "name": "dexie",
+    "version": "4.4.7",
+    "license": "Apache-2.0",
+    "repository": "https://github.com/dexie/Dexie.js",
+    "scope": "runtime"
+  },
+  {
+    "name": "diff",
+    "version": "10.0.1",
+    "license": "BSD-3-Clause",
+    "repository": "https://github.com/kpdecker/jsdiff",
+    "scope": "runtime"
+  },
+  {
+    "name": "dompurify",
+    "version": "3.5.2",
+    "license": "(MPL-2.0 OR Apache-2.0)",
+    "repository": "git://github.com/cure53/DOMPurify",
+    "scope": "runtime"
+  },
+  {
+    "name": "echarts",
+    "version": "6.1.0",
+    "license": "Apache-2.0",
+    "repository": "https://github.com/apache/echarts",
+    "scope": "runtime"
+  },
+  {
+    "name": "fabric",
+    "version": "7.4.0",
+    "license": "MIT",
+    "repository": "https://github.com/fabricjs/fabric.js",
+    "scope": "runtime"
+  },
+  {
+    "name": "lexical",
+    "version": "0.54.0",
+    "license": "MIT",
+    "repository": "https://github.com/meta/lexical",
+    "scope": "runtime"
+  },
+  {
+    "name": "mammoth",
+    "version": "1.13.1",
+    "license": "BSD-2-Clause",
+    "repository": "https://github.com/mwilliamson/mammoth.js",
+    "scope": "runtime"
+  },
+  {
+    "name": "pdfjs-dist",
+    "version": "6.5.438",
+    "license": "Apache-2.0",
+    "repository": "https://github.com/mozilla/pdf.js",
+    "scope": "runtime"
+  },
+  {
+    "name": "tesseract.js",
+    "version": "7.0.0",
+    "license": "Apache-2.0",
+    "repository": "https://github.com/naptha/tesseract.js",
+    "scope": "runtime"
+  },
+  {
+    "name": "@playwright/test",
+    "version": "1.66.1",
+    "license": "Apache-2.0",
+    "repository": "https://github.com/microsoft/playwright",
+    "scope": "dev"
+  },
+  {
+    "name": "axe-core",
+    "version": "4.14.1",
+    "license": "MPL-2.0",
+    "repository": "https://github.com/dequelabs/axe-core",
+    "scope": "dev"
+  },
+  {
+    "name": "esbuild",
+    "version": "0.28.2",
+    "license": "MIT",
+    "repository": "https://github.com/evanw/esbuild",
+    "scope": "dev"
+  },
+  {
+    "name": "vitest",
+    "version": "5.1.2",
+    "license": "MIT",
+    "repository": "https://github.com/vitest-dev/vitest",
+    "scope": "dev"
+  }
+]
