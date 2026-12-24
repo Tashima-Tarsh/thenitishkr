@@ -8,3 +8,9 @@ package-lock.json
 audit/generated/
 test-results/
 playwright-report/
+
+cms/node_modules/
+cms/.next/
+cms/.open-next/
+cms/.wrangler/
+cms/.env
