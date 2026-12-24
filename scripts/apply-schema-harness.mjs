@@ -218,6 +218,10 @@ function pageNode(type, canonical, title, description, html) {
     publisher: { "@id": `${site}/about/#person` },
     breadcrumb: { "@id": `${canonical}#breadcrumb` },
     isAccessibleForFree: true,
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: ["h1", "main p:first-of-type"],
+    },
   };
   const published = dateFrom(html, "datePublished");
   const modified = dateFrom(html, "dateModified");
@@ -229,6 +233,31 @@ function pageNode(type, canonical, title, description, html) {
     base.encodingFormat = "text/html";
   }
   return base;
+}
+
+function ensureSpeakable(html) {
+  if (/SpeakableSpecification|"speakable"/i.test(html)) return html;
+  return html.replace(
+    /(<script[^>]+type=["']application\/ld\+json["'][^>]*>)([\s\S]*?)(<\/script>)/i,
+    (full, open, body, close) => {
+      try {
+        const parsed = JSON.parse(body);
+        const nodes = parsed["@graph"] || [parsed];
+        const target = nodes.find((n) => {
+          const ts = Array.isArray(n?.["@type"]) ? n["@type"] : [n?.["@type"]];
+          return ts.some((t) => /^(WebPage|AboutPage|ProfilePage|CollectionPage|Article|NewsArticle|ReportageNewsArticle|AnalysisNewsArticle|TechArticle|ScholarlyArticle|Report|DigitalDocument|DefinedTermSet)$/.test(t));
+        });
+        if (!target || target.speakable) return full;
+        target.speakable = {
+          "@type": "SpeakableSpecification",
+          cssSelector: ["h1", "main p:first-of-type"],
+        };
+        return `${open}${JSON.stringify(parsed)}${close}`;
+      } catch {
+        return full;
+      }
+    },
+  );
 }
 
 function updateFile(file) {
@@ -250,11 +279,13 @@ function updateFile(file) {
 
   if (hasHarness && hasPageSpecificArticleSchema) {
     html = html.replace(/\s*<script\s+id=["']entity-consolidation-schema["'][\s\S]*?<\/script>/i, "");
+    html = ensureSpeakable(html);
     fs.writeFileSync(file, html);
     return { changed: html !== previous, skipped: false };
   }
 
   if (!hasHarness && hasPageSpecificArticleSchema) {
+    html = ensureSpeakable(html);
     if (html !== previous) {
       fs.writeFileSync(file, html);
       return { changed: true, skipped: false };

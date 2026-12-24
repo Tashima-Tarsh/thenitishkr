@@ -342,7 +342,7 @@ function renderMediaCoverage(items) {
     return `
       <article class="media-card reveal is-visible">
         <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener">
-          <img data-media-image="${index}" src="${escapeHtml(image)}" alt="${escapeHtml(item.outlet + ': ' + item.headline)}" loading="lazy" decoding="async" width="640" height="360" sizes="(max-width: 760px) 92vw, (max-width: 1100px) 45vw, 320px" fetchpriority="low">
+          <img data-media-image="${index}" src="${escapeHtml(image)}" alt="${escapeHtml(item.outlet + ': ' + item.headline)}" onerror="this.onerror=null;this.src='/assets/images/supreme-court-meity-order.png';" loading="lazy" decoding="async" width="640" height="360" sizes="(max-width: 760px) 92vw, (max-width: 1100px) 45vw, 320px" fetchpriority="low">
         </a>
         <div class="media-body">
           <span class="media-outlet">${escapeHtml(item.outlet)} | ${escapeHtml(item.source_type || 'Coverage')}</span>
