@@ -11,18 +11,16 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
+  "vars": {
+    "CLERK_PUBLISHABLE_KEY": "pk_live_Y2xlcmsuYXV0aC50aGVuaXRpc2hrci5pbiQ",
+    "CLERK_FRONTEND_API": "clerk.auth.thenitishkr.in"
+  },
   "d1_databases": [
     {
       "binding": "D1",
       "database_id": "6eccf10c-2944-46ca-a036-c01ebbd775db",
       "database_name": "thenitishkr-newsroom",
       "remote": true
-    }
-  ],
-  "r2_buckets": [
-    {
-      "binding": "R2",
-      "bucket_name": "thenitishkr-media"
     }
   ]
 }
