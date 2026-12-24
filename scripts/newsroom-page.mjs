@@ -17,6 +17,10 @@ const PUBLIC_ASSETS = new Set([
   '/newsroom-admin/app.js',
   '/newsroom-admin/clerk-login.js',
   '/newsroom-admin/login-bg.jpg',
+  '/newsroom-admin/studio.bundle.js',
+  '/newsroom-admin/studio.bundle.css',
+  '/newsroom-admin/newsroom-modules.js',
+  '/newsroom-admin/pdf.worker.min.mjs',
 ]);
 
 function loginHeaders(env) {
@@ -179,7 +183,7 @@ export async function onRequest(context) {
     const h = new Headers(response.headers);
     h.set('cache-control', 'no-store');
     h.set('x-robots-tag', 'noindex, nofollow');
-    h.set('content-security-policy', "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' https: data:; connect-src 'self'; frame-src 'self' blob: about:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'");
+    h.set('content-security-policy', "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' https: data: blob:; media-src 'self' blob: data:; worker-src 'self' blob:; connect-src 'self' https:; frame-src 'self' blob: about:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'");
     return new Response(response.body, { status: response.status, headers: h });
   }
 

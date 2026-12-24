@@ -80,6 +80,9 @@ function load(a) {
 }
 
 function slugify(value) {
+  if (window.NewsroomLibs?.slugifyMultilingual) {
+    return window.NewsroomLibs.slugifyMultilingual(value, 85);
+  }
   return String(value || '')
     .toLowerCase()
     .replace(/[^a-z0-9\s-]/g, '')

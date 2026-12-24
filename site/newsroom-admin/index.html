@@ -4,23 +4,32 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>THENITISHKR | Article Studio</title>
+  <title>THENITISHKR | Advanced AI Newsroom CMS</title>
   <meta name="description" content="Private editorial workspace for THENITISHKR.">
   <link rel="canonical" href="https://thenitishkr.in/newsroom-admin/">
-  <link rel="stylesheet" href="/newsroom-admin/admin.css?v=20261224-flagship">
-  <script src="/newsroom-admin/app.js?v=20261224-flagship" defer></script>
+  <link rel="stylesheet" href="/newsroom-admin/studio.bundle.css?v=20261224-v3">
+  <link rel="stylesheet" href="/newsroom-admin/admin.css?v=20261224-v3">
+  <script src="/newsroom-admin/studio.bundle.js?v=20261224-v3" defer></script>
+  <script src="/newsroom-admin/app.js?v=20261224-v3" defer></script>
+  <script src="/newsroom-admin/newsroom-modules.js?v=20261224-v3" defer></script>
 </head>
 <body class="studio-page">
   <header class="studio-header">
-    <div class="admin-shell studio-header-row">
-      <a href="/news/" class="studio-brand" aria-label="THENITISHKR Newsroom home">
-        <span class="studio-brand-mark" aria-hidden="true">T</span>
-        <span class="studio-brand-text">
-          <strong>THENITISHKR</strong>
-          <span>EDITORIAL NEWSROOM</span>
-        </span>
-      </a>
+    <div class="newsroom-topbar">
+      <div class="topbar-left">
+        <button type="button" id="sidebarToggle" class="header-pill-btn" aria-label="Toggle navigation sidebar" aria-expanded="true">☰ Menu</button>
+        <a href="/news/" class="studio-brand" aria-label="THENITISHKR Newsroom home">
+          <span class="studio-brand-mark" aria-hidden="true">T</span>
+          <span class="studio-brand-text">
+            <strong>THENITISHKR</strong>
+            <span>AI NEWSROOM CMS</span>
+          </span>
+        </a>
+      </div>
       <div class="header-actions">
+        <button type="button" id="cmdPaletteBtn" class="header-pill-btn" title="Command Palette (Ctrl+K)">⌘ Command</button>
+        <button type="button" id="focusModeBtn" class="header-pill-btn" aria-pressed="false" title="Distraction-free writing mode">Focus</button>
+        <button type="button" id="fullscreenBtn" class="header-pill-btn" aria-pressed="false" title="Fullscreen writing mode">Fullscreen</button>
         <button type="button" id="themeToggle" class="header-pill-btn" aria-pressed="false" title="Switch between Paper and Night Desk">Night Desk</button>
         <a class="header-link-pill" href="/news/" target="_blank" rel="noopener">Live Newsroom ↗</a>
         <form method="post" action="/newsroom-admin/">
@@ -31,248 +40,681 @@
     </div>
   </header>
 
-  <section class="studio-hero">
-    <div class="admin-shell studio-hero-inner">
-      <div>
-        <p class="studio-eyebrow"><span class="live-dot" aria-hidden="true"></span> PRIVATE EDITORIAL DESK · CLERK VERIFIED</p>
-        <h1>Article studio</h1>
-        <p class="studio-hero-sub">Write human-first investigations, tune Google Discover &amp; AI-answer readiness live, and ship your full viral kit in one click.</p>
-      </div>
-      <div class="studio-hero-metrics">
-        <div class="metric-chip">
-          <span class="metric-label">Readiness</span>
-          <strong id="heroScore">0<small>/100</small></strong>
+  <div class="newsroom-shell" id="newsroomShell">
+    <aside class="newsroom-sidebar" id="newsroomSidebar" aria-label="Newsroom navigation">
+      <nav class="sidebar-nav" id="sidebarNav">
+        <p class="nav-group-label">Desk</p>
+        <button type="button" class="nav-item" data-view="overview">01. Overview</button>
+        <button type="button" class="nav-item is-active" data-view="create">02. Create Article</button>
+        <button type="button" class="nav-item" data-view="all-articles">03. All Articles</button>
+        <button type="button" class="nav-item" data-view="drafts">04. Drafts</button>
+        <button type="button" class="nav-item" data-view="scheduled">05. Scheduled Articles</button>
+        <button type="button" class="nav-item" data-view="published">06. Published Articles</button>
+
+        <p class="nav-group-label">AI &amp; Language</p>
+        <button type="button" class="nav-item" data-view="ai-studio">07. AI Writing Studio</button>
+        <button type="button" class="nav-item" data-view="humaniser">08. Humaniser</button>
+        <button type="button" class="nav-item" data-view="translator">09. Hindi-English Translator</button>
+
+        <p class="nav-group-label">Media &amp; Evidence</p>
+        <button type="button" class="nav-item" data-view="media-library">10. Media Library</button>
+        <button type="button" class="nav-item" data-view="image-studio">11. Image Studio</button>
+        <button type="button" class="nav-item" data-view="research-library">12. Research &amp; Evidence</button>
+        <button type="button" class="nav-item" data-view="source-manager">13. Source Manager</button>
+
+        <p class="nav-group-label">Growth &amp; Discovery</p>
+        <button type="button" class="nav-item" data-view="seo-intel">14. SEO Intelligence</button>
+        <button type="button" class="nav-item" data-view="aeo-intel">15. AEO Intelligence</button>
+        <button type="button" class="nav-item" data-view="geo-intel">16. GEO Intelligence</button>
+        <button type="button" class="nav-item" data-view="search-indexing">17. Search &amp; Indexing</button>
+        <button type="button" class="nav-item" data-view="analytics">18. Analytics</button>
+        <button type="button" class="nav-item" data-view="newsletter">19. Newsletter</button>
+        <button type="button" class="nav-item" data-view="social-distribution">20. Social Distribution</button>
+
+        <p class="nav-group-label">Governance</p>
+        <button type="button" class="nav-item" data-view="corrections">21. Corrections &amp; Revisions</button>
+        <button type="button" class="nav-item" data-view="settings">22. Settings</button>
+        <button type="button" class="nav-item" data-view="system-health">23. System Health</button>
+        <button type="button" class="nav-item" data-view="activity-logs">24. Activity Logs</button>
+      </nav>
+    </aside>
+
+    <div class="newsroom-workspace">
+      <section class="studio-hero">
+        <div class="studio-hero-inner">
+          <div>
+            <p class="studio-eyebrow"><span class="live-dot" aria-hidden="true"></span> PRIVATE EDITORIAL DESK · AUTHENTICATED</p>
+            <h1 id="viewTitle">Article studio</h1>
+            <p class="studio-hero-sub" id="viewSubtitle">Write human-first investigations, verify evidence, tune SEO/AEO/GEO live, and publish safely.</p>
+          </div>
+          <div class="studio-hero-metrics">
+            <div class="metric-chip">
+              <span class="metric-label">Readiness</span>
+              <strong id="heroScore">0<small>/100</small></strong>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-label">Length</span>
+              <strong id="wordStats">0 words · 1 min</strong>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-label">Status</span>
+              <strong id="state" role="status">Draft</strong>
+            </div>
+          </div>
         </div>
-        <div class="metric-chip">
-          <span class="metric-label">Length</span>
-          <strong id="wordStats">0 words · 1 min</strong>
+      </section>
+
+      <main class="studio-main" id="main-content">
+        <div id="restoreBanner" class="restore-banner" hidden>
+          <span><strong>Unsaved local draft found.</strong> Pick up where you left off or start fresh.</span>
+          <div class="restore-actions">
+            <button type="button" id="restoreLocal" class="btn-soft">Restore draft</button>
+            <button type="button" id="discardLocal" class="btn-ghost">Discard</button>
+          </div>
         </div>
-        <div class="metric-chip">
-          <span class="metric-label">Status</span>
-          <strong id="state" role="status">Draft</strong>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <main class="admin-shell studio-main" id="main-content">
-    <div id="restoreBanner" class="restore-banner" hidden>
-      <span><strong>Unsaved local draft found.</strong> Pick up where you left off or start fresh.</span>
-      <div class="restore-actions">
-        <button type="button" id="restoreLocal" class="btn-soft">Restore draft</button>
-        <button type="button" id="discardLocal" class="btn-ghost">Discard</button>
-      </div>
-    </div>
-
-    <form id="story" autocomplete="off">
-      <div class="studio-layout">
-        <section class="studio-card studio-editor" aria-label="Article content">
-          <div class="field-group">
-            <label for="title">Headline <span class="counter" id="titleCount">0/180</span></label>
-            <input id="title" class="input-headline" required maxlength="180" placeholder="Direct, sharp headline with a clear fact, number, or conflict">
+        <!-- VIEW 01: OVERVIEW -->
+        <section class="nr-view" data-view-panel="overview" hidden>
+          <div class="nr-grid-4" id="overviewStats">
+            <div class="studio-card nr-stat-card"><span class="metric-label">Local &amp; Cloud Drafts</span><strong id="ovDraftCount">0</strong></div>
+            <div class="studio-card nr-stat-card"><span class="metric-label">Published Articles</span><strong id="ovPubCount">—</strong></div>
+            <div class="studio-card nr-stat-card"><span class="metric-label">Research Documents</span><strong id="ovDocCount">0</strong></div>
+            <div class="studio-card nr-stat-card"><span class="metric-label">AI Provider</span><strong id="ovAiStatus">Checking…</strong></div>
           </div>
-
-          <div class="grid-two">
-            <div class="field-group">
-              <label for="slug">URL slug <span class="counter">auto-generated</span></label>
-              <input id="slug" required maxlength="100" pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="your-story-slug">
-            </div>
-            <div class="field-group">
-              <label for="lang">Language</label>
-              <select id="lang">
-                <option value="en-IN">English (India)</option>
-                <option value="hi-IN">हिन्दी (भारत)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="grid-three">
-            <div class="field-group">
-              <label for="type">Article type</label>
-              <select id="type">
-                <option value="NewsArticle">News / Investigation</option>
-                <option value="AnalysisNewsArticle">Analysis</option>
-                <option value="OpinionNewsArticle">Opinion</option>
-              </select>
-            </div>
-            <div class="field-group">
-              <label for="section">Section</label>
-              <select id="section">
-                <option value="Investigation">Investigation</option>
-                <option value="Governance">Governance</option>
-                <option value="Digital Rights">Digital Rights</option>
-                <option value="DISHA">DISHA</option>
-                <option value="Court Record">Court Record</option>
-                <option value="Analysis">Analysis</option>
-                <option value="Opinion">Opinion</option>
-              </select>
-            </div>
-            <div class="field-group">
-              <label for="translation">Translation slug</label>
-              <input id="translation" maxlength="100" placeholder="paired-language-slug">
-            </div>
-          </div>
-
-          <div class="field-group">
-            <label for="seoTitle">SEO &amp; Discover title <span class="counter" id="seoTitleCount">0/60</span></label>
-            <input id="seoTitle" maxlength="60" placeholder="Tight 30–60 character search title">
-            <div class="char-bar"><span id="seoBar"></span></div>
-          </div>
-
-          <div class="field-group">
-            <label for="description">Search summary / dek <span class="counter" id="descCount">0/160</span></label>
-            <textarea id="description" required maxlength="160" rows="2" placeholder="One sharp human sentence: what happened and why it matters."></textarea>
-            <div class="char-bar"><span id="descBar"></span></div>
-          </div>
-
-          <div class="field-group">
-            <label for="tags">Tags <span class="counter">comma-separated · max 8</span></label>
-            <input id="tags" placeholder="CERT-In, Aadhaar, Digital Arrest, Supreme Court">
-          </div>
-
-          <fieldset class="aeo-box">
-            <legend>AEO &amp; AI Answer Layer</legend>
-            <div class="field-group">
-              <label for="quickAnswer">In brief / Quick answer (40–60 words) <span class="counter" id="quickCount">0/420</span></label>
-              <textarea id="quickAnswer" maxlength="420" rows="2" placeholder="Direct answer Google AI Overviews, Perplexity, and readers can quote verbatim."></textarea>
-            </div>
-            <div class="field-group">
-              <label for="takeaways">Key takeaways (one bullet per line, up to 6)</label>
-              <textarea id="takeaways" rows="3" placeholder="Sharp fact or filing #1&#10;Key figure or date #2&#10;What remains unanswered"></textarea>
-            </div>
-            <div class="field-group">
-              <label for="faqs">Reader FAQs (Question | Answer, one per line)</label>
-              <textarea id="faqs" rows="3" placeholder="What happened? | Direct 1–2 sentence factual answer.&#10;Which record backs this? | Cite the exact court filing or RTI reference."></textarea>
-            </div>
-          </fieldset>
-
-          <div class="editor-head">
-            <label for="body">Story body</label>
-            <div class="md-toolbar" role="toolbar" aria-label="Markdown formatting">
-              <button type="button" data-md="h2" title="Section heading">H2</button>
-              <button type="button" data-md="h3" title="Subheading">H3</button>
-              <button type="button" data-md="bold" title="Bold"><strong>B</strong></button>
-              <button type="button" data-md="italic" title="Italic"><em>I</em></button>
-              <button type="button" data-md="link" title="HTTPS link">Link</button>
-              <button type="button" data-md="quote" title="Pull quote">Quote</button>
-              <button type="button" data-md="bullet" title="Bullet list">List</button>
-            </div>
-          </div>
-          <textarea id="body" class="story-textarea" rows="18" required maxlength="80000" placeholder="Lead with your sharpest verified fact in sentence one. Use ## for sections, ### for sub-sections, **bold**, *italic*, [label](https://...), > pull quotes, and - lists."></textarea>
-
-          <div class="cover-panel">
-            <p class="panel-mini-title">Cover &amp; Primary Sources</p>
-            <div class="grid-two">
-              <div class="field-group">
-                <label for="image">Cover image HTTPS URL (≥ 1200px wide)</label>
-                <input id="image" type="url" placeholder="https://thenitishkr.in/assets/images/news/...">
-              </div>
-              <div class="field-group">
-                <label for="alt">Image alt text</label>
-                <input id="alt" maxlength="250" placeholder="Describe what the visual shows">
+          <div class="nr-grid-2">
+            <div class="studio-card">
+              <h2>Quick Actions</h2>
+              <div class="nr-btn-grid">
+                <button type="button" class="btn-primary" data-goto="create">New Article</button>
+                <button type="button" class="btn-secondary" data-goto="ai-studio">AI Article Generator</button>
+                <button type="button" class="btn-secondary" data-goto="research-library">Upload Research / OCR</button>
+                <button type="button" class="btn-secondary" data-goto="media-library">Media Library</button>
+                <button type="button" class="btn-secondary" data-goto="image-studio">Image Creation Studio</button>
+                <button type="button" class="btn-secondary" data-goto="search-indexing">Search &amp; Indexing</button>
               </div>
             </div>
-            <div class="grid-two">
-              <div class="field-group">
-                <label for="imageWidth">Width (px)</label>
-                <input id="imageWidth" type="number" min="1" max="10000" placeholder="1600">
-              </div>
-              <div class="field-group">
-                <label for="imageHeight">Height (px)</label>
-                <input id="imageHeight" type="number" min="1" max="10000" placeholder="900">
-              </div>
+            <div class="studio-card">
+              <h2>Recent Drafts</h2>
+              <div id="overviewRecentDrafts" class="nr-list"></div>
             </div>
-            <div class="field-group">
-              <label for="sources">Sources &amp; evidence (Label | https://..., one per line)</label>
-              <textarea id="sources" rows="4" required placeholder="Supreme Court order PDF | https://example.org/order.pdf"></textarea>
-            </div>
-            <div class="field-group">
-              <label for="updateNote">Update / correction note (optional)</label>
-              <input id="updateNote" maxlength="500" placeholder="Updated on 2026-12-24 to add the ministry response.">
-            </div>
-            <p class="studio-hint">Public records only. Never paste private identifiers, credentials, or unredacted personal data.</p>
           </div>
         </section>
 
-        <aside class="studio-rail">
-          <div class="studio-card score-card">
-            <div class="score-head">
-              <div class="score-ring" id="scoreRing" style="--score:0">
-                <span id="scoreValue">0</span>
+        <!-- VIEW 02: CREATE ARTICLE (MAIN STUDIO + LEXICAL) -->
+        <section class="nr-view is-active" data-view-panel="create">
+          <form id="story" autocomplete="off">
+            <div class="studio-layout">
+              <section class="studio-card studio-editor" aria-label="Article content">
+                <div class="field-group">
+                  <label for="title">Headline <span class="counter" id="titleCount">0/180</span></label>
+                  <input id="title" class="input-headline" required maxlength="180" placeholder="Direct, sharp headline (English or हिन्दी) with a clear fact, number, or conflict">
+                </div>
+
+                <div class="grid-two">
+                  <div class="field-group">
+                    <label for="slug">URL slug <span class="counter">Hindi transliterated · editable</span></label>
+                    <div class="input-with-btn">
+                      <input id="slug" required maxlength="100" pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="your-story-slug">
+                      <button type="button" id="transliterateBtn" class="btn-mini" title="Transliterate headline to URL slug">Auto</button>
+                    </div>
+                  </div>
+                  <div class="field-group">
+                    <label for="lang">Language</label>
+                    <select id="lang">
+                      <option value="en-IN">English (India)</option>
+                      <option value="hi-IN">हिन्दी (भारत)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid-three">
+                  <div class="field-group">
+                    <label for="type">Article type</label>
+                    <select id="type">
+                      <option value="NewsArticle">News / Investigation</option>
+                      <option value="AnalysisNewsArticle">Analysis</option>
+                      <option value="OpinionNewsArticle">Opinion</option>
+                    </select>
+                  </div>
+                  <div class="field-group">
+                    <label for="section">Section</label>
+                    <select id="section">
+                      <option value="Investigation">Investigation</option>
+                      <option value="Governance">Governance</option>
+                      <option value="Digital Rights">Digital Rights</option>
+                      <option value="DISHA">DISHA</option>
+                      <option value="Court Record">Court Record</option>
+                      <option value="Analysis">Analysis</option>
+                      <option value="Opinion">Opinion</option>
+                    </select>
+                  </div>
+                  <div class="field-group">
+                    <label for="translation">Translation slug</label>
+                    <input id="translation" maxlength="100" placeholder="paired-language-slug">
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label for="seoTitle">SEO &amp; Discover title <span class="counter" id="seoTitleCount">0/60</span></label>
+                  <input id="seoTitle" maxlength="60" placeholder="Tight 30–60 character search title">
+                  <div class="char-bar"><span id="seoBar"></span></div>
+                </div>
+
+                <div class="field-group">
+                  <label for="description">Search summary / dek <span class="counter" id="descCount">0/160</span></label>
+                  <textarea id="description" required maxlength="160" rows="2" placeholder="One sharp human sentence: what happened and why it matters."></textarea>
+                  <div class="char-bar"><span id="descBar"></span></div>
+                </div>
+
+                <div class="field-group">
+                  <label for="tags">Tags <span class="counter">comma-separated · max 8</span></label>
+                  <input id="tags" placeholder="CERT-In, Aadhaar, Digital Arrest, Supreme Court">
+                </div>
+
+                <fieldset class="aeo-box">
+                  <legend>AEO &amp; AI Answer Layer</legend>
+                  <div class="field-group">
+                    <label for="quickAnswer">In brief / Quick answer (40–60 words) <span class="counter" id="quickCount">0/420</span></label>
+                    <textarea id="quickAnswer" maxlength="420" rows="2" placeholder="Direct answer Google AI Overviews, Perplexity, and readers can quote verbatim."></textarea>
+                  </div>
+                  <div class="field-group">
+                    <label for="takeaways">Key takeaways (one bullet per line, up to 6)</label>
+                    <textarea id="takeaways" rows="3" placeholder="Sharp fact or filing #1&#10;Key figure or date #2&#10;What remains unanswered"></textarea>
+                  </div>
+                  <div class="field-group">
+                    <label for="faqs">Reader FAQs (Question | Answer, one per line)</label>
+                    <textarea id="faqs" rows="3" placeholder="What happened? | Direct 1–2 sentence factual answer.&#10;Which record backs this? | Cite the exact court filing or RTI reference."></textarea>
+                  </div>
+                </fieldset>
+
+                <div class="editor-head">
+                  <label for="body">Story body (Lexical Rich Text + Markdown)</label>
+                  <div class="md-toolbar" role="toolbar" aria-label="Editor formatting">
+                    <button type="button" id="toggleRichEditor" title="Switch between Lexical Rich Text and Markdown">Rich Editor</button>
+                    <button type="button" data-md="h2" title="Section heading">H2</button>
+                    <button type="button" data-md="h3" title="Subheading">H3</button>
+                    <button type="button" data-md="bold" title="Bold"><strong>B</strong></button>
+                    <button type="button" data-md="italic" title="Italic"><em>I</em></button>
+                    <button type="button" data-md="link" title="HTTPS link">Link</button>
+                    <button type="button" data-md="quote" title="Pull quote">Quote</button>
+                    <button type="button" data-md="bullet" title="Bullet list">List</button>
+                    <button type="button" data-lex="undo" title="Undo">Undo</button>
+                    <button type="button" data-lex="redo" title="Redo">Redo</button>
+                    <button type="button" id="exportMdBtn" title="Export Markdown">Export MD</button>
+                    <button type="button" id="exportHtmlBtn" title="Export Sanitised HTML">Export HTML</button>
+                  </div>
+                </div>
+                <div id="lexicalHost" class="lexical-editor-host" contenteditable="true" hidden aria-label="Rich text article editor"></div>
+                <textarea id="body" class="story-textarea" rows="18" required maxlength="80000" placeholder="Lead with your sharpest verified fact in sentence one. Use ## for sections, ### for sub-sections, **bold**, *italic*, [label](https://...), > pull quotes, and - lists."></textarea>
+
+                <div class="cover-panel">
+                  <p class="panel-mini-title">Cover &amp; Primary Sources</p>
+                  <div class="grid-two">
+                    <div class="field-group">
+                      <label for="image">Cover image HTTPS URL (≥ 1200px wide)</label>
+                      <div class="input-with-btn">
+                        <input id="image" type="url" placeholder="https://thenitishkr.in/assets/images/news/...">
+                        <button type="button" id="measureCoverBtn" class="btn-mini" title="Auto-measure image dimensions">Measure</button>
+                      </div>
+                    </div>
+                    <div class="field-group">
+                      <label for="alt">Image alt text</label>
+                      <input id="alt" maxlength="250" placeholder="Describe what the visual shows">
+                    </div>
+                  </div>
+                  <div class="grid-two">
+                    <div class="field-group">
+                      <label for="imageWidth">Width (px)</label>
+                      <input id="imageWidth" type="number" min="1" max="10000" placeholder="1600">
+                    </div>
+                    <div class="field-group">
+                      <label for="imageHeight">Height (px)</label>
+                      <input id="imageHeight" type="number" min="1" max="10000" placeholder="900">
+                    </div>
+                  </div>
+                  <div class="field-group">
+                    <label for="sources">Sources &amp; evidence (Label | https://..., one per line)</label>
+                    <textarea id="sources" rows="4" required placeholder="Supreme Court order PDF | https://example.org/order.pdf"></textarea>
+                  </div>
+                  <div class="field-group">
+                    <label for="updateNote">Update / correction note (optional)</label>
+                    <input id="updateNote" maxlength="500" placeholder="Updated on 2026-12-24 to add the ministry response.">
+                  </div>
+                  <p class="studio-hint">Public records only. Never paste private identifiers, credentials, or unredacted personal data.</p>
+                </div>
+              </section>
+
+              <aside class="studio-rail">
+                <div class="studio-card score-card">
+                  <div class="score-head">
+                    <div class="score-ring" id="scoreRing" style="--score:0">
+                      <span id="scoreValue">0</span>
+                    </div>
+                    <div>
+                      <p class="score-kicker">LIVE READINESS</p>
+                      <h2 id="scoreVerdict">Start writing</h2>
+                      <p class="score-sub">Updates instantly as you type</p>
+                    </div>
+                  </div>
+                  <div class="mini-meters">
+                    <div class="meter-row"><span>SEO</span><div class="meter-track"><i id="mSeo"></i></div><b id="vSeo">0</b></div>
+                    <div class="meter-row"><span>Discover</span><div class="meter-track"><i id="mDisc"></i></div><b id="vDisc">0</b></div>
+                    <div class="meter-row"><span>AEO</span><div class="meter-track"><i id="mAeo"></i></div><b id="vAeo">0</b></div>
+                    <div class="meter-row"><span>Human</span><div class="meter-track"><i id="mHuman"></i></div><b id="vHuman">0</b></div>
+                  </div>
+                </div>
+
+                <div class="studio-card inspector-card">
+                  <div class="inspector-tabs" role="tablist" aria-label="Studio tools">
+                    <button type="button" role="tab" aria-selected="true" data-tab="preview" class="tab-btn is-active">Preview</button>
+                    <button type="button" role="tab" aria-selected="false" data-tab="viral" class="tab-btn">Viral Kit</button>
+                    <button type="button" role="tab" aria-selected="false" data-tab="tools" class="tab-btn">Tools</button>
+                    <button type="button" role="tab" aria-selected="false" data-tab="release" class="tab-btn">Release</button>
+                  </div>
+
+                  <div class="tab-pane is-active" data-pane="preview" role="tabpanel">
+                    <div class="discover-card">
+                      <div class="discover-media" id="discoverMedia">
+                        <span class="discover-badge" id="discoverBadge">INVESTIGATION</span>
+                      </div>
+                      <div class="discover-body">
+                        <p class="discover-domain">thenitishkr.in · <span id="discoverRead">1 min read</span></p>
+                        <p class="discover-title" id="discoverTitle">Your headline appears here</p>
+                      </div>
+                    </div>
+                    <div class="search-preview">
+                      <span>https://thenitishkr.in › news</span>
+                      <p id="previewTitle">Your article title</p>
+                      <p id="previewDescription">Your article summary</p>
+                    </div>
+                    <button id="articlePreview" type="button" class="btn-primary">Preview full article</button>
+                    <button type="button" id="audit" class="btn-secondary">Run server SEO &amp; voice check</button>
+                    <div id="checks" class="checks-list" aria-live="polite"></div>
+                  </div>
+
+                  <div class="tab-pane" data-pane="viral" role="tabpanel" hidden>
+                    <p class="studio-hint">One-click social copy built from your headline, quick answer, and key takeaways.</p>
+                    <button type="button" id="copyX" class="btn-primary">Copy X (Twitter) thread</button>
+                    <button type="button" id="copyWhatsApp" class="btn-secondary">Copy WhatsApp forward</button>
+                    <button type="button" id="copyLinkedIn" class="btn-secondary">Copy LinkedIn post</button>
+                    <button type="button" id="newsletter" class="btn-secondary">Copy Substack excerpt</button>
+                  </div>
+
+                  <div class="tab-pane" data-pane="tools" role="tabpanel" hidden>
+                    <button type="button" id="saveDraftNowBtn" class="btn-primary">Save draft &amp; snapshot</button>
+                    <button type="button" id="prompt" class="btn-secondary">Copy AI editorial brief</button>
+                    <button type="button" id="ai" class="btn-secondary">Request AI suggestions</button>
+                    <pre id="aiResult" hidden></pre>
+                    <button type="button" id="download" class="btn-secondary">Download draft JSON</button>
+                    <label class="file-label">Restore draft JSON<input id="upload" type="file" accept="application/json,.json"></label>
+                  </div>
+
+                  <div class="tab-pane" data-pane="release" role="tabpanel" hidden>
+                    <button id="listArticles" type="button" class="btn-secondary">Browse published folders</button>
+                    <select id="articlePicker" hidden aria-label="Select published article folder"></select>
+                    <button id="load" type="button" class="btn-secondary">Load CMS article by slug</button>
+                    <label class="confirm"><input type="checkbox" id="confirmed"> I verified the sources, public-safe content, and human tone. Publish publicly.</label>
+                    <button id="publish" type="submit" class="btn-gold">Publish to thenitishkr.in</button>
+                    <p class="studio-hint">Commits via GitHub, triggers CI validation, deploys live, and pings IndexNow.</p>
+                  </div>
+
+                  <p id="message" class="studio-toast" role="status" aria-live="polite"></p>
+                </div>
+              </aside>
+            </div>
+          </form>
+        </section>
+
+        <!-- VIEW 03: ALL ARTICLES -->
+        <section class="nr-view" data-view-panel="all-articles" hidden>
+          <div class="studio-card">
+            <div class="nr-toolbar">
+              <input id="allArticlesSearch" placeholder="Search articles by slug or title...">
+              <button type="button" id="refreshAllArticlesBtn" class="btn-secondary">Refresh</button>
+            </div>
+            <div id="allArticlesList" class="nr-list"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 04: DRAFTS -->
+        <section class="nr-view" data-view-panel="drafts" hidden>
+          <div class="studio-card">
+            <div class="nr-toolbar">
+              <button type="button" id="newDraftBtn" class="btn-primary">+ New Draft</button>
+              <button type="button" id="syncDraftsBtn" class="btn-secondary">Sync with Server (D1)</button>
+              <label class="inline-check"><input type="checkbox" id="showTrashedDrafts"> Show Trash</label>
+            </div>
+            <div id="draftsList" class="nr-list"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 05: SCHEDULED ARTICLES -->
+        <section class="nr-view" data-view-panel="scheduled" hidden>
+          <div class="studio-card">
+            <h2>Schedule Publication (Asia/Kolkata)</h2>
+            <div class="grid-three">
+              <div class="field-group"><label for="schedSlug">Article slug<input id="schedSlug" placeholder="article-slug"></label></div>
+              <div class="field-group"><label for="schedIst">Publish time (IST)<input id="schedIst" type="datetime-local"></label></div>
+              <div class="field-group"><label>&nbsp;<button type="button" id="scheduleSubmitBtn" class="btn-primary">Schedule</button></label></div>
+            </div>
+            <div id="scheduledList" class="nr-list"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 06: PUBLISHED ARTICLES -->
+        <section class="nr-view" data-view-panel="published" hidden>
+          <div class="studio-card">
+            <div class="nr-toolbar">
+              <button type="button" id="loadPublishedBtn" class="btn-primary">Load Published GitHub Slugs</button>
+            </div>
+            <div id="publishedList" class="nr-list"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 07: AI WRITING STUDIO -->
+        <section class="nr-view" data-view-panel="ai-studio" hidden>
+          <div class="studio-card">
+            <h2>Complete AI Article Generator</h2>
+            <p class="studio-hint">Generates editable investigative drafts from raw notes and authorized research documents. Never fabricates sources or quotes.</p>
+            <div class="grid-three">
+              <div class="field-group">
+                <label for="aiMode">Writing Mode
+                  <select id="aiMode">
+                    <option>Breaking News</option><option>News Report</option><option selected>Investigative Journalism</option>
+                    <option>Long-form Investigation</option><option>Editorial</option><option>Political Commentary</option>
+                    <option>Constitutional Analysis</option><option>Cybersecurity Analysis</option><option>Digital Rights</option>
+                    <option>Government Accountability</option><option>Data Journalism</option><option>Research Paper</option>
+                    <option>Explainer</option><option>Opinion</option><option>Open Letter</option>
+                    <option>Press Release</option><option>Newsletter</option><option>Substack Article</option>
+                  </select>
+                </label>
               </div>
-              <div>
-                <p class="score-kicker">LIVE READINESS</p>
-                <h2 id="scoreVerdict">Start writing</h2>
-                <p class="score-sub">Updates instantly as you type</p>
+              <div class="field-group">
+                <label for="aiWordCount">Target Length
+                  <select id="aiWordCount">
+                    <option value="300">300 words</option><option value="500">500 words</option>
+                    <option value="800">800 words</option><option value="1200" selected>1200 words</option>
+                    <option value="1500">1500 words</option><option value="2000">2000 words</option>
+                    <option value="3000">3000 words</option><option value="5000">5000+ words</option>
+                  </select>
+                </label>
+              </div>
+              <div class="field-group">
+                <label for="aiLang">Language
+                  <select id="aiLang">
+                    <option value="en-IN">English (India)</option>
+                    <option value="hi-IN">हिन्दी (भारत)</option>
+                  </select>
+                </label>
               </div>
             </div>
-            <div class="mini-meters">
-              <div class="meter-row"><span>SEO</span><div class="meter-track"><i id="mSeo"></i></div><b id="vSeo">0</b></div>
-              <div class="meter-row"><span>Discover</span><div class="meter-track"><i id="mDisc"></i></div><b id="vDisc">0</b></div>
-              <div class="meter-row"><span>AEO</span><div class="meter-track"><i id="mAeo"></i></div><b id="vAeo">0</b></div>
-              <div class="meter-row"><span>Human</span><div class="meter-track"><i id="mHuman"></i></div><b id="vHuman">0</b></div>
+            <div class="field-group">
+              <label for="aiNotes">Raw Notes, Timeline &amp; Verified Facts<textarea id="aiNotes" rows="6" placeholder="Paste factual notes, court dates, RTI replies, and verified figures..."></textarea></label>
+            </div>
+            <div class="nr-toolbar">
+              <button type="button" id="aiGenerateBtn" class="btn-primary">Generate Complete Article Draft</button>
+              <button type="button" id="aiTestConnBtn" class="btn-secondary">Test AI Provider</button>
+            </div>
+            <div id="aiStudioStatus" class="studio-toast"></div>
+            <pre id="aiStudioOutput" class="nr-code-box" hidden></pre>
+          </div>
+        </section>
+
+        <!-- VIEW 08: HUMANISER -->
+        <section class="nr-view" data-view-panel="humaniser" hidden>
+          <div class="studio-card">
+            <h2>Personalised Editorial Humaniser</h2>
+            <p class="studio-hint">Transparent readability, sentence variation, and cliché checks. Protected quotes, dates, and numbers are preserved.</p>
+            <div class="nr-chip-group" id="humaniseControls">
+              <label class="inline-check"><input type="checkbox" value="Write Like Me" checked> Write Like Me</label>
+              <label class="inline-check"><input type="checkbox" value="Humanise" checked> Humanise</label>
+              <label class="inline-check"><input type="checkbox" value="Preserve Original Meaning" checked> Preserve Meaning</label>
+              <label class="inline-check"><input type="checkbox" value="Remove Robotic Language" checked> Remove Robotic Language</label>
+              <label class="inline-check"><input type="checkbox" value="Remove Repetition"> Remove Repetition</label>
+              <label class="inline-check"><input type="checkbox" value="Improve Readability"> Improve Readability</label>
+              <label class="inline-check"><input type="checkbox" value="Make More Direct"> Make More Direct</label>
+              <label class="inline-check"><input type="checkbox" value="Strengthen Argument"> Strengthen Argument</label>
+              <label class="inline-check"><input type="checkbox" value="Improve Newsroom Tone"> Newsroom Tone</label>
+              <label class="inline-check"><input type="checkbox" value="Improve Investigative Tone"> Investigative Tone</label>
+              <label class="inline-check"><input type="checkbox" value="Sharpen Opening"> Sharpen Opening</label>
+              <label class="inline-check"><input type="checkbox" value="Sharpen Conclusion"> Sharpen Conclusion</label>
+            </div>
+            <div class="grid-two">
+              <div class="field-group"><label for="humOriginal">Original Text<textarea id="humOriginal" rows="10"></textarea></label></div>
+              <div class="field-group"><label for="humRevised">Revised Text<textarea id="humRevised" rows="10"></textarea></label></div>
+            </div>
+            <div class="nr-toolbar">
+              <button type="button" id="humLoadFromEditorBtn" class="btn-secondary">Load from Editor</button>
+              <button type="button" id="humRunBtn" class="btn-primary">Run Humaniser</button>
+              <button type="button" id="humApplyBtn" class="btn-gold">Apply to Editor</button>
+            </div>
+            <div id="humMetrics" class="nr-metrics-row"></div>
+            <div id="humDiffView" class="nr-diff-box"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 09: HINDI-ENGLISH TRANSLATOR -->
+        <section class="nr-view" data-view-panel="translator" hidden>
+          <div class="studio-card">
+            <h2>Hindi ↔ English Bilingual Translation</h2>
+            <div class="grid-three">
+              <div class="field-group"><label for="trDirection">Direction<select id="trDirection"><option value="en-hi">English → हिन्दी</option><option value="hi-en">हिन्दी → English</option></select></label></div>
+              <div class="field-group"><label for="trSlugPreview">Transliterated Slug<input id="trSlugPreview" readonly></label></div>
+              <div class="field-group"><label>&nbsp;<button type="button" id="trRunBtn" class="btn-primary">Translate Current Article</button></label></div>
+            </div>
+            <div class="field-group"><label for="trGlossary">Glossary (Term = Translation, one per line)<textarea id="trGlossary" rows="3" placeholder="Digital Arrest = डिजिटल अरेस्ट&#10;Supreme Court = सुप्रीम कोर्ट"></textarea></label></div>
+            <div class="grid-two">
+              <div class="field-group"><label for="trSourcePreview">Source Headline &amp; Body<textarea id="trSourcePreview" rows="10" readonly></textarea></label></div>
+              <div class="field-group"><label for="trTargetOutput">Translated Edition<textarea id="trTargetOutput" rows="10"></textarea></label></div>
+            </div>
+            <button type="button" id="trCreatePairedBtn" class="btn-gold">Open Translated Edition in Editor (Paired hreflang)</button>
+          </div>
+        </section>
+
+        <!-- VIEW 10: MEDIA LIBRARY -->
+        <section class="nr-view" data-view-panel="media-library" hidden>
+          <div class="studio-card">
+            <h2>Central Media Library</h2>
+            <div id="uppyDashboard"></div>
+            <div class="grid-three" style="margin-top:16px">
+              <div class="field-group"><label for="medAltEn">Alt text (English)<input id="medAltEn"></label></div>
+              <div class="field-group"><label for="medAltHi">Alt text (हिन्दी)<input id="medAltHi"></label></div>
+              <div class="field-group"><label for="medPhoto">Photographer / Credit<input id="medPhoto"></label></div>
+            </div>
+            <div class="nr-toolbar">
+              <input id="mediaSearchInput" placeholder="Search media by filename, tag, alt text...">
+              <button type="button" id="mediaRefreshBtn" class="btn-secondary">Refresh Library</button>
+            </div>
+            <div id="mediaGrid" class="nr-media-grid"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 11: IMAGE STUDIO -->
+        <section class="nr-view" data-view-panel="image-studio" hidden>
+          <div class="studio-card">
+            <h2>Image Creation &amp; Redaction Studio (Fabric.js)</h2>
+            <div class="nr-toolbar">
+              <select id="studioPresetSelect">
+                <option value="1200x675">Google Discover (1200×675)</option>
+                <option value="1200x630">Open Graph (1200×630)</option>
+                <option value="1600x900">Editorial Wide (1600×900)</option>
+                <option value="1080x1080">Square Card (1080×1080)</option>
+              </select>
+              <button type="button" id="tplInvestigationBtn" class="btn-secondary">Investigation Cover</button>
+              <button type="button" id="tplBreakingBtn" class="btn-secondary">Breaking News</button>
+              <button type="button" id="tplSocialBtn" class="btn-secondary">Social Card</button>
+              <button type="button" id="tplTimelineBtn" class="btn-secondary">Timeline Graphic</button>
+              <button type="button" id="studioAddTextBtn" class="btn-secondary">+ Text (EN/HI)</button>
+              <button type="button" id="studioRedactBtn" class="btn-secondary">+ Redaction Box</button>
+              <label class="btn-secondary file-btn">Load Image<input type="file" id="studioImgInput" accept="image/*" hidden></label>
+              <button type="button" id="studioExportBtn" class="btn-primary">Download PNG</button>
+            </div>
+            <div class="nr-canvas-wrap"><canvas id="imageStudioCanvas"></canvas></div>
+          </div>
+        </section>
+
+        <!-- VIEW 12: RESEARCH AND EVIDENCE LIBRARY -->
+        <section class="nr-view" data-view-panel="research-library" hidden>
+          <div class="studio-card">
+            <h2>Private Research &amp; Evidence Library</h2>
+            <p class="studio-hint">Private research documents are isolated from GitHub publishing. Text extraction &amp; Hindi/English OCR run locally in your browser.</p>
+            <div class="grid-three">
+              <div class="field-group"><label for="resFileInput">Upload PDF, DOCX, TXT, CSV, JSON, or Image<input id="resFileInput" type="file" accept=".pdf,.docx,.txt,.md,.csv,.json,image/*"></label></div>
+              <div class="field-group"><label for="resOcrLang">OCR Language<select id="resOcrLang"><option value="eng+hin">English + हिन्दी</option><option value="eng">English</option><option value="hin">हिन्दी</option></select></label></div>
+              <div class="field-group"><label for="resVisibility">Classification<select id="resVisibility"><option value="private">Private (Never Published)</option><option value="redacted">Redacted</option><option value="publishable">Publishable</option></select></label></div>
+            </div>
+            <div id="resExtractStatus" class="studio-toast"></div>
+            <div id="researchDocsList" class="nr-list"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 13: SOURCE MANAGER -->
+        <section class="nr-view" data-view-panel="source-manager" hidden>
+          <div class="studio-card">
+            <h2>Primary Source Manager</h2>
+            <div class="grid-three">
+              <div class="field-group"><label for="srcName">Source Name / Record<input id="srcName" placeholder="Supreme Court Writ Petition"></label></div>
+              <div class="field-group"><label for="srcOrg">Authority / Organization<input id="srcOrg" placeholder="Supreme Court of India"></label></div>
+              <div class="field-group"><label for="srcUrl">Official HTTPS URL<input id="srcUrl" type="url" placeholder="https://..."></label></div>
+            </div>
+            <button type="button" id="saveSourceBtn" class="btn-primary">Save Source</button>
+            <div id="sourcesDirectoryList" class="nr-list"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 14: SEO INTELLIGENCE -->
+        <section class="nr-view" data-view-panel="seo-intel" hidden>
+          <div class="studio-card">
+            <h2>Advanced SEO Intelligence</h2>
+            <div class="nr-toolbar">
+              <button type="button" id="runDeepSeoBtn" class="btn-primary">Analyze Current Article</button>
+              <button type="button" id="checkBrokenLinksBtn" class="btn-secondary">Check Body &amp; Source Links</button>
+            </div>
+            <div id="deepSeoResults" class="checks-list"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 15: AEO INTELLIGENCE -->
+        <section class="nr-view" data-view-panel="aeo-intel" hidden>
+          <div class="studio-card">
+            <h2>Answer Engine Optimisation (AEO)</h2>
+            <button type="button" id="runAeoBtn" class="btn-primary">Evaluate AEO Readiness</button>
+            <div id="aeoResults" class="checks-list"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 16: GEO INTELLIGENCE -->
+        <section class="nr-view" data-view-panel="geo-intel" hidden>
+          <div class="studio-card">
+            <h2>Generative Engine Optimisation (GEO)</h2>
+            <button type="button" id="runGeoBtn" class="btn-primary">Evaluate Citation &amp; Evidence Readiness</button>
+            <div id="geoResults" class="checks-list"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 17: SEARCH AND INDEXING -->
+        <section class="nr-view" data-view-panel="search-indexing" hidden>
+          <div class="studio-card">
+            <h2>Search &amp; Indexing Command Centre</h2>
+            <p class="studio-hint">Tracks GitHub commit, CI, live HTTP verification, discovery sitemaps, IndexNow, and Google Search Console independently.</p>
+            <div class="grid-two">
+              <div class="field-group"><label for="idxSlug">Article Slug or Full URL<input id="idxSlug" placeholder="my-article-slug"></label></div>
+              <div class="field-group"><label>&nbsp;
+                <div class="nr-toolbar">
+                  <button type="button" id="verifyLiveBtn" class="btn-primary">Verify Live URL</button>
+                  <button type="button" id="submitIndexNowBtn" class="btn-secondary">Submit IndexNow</button>
+                  <button type="button" id="gscInspectBtn" class="btn-secondary">GSC URL Inspect</button>
+                  <button type="button" id="verifyDiscoveryBtn" class="btn-secondary">Verify Sitemaps &amp; Feeds</button>
+                </div>
+              </label></div>
+            </div>
+            <div id="indexingResults" class="checks-list"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 18: ANALYTICS -->
+        <section class="nr-view" data-view-panel="analytics" hidden>
+          <div class="studio-card">
+            <h2>Newsroom Analytics (Authorized Data Only)</h2>
+            <div class="nr-toolbar">
+              <select id="analyticsRange"><option value="7d">Last 7 days</option><option value="28d">Last 28 days</option><option value="90d">Last 90 days</option></select>
+              <button type="button" id="refreshAnalyticsBtn" class="btn-secondary">Load Authorized Metrics</button>
+            </div>
+            <div id="analyticsNotice" class="studio-toast"></div>
+            <div id="analyticsChart" style="width:100%;height:320px;"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 19: NEWSLETTER -->
+        <section class="nr-view" data-view-panel="newsletter" hidden>
+          <div class="studio-card">
+            <h2>Newsletter &amp; Substack Composer</h2>
+            <textarea id="newsletterComposer" rows="10"></textarea>
+            <div class="nr-toolbar">
+              <button type="button" id="buildNewsletterBtn" class="btn-primary">Generate from Current Article</button>
+              <button type="button" id="copyNewsletterBtn" class="btn-secondary">Copy Newsletter</button>
             </div>
           </div>
+        </section>
 
-          <div class="studio-card inspector-card">
-            <div class="inspector-tabs" role="tablist" aria-label="Studio tools">
-              <button type="button" role="tab" aria-selected="true" data-tab="preview" class="tab-btn is-active">Preview</button>
-              <button type="button" role="tab" aria-selected="false" data-tab="viral" class="tab-btn">Viral Kit</button>
-              <button type="button" role="tab" aria-selected="false" data-tab="tools" class="tab-btn">Tools</button>
-              <button type="button" role="tab" aria-selected="false" data-tab="release" class="tab-btn">Release</button>
+        <!-- VIEW 20: SOCIAL DISTRIBUTION -->
+        <section class="nr-view" data-view-panel="social-distribution" hidden>
+          <div class="studio-card">
+            <h2>Social Distribution &amp; Queue</h2>
+            <div class="nr-toolbar">
+              <button type="button" id="generateSocialKitBtn" class="btn-primary">Generate All Channels</button>
+              <button type="button" id="queueSocialBtn" class="btn-secondary">Save to Distribution Queue</button>
             </div>
-
-            <div class="tab-pane is-active" data-pane="preview" role="tabpanel">
-              <div class="discover-card">
-                <div class="discover-media" id="discoverMedia">
-                  <span class="discover-badge" id="discoverBadge">INVESTIGATION</span>
-                </div>
-                <div class="discover-body">
-                  <p class="discover-domain">thenitishkr.in · <span id="discoverRead">1 min read</span></p>
-                  <p class="discover-title" id="discoverTitle">Your headline appears here</p>
-                </div>
-              </div>
-              <div class="search-preview">
-                <span>https://thenitishkr.in › news</span>
-                <p id="previewTitle">Your article title</p>
-                <p id="previewDescription">Your article summary</p>
-              </div>
-              <button id="articlePreview" type="button" class="btn-primary">Preview full article</button>
-              <button type="button" id="audit" class="btn-secondary">Run server SEO &amp; voice check</button>
-              <div id="checks" class="checks-list" aria-live="polite"></div>
-            </div>
-
-            <div class="tab-pane" data-pane="viral" role="tabpanel" hidden>
-              <p class="studio-hint">One-click social copy built from your headline, quick answer, and key takeaways.</p>
-              <button type="button" id="copyX" class="btn-primary">Copy X (Twitter) thread</button>
-              <button type="button" id="copyWhatsApp" class="btn-secondary">Copy WhatsApp forward</button>
-              <button type="button" id="copyLinkedIn" class="btn-secondary">Copy LinkedIn post</button>
-              <button type="button" id="newsletter" class="btn-secondary">Copy Substack excerpt</button>
-            </div>
-
-            <div class="tab-pane" data-pane="tools" role="tabpanel" hidden>
-              <button type="button" id="prompt" class="btn-secondary">Copy AI editorial brief</button>
-              <button type="button" id="ai" class="btn-secondary">Request AI suggestions</button>
-              <pre id="aiResult" hidden></pre>
-              <button type="button" id="download" class="btn-secondary">Download draft JSON</button>
-              <label class="file-label">Restore draft JSON<input id="upload" type="file" accept="application/json,.json"></label>
-            </div>
-
-            <div class="tab-pane" data-pane="release" role="tabpanel" hidden>
-              <button id="listArticles" type="button" class="btn-secondary">Browse published folders</button>
-              <select id="articlePicker" hidden aria-label="Select published article folder"></select>
-              <button id="load" type="button" class="btn-secondary">Load CMS article by slug</button>
-              <label class="confirm"><input type="checkbox" id="confirmed"> I verified the sources, public-safe content, and human tone. Publish publicly.</label>
-              <button id="publish" type="submit" class="btn-gold">Publish to thenitishkr.in</button>
-              <p class="studio-hint">Commits via GitHub, triggers CI validation, deploys live, and pings IndexNow.</p>
-            </div>
-
-            <p id="message" class="studio-toast" role="status" aria-live="polite"></p>
+            <div id="socialOutputArea" class="nr-list"></div>
           </div>
-        </aside>
-      </div>
-    </form>
-  </main>
+        </section>
+
+        <!-- VIEW 21: CORRECTIONS AND REVISIONS -->
+        <section class="nr-view" data-view-panel="corrections" hidden>
+          <div class="studio-card">
+            <h2>Corrections &amp; Revision History</h2>
+            <div id="revisionsList" class="nr-list"></div>
+            <div id="revisionDiffBox" class="nr-diff-box"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 22: SETTINGS -->
+        <section class="nr-view" data-view-panel="settings" hidden>
+          <div class="studio-card">
+            <h2>Newsroom Settings</h2>
+            <p class="studio-hint">API keys and secrets are stored exclusively in Cloudflare Pages environment variables and never returned to the browser.</p>
+            <div id="settingsStatus" class="nr-list"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 23: SYSTEM HEALTH -->
+        <section class="nr-view" data-view-panel="system-health" hidden>
+          <div class="studio-card">
+            <h2>System Health &amp; Bindings</h2>
+            <button type="button" id="refreshHealthBtn" class="btn-primary">Run Health Check</button>
+            <div id="healthResults" class="checks-list"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 24: ACTIVITY LOGS -->
+        <section class="nr-view" data-view-panel="activity-logs" hidden>
+          <div class="studio-card">
+            <h2>Editorial &amp; Publication Activity Logs</h2>
+            <button type="button" id="refreshLogsBtn" class="btn-secondary">Refresh Logs</button>
+            <div id="activityLogsList" class="nr-list"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Command Palette Dialog -->
+  <dialog id="cmdPaletteDialog" class="cmd-dialog">
+    <div class="cmd-box">
+      <input id="cmdSearchInput" type="search" placeholder="Jump to module or action (e.g. Humaniser, Media, SEO, Focus)...">
+      <div id="cmdResults" class="cmd-results"></div>
+    </div>
+  </dialog>
 
   <dialog id="articleDialog" class="article-dialog">
     <div class="dialog-bar">
