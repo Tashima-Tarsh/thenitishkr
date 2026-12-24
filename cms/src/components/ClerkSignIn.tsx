@@ -6,6 +6,7 @@ declare global {
     Clerk?: {
       load: () => Promise<void>
       user?: { primaryEmailAddress?: { emailAddress?: string } } | null
+      session?: { getToken: (opts?: { skipCache?: boolean }) => Promise<string | null> } | null
       mountSignIn: (el: HTMLDivElement, opts?: Record<string, unknown>) => void
       signOut: () => Promise<void>
     }

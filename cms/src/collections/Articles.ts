@@ -20,6 +20,22 @@ export const Articles: CollectionConfig = {
     },
   },
   hooks: {
+    beforeChange: [
+      ({ data }) => {
+        if (!data) return data
+        const meta = (data.meta && typeof data.meta === 'object' ? { ...data.meta } : {}) as Record<string, unknown>
+        if (!meta.title && data.title) {
+          meta.title = `${data.title} | THENITISHKR`
+        }
+        if (!meta.description && data.excerpt) {
+          meta.description = data.excerpt
+        }
+        if (!meta.image && data.coverImage) {
+          meta.image = data.coverImage
+        }
+        return { ...data, meta }
+      },
+    ],
     afterChange: [
       async ({ doc, previousDoc }) => {
         if (doc._status === 'published' && previousDoc?._status !== 'published') {

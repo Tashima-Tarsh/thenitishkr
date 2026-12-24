@@ -90,7 +90,10 @@ if ((cloudflare.env as any)?.R2) {
 
 export default buildConfig({
   admin: {
-    components: { beforeLogin: ['/components/ClerkSignIn#ClerkSignIn'] },
+    components: {
+      beforeLogin: ['/components/ClerkSignIn#ClerkSignIn'],
+      providers: ['/components/ClerkSessionProvider#ClerkSessionProvider'],
+    },
     meta: { titleSuffix: ' — THENITISHKR Studio' },
     user: Users.slug,
     importMap: {
