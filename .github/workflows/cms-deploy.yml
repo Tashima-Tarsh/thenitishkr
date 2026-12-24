@@ -28,11 +28,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-          cache-dependency-path: cms/package-lock.json
 
       - name: Install CMS dependencies
-        run: npm ci --legacy-peer-deps
+        run: npm install --legacy-peer-deps
 
       - name: Generate Payload types & import map
         run: |
@@ -43,6 +41,8 @@ jobs:
         run: npx tsc --noEmit
 
       - name: Build OpenNext Cloudflare Worker
+        env:
+          PAYLOAD_SECRET: ${{ secrets.PAYLOAD_SECRET }}
         run: npx opennextjs-cloudflare build
 
       - name: Deploy Payload CMS Worker
