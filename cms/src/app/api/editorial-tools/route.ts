@@ -399,7 +399,7 @@ async function signAwsV4Headers(opts: {
 export async function POST(req: Request) {
   try {
     const body = (await req.json()) as {
-      action?: 'humanise' | 'translate' | 'distribution' | 'audit' | 'trends' | 'inspect_url' | 'viral_score'
+      action?: 'humanise' | 'translate' | 'distribution' | 'audit' | 'trends' | 'inspect_url' | 'viral_score' | 'auto_build'
       targetLang?: 'en-IN' | 'hi-IN'
       targetUrl?: string
       article?: {
@@ -523,14 +523,22 @@ export async function POST(req: Request) {
       })
     }
 
-    const systemPrompt =
-      body.action === 'translate'
+    const isAutoBuild = body.action === 'auto_build'
+    const systemPrompt = isAutoBuild
+      ? `You are a senior investigative newsroom editor & SEO/AEO/GEO architect. Convert the user's raw plain text into a complete, humanised, publication-ready investigative article in ${
+          body.targetLang === 'hi-IN' ? 'Hindi (Devanagari)' : 'English (India)'
+        }. Return ONLY valid JSON (no markdown fences) matching this exact schema:
+{"title":"45-65 char compelling headline","slug":"lowercase-kebab-case-slug","excerpt":"125-155 char Google meta description","quickAnswer":"45-60 word direct answer to the core question","metaTitle":"Title | THENITISHKR","metaDescription":"125-155 char meta description","sections":[{"heading":"H2 subheading","paragraphs":["Paragraph 1...","Paragraph 2..."]}],"takeaways":[{"point":"Takeaway 1"},{"point":"Takeaway 2"},{"point":"Takeaway 3"}],"faqs":[{"question":"Question 1?","answer":"Answer 1"},{"question":"Question 2?","answer":"Answer 2"}]}
+Rules: Preserve all facts, numbers, dates, and names from the input. Write at least 3 sections and >=380 words total. Remove AI clichés.`
+      : body.action === 'translate'
         ? `You are a bilingual investigative journalist. Translate the following article cleanly into ${
             body.targetLang === 'hi-IN' ? 'Hindi (Devanagari, natural editorial register)' : 'English (India, crisp editorial register)'
           }. Preserve all facts, dates, URLs, and citations.`
         : 'You are a senior investigative editor. Rewrite the text to remove AI clichés, passive filler, and repetitive transitions. Keep every fact, date, and citation exact. Output plain editorial prose.'
 
-    const userPrompt = `${article.title || ''}\n\n${article.excerpt || ''}\n\n${contentText}`
+    const userPrompt = isAutoBuild
+      ? (contentText || article.excerpt || article.title || '')
+      : `${article.title || ''}\n\n${article.excerpt || ''}\n\n${contentText}`
 
     const region = process.env.BEDROCK_REGION || 'us-east-1'
     const modelId = process.env.BEDROCK_MODEL_ID || 'us.amazon.nova-pro-v1:0'
@@ -539,6 +547,47 @@ export async function POST(req: Request) {
       system: [{ text: systemPrompt }],
       messages: [{ role: 'user', content: [{ text: userPrompt }] }],
     })
+
+
+    async function finalizeAiOutput(output: string, provider: string) {
+      if (!isAutoBuild) {
+        return NextResponse.json({ ok: true, provider, output })
+      }
+      const cleaned = output.replace(/^\s*```(?:json)?/i, '').replace(/```\s*$/i, '').trim()
+      let built: any
+      try {
+        built = JSON.parse(cleaned)
+      } catch {
+        const m = cleaned.match(/\{[\s\S]*\}/)
+        if (!m) {
+          return NextResponse.json({ ok: false, error: 'AI returned non-JSON output for auto_build', raw: cleaned.slice(0, 400) }, { status: 502 })
+        }
+        built = JSON.parse(m[0])
+      }
+      const fullText = (built.sections || []).map((s: any) => `${s.heading}\n${(s.paragraphs || []).join('\n')}`).join('\n\n')
+      const [kwRes, viralRes] = await Promise.all([
+        fetch(`${seoEngineUrl}/api/keywords`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text: `${built.title || ''}\n${built.excerpt || ''}\n${fullText}`, lang: body.targetLang === 'hi-IN' ? 'hi' : 'en' }),
+          signal: AbortSignal.timeout(5000),
+        }).then((r) => (r.ok ? (r.json() as Promise<any>) : null)).catch(() => null),
+        fetch(`${seoEngineUrl}/api/viral-score`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ title: built.title || '', excerpt: built.excerpt || '', quick_answer: built.quickAnswer || '', has_image: true }),
+          signal: AbortSignal.timeout(5000),
+        }).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      ])
+      return NextResponse.json({
+        ok: true,
+        provider,
+        built,
+        keywords: kwRes?.keywords || [],
+        hashtags: kwRes?.hashtags || [],
+        viral: viralRes || null,
+      })
+    }
 
     // 1. Native Amazon Bedrock Converse API via AWS IAM SigV4 (AWS_ACCESS_KEY_ID + AWS_SECRET_ACCESS_KEY)
     const accessKeyId = process.env.AWS_ACCESS_KEY_ID
@@ -561,7 +610,7 @@ export async function POST(req: Request) {
       }
       const json = (await res.json()) as { output?: { message?: { content?: Array<{ text?: string }> } } }
       const output = json.output?.message?.content?.[0]?.text || ''
-      return NextResponse.json({ ok: true, provider: 'bedrock-sigv4', modelId, output })
+      return finalizeAiOutput(output, 'bedrock-sigv4')
     }
 
     // 2. Native Amazon Bedrock Converse API via Bearer API Key (AWS_BEARER_TOKEN_BEDROCK)
@@ -581,7 +630,7 @@ export async function POST(req: Request) {
       }
       const json = (await res.json()) as { output?: { message?: { content?: Array<{ text?: string }> } } }
       const output = json.output?.message?.content?.[0]?.text || ''
-      return NextResponse.json({ ok: true, provider: 'bedrock-bearer', modelId, output })
+      return finalizeAiOutput(output, 'bedrock-bearer')
     }
 
     // 3. OpenAI-compatible fallback (NEWSROOM_AI_URL + NEWSROOM_AI_KEY)
@@ -622,7 +671,7 @@ export async function POST(req: Request) {
 
     const json = (await res.json()) as { choices?: Array<{ message?: { content?: string } }> }
     const output = json.choices?.[0]?.message?.content || ''
-    return NextResponse.json({ ok: true, provider: 'openai-compatible', output })
+    return finalizeAiOutput(output, 'openai-compatible')
   } catch (err) {
     return NextResponse.json(
       { ok: false, error: err instanceof Error ? err.message : 'Editorial tool failed' },

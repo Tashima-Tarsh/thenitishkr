@@ -17,3 +17,15 @@ social.{$BASE_DOMAIN} {
 comments.{$BASE_DOMAIN} {
   reverse_proxy remark42:8080
 }
+
+search.{$BASE_DOMAIN} {
+  reverse_proxy searxng:8080
+}
+
+rss.{$BASE_DOMAIN} {
+  reverse_proxy rsshub:1200
+}
+
+archive.{$BASE_DOMAIN} {
+  reverse_proxy archivebox:8000
+}

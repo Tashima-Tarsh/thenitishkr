@@ -113,6 +113,26 @@ services:
     ports:
       - "8080:8080"
 
+  searxng:
+    image: searxng/searxng:latest
+    restart: unless-stopped
+    ports:
+      - "8888:8080"
+
+  rsshub:
+    image: diygod/rsshub:latest
+    restart: unless-stopped
+    ports:
+      - "1200:1200"
+
+  archivebox:
+    image: archivebox/archivebox:latest
+    restart: unless-stopped
+    volumes:
+      - archivebox_data:/data
+    ports:
+      - "8000:8000"
+
   caddy:
     image: caddy:2-alpine
     restart: unless-stopped
@@ -130,4 +150,5 @@ volumes:
   postiz_uploads:
   remark_data:
   caddy_data:
+  archivebox_data:
   caddy_config:

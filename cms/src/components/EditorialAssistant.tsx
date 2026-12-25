@@ -163,6 +163,9 @@ export const EditorialAssistant: React.FC = () => {
         Newsroom Growth Suite (SEO/AEO/GEO · Live Trends · Competitor Inspector · AI · Distribution)
       </p>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+        <a href="/studio" target="_blank" rel="noopener noreferrer" style={{ ...btnStyle, textDecoration: 'none', display: 'inline-block' }}>
+          Open Draft Studio (/studio) ↗
+        </a>
         <button type="button" disabled={busy} onClick={() => runTool('audit')} style={btnStyle}>
           Run SEO / AEO / GEO Audit
         </button>
