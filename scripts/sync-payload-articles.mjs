@@ -62,7 +62,7 @@ async function main() {
         takeaways: (doc.takeaways || []).map(t => t.point).filter(Boolean),
         faqs: (doc.faqs || []).map(f => ({ question: f.question, answer: f.answer })),
         sources: (doc.sources || []).map(s => ({ title: s.title, url: s.url })),
-        image: doc.coverImage?.url ? `https://cms.thenitishkr.in${doc.coverImage.url}` : "",
+        image: doc.coverImage?.url ? (doc.coverImage.url.startsWith("http") ? doc.coverImage.url : `https://cms.thenitishkr.in${doc.coverImage.url}`) : "",
         alt: doc.coverImage?.alt || doc.title,
         published: doc.publishedAt || doc.createdAt,
         modified: doc.updatedAt || doc.publishedAt || doc.createdAt,
