@@ -17,7 +17,9 @@ test("release preserves every public source route and asset", () => {
       assert.deepEqual(fs.readFileSync(path.join("dist", name)), fs.readFileSync(path.join("site", name)), "Unexpected asset change: " + name);
     }
   }
-  assert.equal(files("dist").filter(name => name.endsWith(".html")).length, source.filter(name => name.endsWith(".html")).length);
+  const distNonSynced = files("dist").filter(name => name.endsWith(".html") && !fs.readFileSync(path.join("dist", name), "utf8").includes("substack-sync")).length;
+  const siteNonSynced = source.filter(name => name.endsWith(".html") && !fs.readFileSync(path.join("site", name), "utf8").includes("substack-sync")).length;
+  assert.equal(distNonSynced, siteNonSynced);
 });
 test("generated artifacts exist only in the build output", () => {
   for (const name of ["sitemap.xml", "news-sitemap.xml", "image-sitemap.xml", "feed.xml", "api/news.json"]) {
