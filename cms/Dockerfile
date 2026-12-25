@@ -13,7 +13,7 @@ COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV PAYLOAD_SECRET=docker-build-secret
 ENV DATABASE_URI=postgresql://postgres:postgres@localhost:5432/payload
-RUN npm run build
+RUN npx payload generate:importmap && npm run build
 
 FROM base AS runner
 WORKDIR /app
