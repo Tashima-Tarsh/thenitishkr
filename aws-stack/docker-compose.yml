@@ -1,0 +1,133 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-thenitishkr}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-thenitishkr}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./init-dbs.sql:/docker-entrypoint-initdb.d/init-dbs.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-thenitishkr}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    volumes:
+      - redis_data:/data
+
+  payload-cms:
+    build:
+      context: ../cms
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PAYLOAD_SECRET: ${PAYLOAD_SECRET}
+      DATABASE_URI: postgresql://${POSTGRES_USER:-thenitishkr}:${POSTGRES_PASSWORD}@postgres:5432/payload
+      CLERK_PUBLISHABLE_KEY: ${CLERK_PUBLISHABLE_KEY}
+      CLERK_FRONTEND_API: ${CLERK_FRONTEND_API}
+      NEWSROOM_ALLOWED_EMAIL: ${NEWSROOM_ALLOWED_EMAIL:-nitish@thenitishkr.in}
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY}
+      BEDROCK_REGION: ${BEDROCK_REGION:-us-east-1}
+      BEDROCK_MODEL_ID: ${BEDROCK_MODEL_ID:-us.amazon.nova-pro-v1:0}
+      SEO_ENGINE_URL: ${SEO_ENGINE_URL:-https://thenitishkr-seo-engine.vercel.app}
+      LISTMONK_URL: http://listmonk:9000
+      UMAMI_URL: http://umami:3000
+      POSTIZ_URL: http://postiz:5000
+    ports:
+      - "3000:3000"
+
+  listmonk:
+    image: listmonk/listmonk:latest
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      LISTMONK_app__address: 0.0.0.0:9000
+      LISTMONK_db__host: postgres
+      LISTMONK_db__port: 5432
+      LISTMONK_db__user: ${POSTGRES_USER:-thenitishkr}
+      LISTMONK_db__password: ${POSTGRES_PASSWORD}
+      LISTMONK_db__database: listmonk
+      LISTMONK_db__ssl_mode: disable
+    command: [sh, -c, "./listmonk --install --idempotent --yes && ./listmonk"]
+    ports:
+      - "9000:9000"
+
+  umami:
+    image: ghcr.io/umami-software/umami:postgresql-latest
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-thenitishkr}:${POSTGRES_PASSWORD}@postgres:5432/umami
+      APP_SECRET: ${UMAMI_APP_SECRET}
+    ports:
+      - "3001:3000"
+
+  postiz:
+    image: ghcr.io/gitroomhq/postiz-app:latest
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    environment:
+      MAIN_URL: https://social.${BASE_DOMAIN}
+      FRONTEND_URL: https://social.${BASE_DOMAIN}
+      NEXT_PUBLIC_BACKEND_URL: https://social.${BASE_DOMAIN}/api
+      JWT_SECRET: ${POSTIZ_JWT_SECRET}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-thenitishkr}:${POSTGRES_PASSWORD}@postgres:5432/postiz
+      REDIS_URL: redis://redis:6379
+      IS_GENERAL: "true"
+      STORAGE_PROVIDER: local
+      UPLOAD_DIRECTORY: /uploads
+    volumes:
+      - postiz_uploads:/uploads
+    ports:
+      - "5000:5000"
+
+  remark42:
+    image: umputun/remark42:latest
+    restart: unless-stopped
+    environment:
+      REMARK_URL: https://comments.${BASE_DOMAIN}
+      SITE: thenitishkr
+      SECRET: ${REMARK_SECRET}
+      ADMIN_SHARED_EMAIL: ${NEWSROOM_ALLOWED_EMAIL:-nitish@thenitishkr.in}
+    volumes:
+      - remark_data:/srv/var
+    ports:
+      - "8080:8080"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  pg_data:
+  redis_data:
+  postiz_uploads:
+  remark_data:
+  caddy_data:
+  caddy_config:

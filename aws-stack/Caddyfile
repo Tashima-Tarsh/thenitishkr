@@ -1,0 +1,19 @@
+cms.{$BASE_DOMAIN} {
+  reverse_proxy payload-cms:3000
+}
+
+mail.{$BASE_DOMAIN} {
+  reverse_proxy listmonk:9000
+}
+
+analytics.{$BASE_DOMAIN} {
+  reverse_proxy umami:3000
+}
+
+social.{$BASE_DOMAIN} {
+  reverse_proxy postiz:5000
+}
+
+comments.{$BASE_DOMAIN} {
+  reverse_proxy remark42:8080
+}
