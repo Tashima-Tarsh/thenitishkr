@@ -107,7 +107,14 @@ export const EditorialAssistant: React.FC = () => {
           article: readArticle(),
         }),
       })
-      const data = (await res.json()) as Record<string, unknown>
+      const rawText = await res.text()
+      let data: Record<string, unknown> = {}
+      try {
+        data = JSON.parse(rawText) as Record<string, unknown>
+      } catch {
+        setStatus(`Server returned HTTP ${res.status} (non-JSON): ${rawText.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 180)}`)
+        return
+      }
       if (!res.ok) {
         setStatus(String(data.error || `Error ${res.status}`))
       } else if (action === 'audit') {

@@ -547,6 +547,7 @@ Rules: Preserve all facts, numbers, dates, and names from the input. Write at le
     const bedrockPayload = JSON.stringify({
       system: [{ text: systemPrompt }],
       messages: [{ role: 'user', content: [{ text: userPrompt }] }],
+      inferenceConfig: { maxTokens: 8192, temperature: 0.4 },
     })
 
 
@@ -560,10 +561,47 @@ Rules: Preserve all facts, numbers, dates, and names from the input. Write at le
         built = JSON.parse(cleaned)
       } catch {
         const m = cleaned.match(/\{[\s\S]*\}/)
-        if (!m) {
-          return NextResponse.json({ ok: false, error: 'AI returned non-JSON output for auto_build', raw: cleaned.slice(0, 400) }, { status: 502 })
+        if (m) {
+          try {
+            built = JSON.parse(m[0])
+          } catch {
+            built = null
+          }
         }
-        built = JSON.parse(m[0])
+        if (!built) {
+          const lines = cleaned.split(/\r?\n/).map((l: string) => l.trim()).filter(Boolean)
+          const firstHeading = (lines[0] || 'Untitled Article').replace(/^#+\s*/, '').slice(0, 120)
+          const slug = firstHeading.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80) || ('draft-' + Date.now())
+          const blocks = cleaned.split(/\n{2,}/).map((b: string) => b.trim()).filter(Boolean)
+          const sections: Array<{ heading: string; paragraphs: string[] }> = []
+          let currentHeading = 'Key Findings'
+          let currentParas: string[] = []
+          for (const blk of blocks) {
+            if (/^#{1,3}\s+/.test(blk)) {
+              if (currentParas.length) {
+                sections.push({ heading: currentHeading, paragraphs: currentParas })
+                currentParas = []
+              }
+              currentHeading = blk.replace(/^#{1,3}\s+/, '').trim()
+            } else {
+              currentParas.push(blk)
+            }
+          }
+          if (currentParas.length) sections.push({ heading: currentHeading, paragraphs: currentParas })
+          if (!sections.length) sections.push({ heading: firstHeading, paragraphs: [cleaned] })
+          const firstPara = (sections[0]?.paragraphs?.[0] || cleaned).replace(/\s+/g, ' ').trim()
+          built = {
+            title: firstHeading,
+            slug,
+            excerpt: firstPara.slice(0, 155),
+            quickAnswer: firstPara.slice(0, 260),
+            metaTitle: firstHeading + ' | THENITISHKR',
+            metaDescription: firstPara.slice(0, 155),
+            sections,
+            takeaways: sections.slice(0, 3).map((sec) => ({ point: sec.heading })),
+            faqs: [],
+          }
+        }
       }
       const fullText = (built.sections || []).map((s: any) => `${s.heading}\n${(s.paragraphs || []).join('\n')}`).join('\n\n')
       const [kwRes, viralRes] = await Promise.all([
