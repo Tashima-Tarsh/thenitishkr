@@ -2,13 +2,13 @@
    Single source of truth for palette, gradients, typography, spacing, radii, elevation, and motion. */
 :root {
   /* Core Brand & Institutional Palette */
-  --tnk-navy: #0f112b;
-  --tnk-navy-deep: #0b0d22;
-  --tnk-navy-soft: #1a1c42;
-  --tnk-indigo: #181544;
-  --tnk-indigo-deep: #0b0e26;
-  --tnk-indigo-mid: #262163;
-  --tnk-indigo-line: #2f2c57;
+  --tnk-navy: #11161d;
+  --tnk-navy-deep: #0a0d12;
+  --tnk-navy-soft: #1b222c;
+  --tnk-indigo: #121821;
+  --tnk-indigo-deep: #0a0d12;
+  --tnk-indigo-mid: #1e2633;
+  --tnk-indigo-line: #2a3442;
 
   /* Accents */
   --tnk-crimson: #ce1c59;
@@ -20,16 +20,16 @@
   --tnk-cyan-deep: #009fe3;
 
   /* Ink & Surfaces */
-  --tnk-ink: #181544;
-  --tnk-ink-body: #3c3a5c;
-  --tnk-muted: #5c5b75;
+  --tnk-ink: #121821;
+  --tnk-ink-body: #334155;
+  --tnk-muted: #5a6577;
   --tnk-ink-on-dark: #ffffff;
-  --tnk-ink-on-dark-muted: #c2c1d6;
+  --tnk-ink-on-dark-muted: #cbd5e1;
   --tnk-surface: #ffffff;
   --tnk-surface-alt: #f2f3f4;
   --tnk-surface-tint: #f8f9fb;
   --tnk-border: #dedede;
-  --tnk-border-strong: #c8c7d4;
+  --tnk-border-strong: #cbd5e1;
 
   /* Layered Gradients */
   --tnk-grad-hero: radial-gradient(900px 520px at 85% 15%, rgba(0, 204, 222, 0.14), transparent 60%),

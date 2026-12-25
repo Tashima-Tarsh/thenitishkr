@@ -1,7 +1,7 @@
 @import url("/styles/tokens.css?v=20261224-v2");
 
 /* Homepage: sharp architectural design modeled on eseye.com.
-   Midnight indigo (#181544), magenta (#ce1c59), electric lime (#c7ff11),
+   Midnight indigo (#121821), magenta (#ce1c59), electric lime (#c7ff11),
    cyan (#00ccde), crisp white sections, light-grey footer (#f2f3f4).
    Zero !important rules. Hover states scoped to @media (hover: hover). */
 
@@ -213,7 +213,7 @@ a {
   position: sticky;
   top: 0;
   z-index: 60;
-  background: rgba(24, 21, 68, 0.94);
+  background: rgba(18, 24, 33, 0.94);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -321,9 +321,9 @@ a {
   overflow: hidden;
   color: #ffffff;
   background:
-    radial-gradient(62% 72% at 86% 24%, rgba(206, 28, 89, 0.34) 0%, rgba(24, 21, 68, 0) 68%),
-    radial-gradient(48% 58% at 72% 86%, rgba(0, 204, 222, 0.16) 0%, rgba(24, 21, 68, 0) 70%),
-    linear-gradient(90deg, #181544 0%, #1d1852 46%, #131138 100%);
+    radial-gradient(62% 72% at 86% 24%, rgba(206, 28, 89, 0.34) 0%, rgba(18, 24, 33, 0) 68%),
+    radial-gradient(48% 58% at 72% 86%, rgba(0, 204, 222, 0.16) 0%, rgba(18, 24, 33, 0) 70%),
+    linear-gradient(90deg, #121821 0%, #18202c 46%, #0d1117 100%);
 }
 
 /* Clear right-side Supreme Court dome background with crisp left-side indigo fade */
@@ -348,8 +348,8 @@ a {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, #181544 0%, #181544 36%, rgba(24, 21, 68, 0.72) 54%, rgba(24, 21, 68, 0.14) 84%, rgba(24, 21, 68, 0.28) 100%),
-    linear-gradient(180deg, rgba(24, 21, 68, 0.48) 0%, rgba(24, 21, 68, 0.0) 24%, rgba(24, 21, 68, 0.08) 76%, rgba(24, 21, 68, 0.78) 100%);
+    linear-gradient(90deg, #121821 0%, #121821 36%, rgba(18, 24, 33, 0.72) 54%, rgba(18, 24, 33, 0.14) 84%, rgba(18, 24, 33, 0.28) 100%),
+    linear-gradient(180deg, rgba(18, 24, 33, 0.48) 0%, rgba(18, 24, 33, 0.0) 24%, rgba(18, 24, 33, 0.08) 76%, rgba(18, 24, 33, 0.78) 100%);
 }
 
 .hero__content {
@@ -434,7 +434,7 @@ a {
   gap: 16px;
   flex-shrink: 0;
   padding: 10px 18px;
-  background: rgba(24, 21, 68, 0.72);
+  background: rgba(18, 24, 33, 0.72);
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 4px;
   backdrop-filter: blur(8px);
@@ -1089,7 +1089,7 @@ a {
 .cta-banner {
   background:
     radial-gradient(50% 80% at 88% 50%, rgba(0, 204, 222, 0.16) 0%, transparent 70%),
-    linear-gradient(100deg, #181544 0%, #2a184f 52%, #181544 100%);
+    linear-gradient(100deg, #121821 0%, #1e2633 52%, #121821 100%);
   color: #ffffff;
   padding: clamp(56px, 6vw, 84px) 0;
 }
@@ -1399,7 +1399,7 @@ a {
     padding: 16px 24px 24px;
     background: #ffffff;
     border-bottom: 2px solid var(--accent-magenta);
-    box-shadow: 0 16px 32px rgba(24, 21, 68, 0.16);
+    box-shadow: 0 16px 32px rgba(18, 24, 33, 0.16);
     flex-direction: column;
     align-items: flex-start;
     gap: 6px;
