@@ -8,7 +8,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
-  Cache-Control: public, max-age=0, must-revalidate
+  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400
 
 # Indexable HTML pages declare robots status in their own meta tags.
 
@@ -42,7 +42,10 @@
   X-Robots-Tag: noindex, follow
 
 /*.html
-  Cache-Control: public, max-age=0, must-revalidate
+  Cache-Control: public, max-age=300, s-maxage=3600, stale-while-revalidate=86400
+
+/newsroom-admin/*
+  Cache-Control: no-store
 
 /assets/images/*
   Cache-Control: public, max-age=31536000, immutable
