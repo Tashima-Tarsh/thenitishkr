@@ -32,7 +32,6 @@ import { ReindexButton as ReindexButton_aead06e4cbf6b2620c5c51c9ab283634 } from 
 import { ClerkSignIn as ClerkSignIn_91ccd590a089a937bf519e2ddeb0d521 } from './D:/MovedFromC/antigravity-scratch/thenitishkr/cms/src//components/ClerkSignIn'
 import { ClerkSessionProvider as ClerkSessionProvider_554e49909a701d8e4268dd479c78a027 } from './D:/MovedFromC/antigravity-scratch/thenitishkr/cms/src//components/ClerkSessionProvider'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
-import { R2ClientUploadHandler as R2ClientUploadHandler_85cc02ed84006fcc91d3aff39dda669d } from '@payloadcms/storage-r2/client'
 
 /** @type import('payload').ImportMap */
 export const importMap = {
@@ -69,6 +68,5 @@ export const importMap = {
   "@payloadcms/plugin-search/client#ReindexButton": ReindexButton_aead06e4cbf6b2620c5c51c9ab283634,
   "/components/ClerkSignIn#ClerkSignIn": ClerkSignIn_91ccd590a089a937bf519e2ddeb0d521,
   "/components/ClerkSessionProvider#ClerkSessionProvider": ClerkSessionProvider_554e49909a701d8e4268dd479c78a027,
-  "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,
-  "@payloadcms/storage-r2/client#R2ClientUploadHandler": R2ClientUploadHandler_85cc02ed84006fcc91d3aff39dda669d
+  "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

@@ -29,3 +29,11 @@ rss.{$BASE_DOMAIN} {
 archive.{$BASE_DOMAIN} {
   reverse_proxy archivebox:8000
 }
+
+crawl.{$BASE_DOMAIN} {
+  reverse_proxy seonaut:9000
+}
+
+ab.{$BASE_DOMAIN} {
+  reverse_proxy growthbook:3000
+}

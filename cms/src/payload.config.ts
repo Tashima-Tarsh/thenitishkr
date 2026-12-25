@@ -19,6 +19,10 @@ import { Articles } from './collections/Articles'
 import { Categories } from './collections/Categories'
 import { Authors } from './collections/Authors'
 import { ResearchDocuments } from './collections/ResearchDocuments'
+import { Newsletters } from './collections/Newsletters'
+import { Subscribers } from './collections/Subscribers'
+import { ContentPresets } from './collections/ContentPresets'
+import { AuditLogs } from './collections/AuditLogs'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -121,7 +125,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Articles, Categories, Authors, Media, ResearchDocuments, Users],
+  collections: [Articles, Newsletters, ContentPresets, Subscribers, Categories, Authors, Media, ResearchDocuments, AuditLogs, Users],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || (cloudflare.env as any)?.PAYLOAD_SECRET || '',
   typescript: {

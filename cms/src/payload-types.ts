@@ -68,10 +68,14 @@ export interface Config {
   blocks: {};
   collections: {
     articles: Article;
+    newsletters: Newsletter;
+    'content-presets': ContentPreset;
+    subscribers: Subscriber;
     categories: Category;
     authors: Author;
     media: Media;
     'research-documents': ResearchDocument;
+    'audit-logs': AuditLog;
     users: User;
     redirects: Redirect;
     search: Search;
@@ -84,10 +88,14 @@ export interface Config {
   collectionsJoins: {};
   collectionsSelect: {
     articles: ArticlesSelect<false> | ArticlesSelect<true>;
+    newsletters: NewslettersSelect<false> | NewslettersSelect<true>;
+    'content-presets': ContentPresetsSelect<false> | ContentPresetsSelect<true>;
+    subscribers: SubscribersSelect<false> | SubscribersSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     authors: AuthorsSelect<false> | AuthorsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     'research-documents': ResearchDocumentsSelect<false> | ResearchDocumentsSelect<true>;
+    'audit-logs': AuditLogsSelect<false> | AuditLogsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     search: SearchSelect<false> | SearchSelect<true>;
@@ -236,6 +244,7 @@ export interface Author {
 export interface Media {
   id: number;
   alt?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -245,6 +254,62 @@ export interface Media {
   filesize?: number | null;
   width?: number | null;
   height?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "newsletters".
+ */
+export interface Newsletter {
+  id: number;
+  subject: string;
+  preheader?: string | null;
+  article?: (number | null) | Article;
+  content?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  segment?: ('general' | 'investigations' | 'hindi' | 'vip') | null;
+  status?: ('draft' | 'scheduled' | 'sent') | null;
+  scheduledAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "content-presets".
+ */
+export interface ContentPreset {
+  id: number;
+  name: string;
+  articleType?: ('NewsArticle' | 'AnalysisNewsArticle' | 'OpinionNewsArticle') | null;
+  language?: ('en-IN' | 'hi-IN') | null;
+  structureNotes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "subscribers".
+ */
+export interface Subscriber {
+  id: number;
+  email: string;
+  name?: string | null;
+  status?: ('subscribed' | 'unsubscribed') | null;
+  segment?: ('general' | 'investigations' | 'hindi' | 'vip') | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -258,6 +323,20 @@ export interface ResearchDocument {
   sha256?: string | null;
   file?: (number | null) | Media;
   notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "audit-logs".
+ */
+export interface AuditLog {
+  id: number;
+  action: string;
+  actor?: string | null;
+  targetCollection?: string | null;
+  targetId?: string | null;
+  details?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -428,6 +507,18 @@ export interface PayloadLockedDocument {
         value: number | Article;
       } | null)
     | ({
+        relationTo: 'newsletters';
+        value: number | Newsletter;
+      } | null)
+    | ({
+        relationTo: 'content-presets';
+        value: number | ContentPreset;
+      } | null)
+    | ({
+        relationTo: 'subscribers';
+        value: number | Subscriber;
+      } | null)
+    | ({
         relationTo: 'categories';
         value: number | Category;
       } | null)
@@ -442,6 +533,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'research-documents';
         value: number | ResearchDocument;
+      } | null)
+    | ({
+        relationTo: 'audit-logs';
+        value: number | AuditLog;
       } | null)
     | ({
         relationTo: 'users';
@@ -547,6 +642,45 @@ export interface ArticlesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "newsletters_select".
+ */
+export interface NewslettersSelect<T extends boolean = true> {
+  subject?: T;
+  preheader?: T;
+  article?: T;
+  content?: T;
+  segment?: T;
+  status?: T;
+  scheduledAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "content-presets_select".
+ */
+export interface ContentPresetsSelect<T extends boolean = true> {
+  name?: T;
+  articleType?: T;
+  language?: T;
+  structureNotes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "subscribers_select".
+ */
+export interface SubscribersSelect<T extends boolean = true> {
+  email?: T;
+  name?: T;
+  status?: T;
+  segment?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "categories_select".
  */
 export interface CategoriesSelect<T extends boolean = true> {
@@ -577,6 +711,7 @@ export interface AuthorsSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -598,6 +733,19 @@ export interface ResearchDocumentsSelect<T extends boolean = true> {
   sha256?: T;
   file?: T;
   notes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "audit-logs_select".
+ */
+export interface AuditLogsSelect<T extends boolean = true> {
+  action?: T;
+  actor?: T;
+  targetCollection?: T;
+  targetId?: T;
+  details?: T;
   updatedAt?: T;
   createdAt?: T;
 }

@@ -133,6 +133,30 @@ services:
     ports:
       - "8000:8000"
 
+  seonaut:
+    image: ghcr.io/stjudewashere/seonaut:latest
+    restart: unless-stopped
+    ports:
+      - "9001:9000"
+
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+
+  growthbook:
+    image: growthbook/growthbook:latest
+    restart: unless-stopped
+    depends_on:
+      - mongo
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/growthbook
+      APP_ORIGIN: https://ab.${BASE_DOMAIN}
+      API_HOST: https://ab.${BASE_DOMAIN}
+    ports:
+      - "3100:3000"
+
   caddy:
     image: caddy:2-alpine
     restart: unless-stopped
@@ -151,4 +175,5 @@ volumes:
   remark_data:
   caddy_data:
   archivebox_data:
+  mongo_data:
   caddy_config:
