@@ -571,13 +571,13 @@ Rules: Preserve all facts, numbers, dates, and names from the input. Write at le
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ text: `${built.title || ''}\n${built.excerpt || ''}\n${fullText}`, lang: body.targetLang === 'hi-IN' ? 'hi' : 'en' }),
           signal: AbortSignal.timeout(5000),
-        }).then((r): Promise<Record<string, any> | null> => (r.ok ? (r.json() as Promise<Record<string, any>>) : Promise.resolve(null))).catch(() => null),
+        }).then((r): Promise<Record<string, any> | null> => (r.ok ? (r.json() as Promise<Record<string, any>>) : Promise.resolve(null))).catch((): null => null),
         fetch(`${seoEngineUrl}/api/viral-score`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ title: built.title || '', excerpt: built.excerpt || '', quick_answer: built.quickAnswer || '', has_image: true }),
           signal: AbortSignal.timeout(5000),
-        }).then((r): Promise<Record<string, any> | null> => (r.ok ? (r.json() as Promise<Record<string, any>>) : Promise.resolve(null))).catch(() => null),
+        }).then((r): Promise<Record<string, any> | null> => (r.ok ? (r.json() as Promise<Record<string, any>>) : Promise.resolve(null))).catch((): null => null),
       ])
       return NextResponse.json({
         ok: true,
