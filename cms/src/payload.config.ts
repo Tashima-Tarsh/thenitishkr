@@ -13,6 +13,7 @@ import { GetPlatformProxyOptions } from 'wrangler'
 import { r2Storage } from '@payloadcms/storage-r2'
 import { d1Storage } from './lib/d1Storage'
 import { supabaseStorage } from './lib/supabaseStorage'
+import { s3Storage } from './lib/s3Storage'
 
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
@@ -88,10 +89,20 @@ const plugins: Plugin[] = [
   }),
 ]
 
+const s3Bucket = process.env.S3_BUCKET || (cloudflare.env as any)?.S3_BUCKET
+const s3Region = process.env.S3_REGION || (cloudflare.env as any)?.S3_REGION || 'ap-south-1'
 const supabaseUrl = process.env.SUPABASE_URL || (cloudflare.env as any)?.SUPABASE_URL
 const supabaseKey = process.env.SUPABASE_STORAGE_KEY || (cloudflare.env as any)?.SUPABASE_STORAGE_KEY
 
-if ((cloudflare.env as any)?.R2) {
+if (s3Bucket) {
+  plugins.push(
+    s3Storage({
+      bucket: s3Bucket,
+      region: s3Region,
+      collections: { media: true },
+    }),
+  )
+} else if ((cloudflare.env as any)?.R2) {
   plugins.push(
     r2Storage({
       bucket: (cloudflare.env as any).R2,

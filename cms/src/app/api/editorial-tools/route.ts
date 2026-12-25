@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { getAwsCredentials } from '../../../lib/awsCreds'
 
 const STOP_WORDS = new Set([
   'the', 'and', 'for', 'that', 'this', 'with', 'from', 'have', 'been', 'were', 'they', 'their', 'what', 'when',
@@ -590,17 +591,16 @@ Rules: Preserve all facts, numbers, dates, and names from the input. Write at le
     }
 
     // 1. Native Amazon Bedrock Converse API via AWS IAM SigV4 (AWS_ACCESS_KEY_ID + AWS_SECRET_ACCESS_KEY)
-    const accessKeyId = process.env.AWS_ACCESS_KEY_ID
-    const secretAccessKey = process.env.AWS_SECRET_ACCESS_KEY
-    if (accessKeyId && secretAccessKey) {
+    const awsCreds = await getAwsCredentials()
+    if (awsCreds) {
       const headers = await signAwsV4Headers({
         method: 'POST',
         url: bedrockUrl,
         region,
         service: 'bedrock',
-        accessKeyId,
-        secretAccessKey,
-        sessionToken: process.env.AWS_SESSION_TOKEN,
+        accessKeyId: awsCreds.accessKeyId,
+        secretAccessKey: awsCreds.secretAccessKey,
+        sessionToken: awsCreds.sessionToken,
         body: bedrockPayload,
       })
       const res = await fetch(bedrockUrl.toString(), { method: 'POST', headers, body: bedrockPayload })
