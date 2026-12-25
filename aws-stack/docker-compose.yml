@@ -79,6 +79,19 @@ services:
     ports:
       - "3001:3000"
 
+  temporal:
+    image: temporalio/auto-setup:1.25.2
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB: postgres12
+      DB_PORT: 5432
+      POSTGRES_USER: ${POSTGRES_USER:-thenitishkr}
+      POSTGRES_PWD: ${POSTGRES_PASSWORD}
+      POSTGRES_SEEDS: postgres
+
   postiz:
     image: ghcr.io/gitroomhq/postiz-app:latest
     restart: unless-stopped
@@ -87,6 +100,8 @@ services:
         condition: service_healthy
       redis:
         condition: service_started
+      temporal:
+        condition: service_started
     environment:
       MAIN_URL: https://social.${BASE_DOMAIN}
       FRONTEND_URL: https://social.${BASE_DOMAIN}
@@ -94,6 +109,7 @@ services:
       JWT_SECRET: ${POSTIZ_JWT_SECRET}
       DATABASE_URL: postgresql://${POSTGRES_USER:-thenitishkr}:${POSTGRES_PASSWORD}@postgres:5432/postiz
       REDIS_URL: redis://redis:6379
+      TEMPORAL_ADDRESS: temporal:7233
       IS_GENERAL: "true"
       STORAGE_PROVIDER: local
       UPLOAD_DIRECTORY: /uploads
