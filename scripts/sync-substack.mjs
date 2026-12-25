@@ -341,6 +341,7 @@ async function run() {
   const itemMatches = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/gi)];
   let synced = 0;
   let skippedExisting = 0;
+  const syncedCards = [];
 
   for (const m of itemMatches) {
     const block = m[1];
@@ -400,7 +401,34 @@ async function run() {
       }),
       "utf8"
     );
+    syncedCards.push({ slug, title, pubHuman, pubIso, description });
     synced++;
+  }
+
+
+  const newsIndexFile = path.join(newsRoot, "index.html");
+  if (syncedCards.length && fs.existsSync(newsIndexFile)) {
+    let idxHtml = fs.readFileSync(newsIndexFile, "utf8");
+    const cardsHtml = syncedCards.map(c =>
+      `        <article class="publication-card reveal"><div class="publication-body"><span class="publication-meta">Dispatch &middot; <time datetime="${escHtml(c.pubIso)}">${escHtml(c.pubHuman)}</time></span><h3><a href="/news/${escHtml(c.slug)}/">${escHtml(c.title)}</a></h3><p>${escHtml(c.description)}</p></div></article>`
+    ).join("\n");
+    const sectionHtml = `<!-- SUBSTACK_ARCHIVE_INDEX_START -->
+    <section class="section" id="dispatches-archive" aria-labelledby="dispatches-archive-title">
+      <div class="section-head reveal">
+        <div><p class="eyebrow">Indexed Archive Dispatches</p><h2 id="dispatches-archive-title">Full Dispatches Hosted on thenitishkr.in</h2></div>
+      </div>
+      <div class="publication-grid">
+${cardsHtml}
+      </div>
+    </section>
+    <!-- SUBSTACK_ARCHIVE_INDEX_END -->`;
+    if (idxHtml.includes("<!-- SUBSTACK_ARCHIVE_INDEX_START -->")) {
+      idxHtml = idxHtml.replace(/<!-- SUBSTACK_ARCHIVE_INDEX_START -->[\s\S]*?<!-- SUBSTACK_ARCHIVE_INDEX_END -->/, sectionHtml);
+    } else if (idxHtml.includes("<!-- SUBSTACK_ARCHIVE_INDEX -->")) {
+      idxHtml = idxHtml.replace("<!-- SUBSTACK_ARCHIVE_INDEX -->", sectionHtml);
+    }
+    fs.writeFileSync(newsIndexFile, idxHtml, "utf8");
+    console.log(`Linked ${syncedCards.length} internal /news/ dispatches in ${newsIndexFile}`);
   }
 
   console.log(`Synced ${synced} Substack article(s) into ${newsRoot} (preserved ${skippedExisting} curated page(s)).`);
