@@ -22,6 +22,7 @@ export const Media: CollectionConfig = {
     },
   ],
   upload: {
+    disableLocalStorage: true,
     // These are not supported on Workers yet due to lack of sharp
     crop: false,
     focalPoint: false,
