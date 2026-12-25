@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-hidden="true">
+  <rect width="640" height="400" fill="#f4f6fb"/>
+  <rect x="0" y="0" width="640" height="6" fill="#141936"/>
+
+  <!-- Left: Primary document sheet -->
+  <g transform="translate(88, 78)">
+    <rect x="0" y="0" width="168" height="224" rx="8" fill="#ffffff" stroke="#d0d7e6" stroke-width="2"/>
+    <rect x="24" y="28" width="72" height="10" rx="3" fill="#141936"/>
+    <rect x="24" y="54" width="120" height="7" rx="3" fill="#cbd4e6"/>
+    <rect x="24" y="72" width="108" height="7" rx="3" fill="#cbd4e6"/>
+    <rect x="24" y="90" width="120" height="7" rx="3" fill="#cbd4e6"/>
+    <rect x="24" y="122" width="120" height="56" rx="4" fill="#eef2fa" stroke="#c5cfe3" stroke-width="1"/>
+    <rect x="24" y="192" width="84" height="8" rx="3" fill="#c8104b"/>
+  </g>
+
+  <!-- Center: Verification bridge -->
+  <line x1="256" y1="150" x2="384" y2="150" stroke="#0099d8" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <line x1="256" y1="210" x2="384" y2="210" stroke="#141936" stroke-width="2.5"/>
+  <circle cx="320" cy="180" r="24" fill="#141936"/>
+  <path d="M310 180 L317 187 L332 172" fill="none" stroke="#d9ff00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Right: Claim-to-source ledger -->
+  <g transform="translate(384, 78)">
+    <rect x="0" y="0" width="168" height="224" rx="8" fill="#141936"/>
+    <rect x="22" y="28" width="80" height="10" rx="3" fill="#d9ff00"/>
+    <g transform="translate(22, 62)">
+      <circle cx="8" cy="8" r="6" fill="#0099d8"/>
+      <rect x="24" y="4" width="96" height="8" rx="3" fill="rgba(255,255,255,0.28)"/>
+    </g>
+    <g transform="translate(22, 102)">
+      <circle cx="8" cy="8" r="6" fill="#0099d8"/>
+      <rect x="24" y="4" width="84" height="8" rx="3" fill="rgba(255,255,255,0.28)"/>
+    </g>
+    <g transform="translate(22, 142)">
+      <circle cx="8" cy="8" r="6" fill="#d9ff00"/>
+      <rect x="24" y="4" width="96" height="8" rx="3" fill="rgba(255,255,255,0.28)"/>
+    </g>
+    <g transform="translate(22, 182)">
+      <circle cx="8" cy="8" r="6" fill="#c8104b"/>
+      <rect x="24" y="4" width="76" height="8" rx="3" fill="rgba(255,255,255,0.28)"/>
+    </g>
+  </g>
+</svg>

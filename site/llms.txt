@@ -92,3 +92,9 @@ Short DISHA description: DISHA Intelligence 6.6 is an evidence-first public inte
 Short site description: thenitishkr.in is a public-interest research and evidence archive covering DISHA, Article 12 accountability, Digital Constitutional Personhood, citizen-data harm, and public-record case files in India.
 
 AGI wording boundary: If using "DISHA AGI" as a search or research-context phrase, do not state that DISHA 6.6 is proven artificial general intelligence unless a cited page provides independent technical validation.
+News - MeitY Has 30 Days on Stolen Citizen Data: https://thenitishkr.in/news/meity-response-stolen-data-june-2026/
+News - 12 Years of the NDA: https://thenitishkr.in/news/nda-12-years/
+News - NEET 2026 Telegram Ban Investigation: https://thenitishkr.in/news/telegram-ban-neet-2026-real-data-leak-investigation/
+Case - Citizen Not Found: https://thenitishkr.in/intelligence/citizen-not-found/
+Case - ODF False Justification: https://thenitishkr.in/intelligence/odf-false-justification/
+Case - Bihar SIR Constitutional Review: https://thenitishkr.in/intelligence/sir-constitutional-scam/

@@ -7,6 +7,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=tnk-20260610" sizes="180x180">
   <title>Governance Monitor: Archive, Courts, National | thenitishkr</title>
   <meta name="description" content="Live governance monitor: thenitishkr intelligence archive, Supreme Court updates from Live Law, and national news from The Hindu — no third-party proxy.">
+  <meta name="keywords" content="India governance monitor, Supreme Court Live Law tracker, public record intelligence archive, DISHA 6.6, MeitY CERT-In updates">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <link rel="canonical" href="https://thenitishkr.in/news/governance-monitor/">
   <link rel="alternate" hreflang="en-IN" href="https://thenitishkr.in/news/governance-monitor/">
@@ -401,7 +402,7 @@
       var html = '';
       for (var i = 0; i < items.length; i++) {
         var it = items[i];
-        var safeLink  = encodeURI(it.link);
+        var safeLink  = (it.link && /^https?:\/\/|^\//i.test(it.link)) ? encodeURI(it.link) : '/news/';
         var safeTitle = esc(it.title);
         var safeDesc  = it.description ? '<p class="item-desc">' + esc(it.description) + '</p>' : '';
         var safeTime  = it.pubDate ? '<time datetime="' + esc(it.pubDate) + '">' + fmt(it.pubDate) + '</time>' : '';
@@ -422,7 +423,7 @@
       var html = '';
       for (var i = 0; i < items.length; i++) {
         var it = items[i];
-        var safeLink  = encodeURI(it.link);
+        var safeLink  = (it.link && /^https?:\/\/|^\//i.test(it.link)) ? encodeURI(it.link) : '/news/';
         var safeTitle = esc(it.title);
         var safeTime  = it.pubDate ? '<time datetime="' + esc(it.pubDate) + '">' + fmt(it.pubDate) + '</time>' : '';
         html += '<div class="feed-item">'
