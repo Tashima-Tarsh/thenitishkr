@@ -81,10 +81,29 @@ const plugins: Plugin[] = [
   }),
 ]
 
+const supabaseUrl = process.env.SUPABASE_URL || (cloudflare.env as any)?.SUPABASE_URL
+const supabaseKey = process.env.SUPABASE_STORAGE_KEY || (cloudflare.env as any)?.SUPABASE_STORAGE_KEY
+
 if ((cloudflare.env as any)?.R2) {
   plugins.push(
     r2Storage({
       bucket: (cloudflare.env as any).R2,
+      collections: { media: true },
+    }),
+  )
+} else if (supabaseUrl && supabaseKey) {
+  plugins.push(
+    supabaseStorage({
+      url: supabaseUrl,
+      key: supabaseKey,
+      bucket: 'media',
+      collections: { media: true },
+    }),
+  )
+} else if (cloudflare.env?.D1) {
+  plugins.push(
+    d1Storage({
+      db: cloudflare.env.D1,
       collections: { media: true },
     }),
   )
