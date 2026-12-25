@@ -6,6 +6,7 @@ export const Articles: CollectionConfig = {
     useAsTitle: 'title',
     defaultColumns: ['title', 'articleType', 'language', '_status', 'publishedAt'],
     group: 'Newsroom',
+    preview: (doc) => (doc?.id ? `/preview/${doc.id}` : null),
   },
   versions: {
     drafts: {

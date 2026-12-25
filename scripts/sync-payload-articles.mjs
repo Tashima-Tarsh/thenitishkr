@@ -23,6 +23,10 @@ function lexicalToMarkdown(node) {
       return `${children}\n`;
     case "quote":
       return `> ${children.trim()}\n\n`;
+    case "upload": {
+      const u = node.value?.url ? (node.value.url.startsWith("http") ? node.value.url : `https://cms.thenitishkr.in${node.value.url}`) : "";
+      return u ? `![${node.value?.alt || "Article image"}](${u})\n\n` : "";
+    }
     case "link":
       return `[${children}](${node.fields?.url || "#"})`;
     case "root":
