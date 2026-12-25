@@ -11,6 +11,8 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
+ENV PAYLOAD_SECRET=docker-build-secret
+ENV DATABASE_URI=postgresql://postgres:postgres@localhost:5432/payload
 RUN npm run build
 
 FROM base AS runner

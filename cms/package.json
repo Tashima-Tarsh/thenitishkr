@@ -26,7 +26,12 @@
   },
   "dependencies": {
     "@opennextjs/cloudflare": "1.21.2",
+    "@payloadcms/db-d1-sqlite": "3.97.0",
+    "@payloadcms/db-postgres": "^3.97.0",
     "@payloadcms/next": "3.97.0",
+    "@payloadcms/plugin-redirects": "3.97.0",
+    "@payloadcms/plugin-search": "3.97.0",
+    "@payloadcms/plugin-seo": "3.97.0",
     "@payloadcms/richtext-lexical": "3.97.0",
     "@payloadcms/storage-r2": "3.97.0",
     "@payloadcms/ui": "3.97.0",
@@ -36,11 +41,7 @@
     "next": "16.4.6",
     "payload": "3.97.0",
     "react": "19.2.9",
-    "react-dom": "19.2.9",
-    "@payloadcms/db-d1-sqlite": "3.97.0",
-    "@payloadcms/plugin-seo": "3.97.0",
-    "@payloadcms/plugin-redirects": "3.97.0",
-    "@payloadcms/plugin-search": "3.97.0"
+    "react-dom": "19.2.9"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.2.0",

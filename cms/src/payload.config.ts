@@ -1,6 +1,7 @@
 import fs from 'fs'
 import path from 'path'
 import { sqliteD1Adapter } from '@payloadcms/db-d1-sqlite'
+import { postgresAdapter } from '@payloadcms/db-postgres'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { seoPlugin } from '@payloadcms/plugin-seo'
 import { redirectsPlugin } from '@payloadcms/plugin-redirects'
@@ -64,8 +65,10 @@ const cloudflareLogger = {
   silent: () => {},
 } as any
 
-const cloudflare =
-  isCLI || !isProduction
+const usePostgres = Boolean(process.env.DATABASE_URI)
+const cloudflare = usePostgres
+  ? ({ env: {} } as unknown as CloudflareContext)
+  : isCLI || !isProduction
     ? await getCloudflareContextFromWrangler()
     : await getCloudflareContext({ async: true })
 
@@ -132,9 +135,14 @@ export default buildConfig({
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
-  db: sqliteD1Adapter({
-    binding: cloudflare.env.D1,
-  }),
+  db: usePostgres
+    ? postgresAdapter({
+        pool: { connectionString: process.env.DATABASE_URI },
+        push: true,
+      })
+    : sqliteD1Adapter({
+        binding: cloudflare.env.D1,
+      }),
   logger: isProduction ? cloudflareLogger : undefined,
   plugins,
 })
