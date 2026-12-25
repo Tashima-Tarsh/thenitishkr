@@ -29,6 +29,7 @@ import { MetaImageComponent as MetaImageComponent_a8a977ebc872c5d5ea7ee689724c08
 import { PreviewComponent as PreviewComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
 import { LinkToDoc as LinkToDoc_aead06e4cbf6b2620c5c51c9ab283634 } from '@payloadcms/plugin-search/client'
 import { ReindexButton as ReindexButton_aead06e4cbf6b2620c5c51c9ab283634 } from '@payloadcms/plugin-search/client'
+import { StudioBanner as StudioBanner_80c13b009588887a810cbcb67f52263c } from './D:/MovedFromC/antigravity-scratch/thenitishkr/cms/src//components/StudioBanner'
 import { ClerkSignIn as ClerkSignIn_91ccd590a089a937bf519e2ddeb0d521 } from './D:/MovedFromC/antigravity-scratch/thenitishkr/cms/src//components/ClerkSignIn'
 import { ClerkSessionProvider as ClerkSessionProvider_554e49909a701d8e4268dd479c78a027 } from './D:/MovedFromC/antigravity-scratch/thenitishkr/cms/src//components/ClerkSessionProvider'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
@@ -66,6 +67,7 @@ export const importMap = {
   "@payloadcms/plugin-seo/client#PreviewComponent": PreviewComponent_a8a977ebc872c5d5ea7ee689724c0860,
   "@payloadcms/plugin-search/client#LinkToDoc": LinkToDoc_aead06e4cbf6b2620c5c51c9ab283634,
   "@payloadcms/plugin-search/client#ReindexButton": ReindexButton_aead06e4cbf6b2620c5c51c9ab283634,
+  "/components/StudioBanner#StudioBanner": StudioBanner_80c13b009588887a810cbcb67f52263c,
   "/components/ClerkSignIn#ClerkSignIn": ClerkSignIn_91ccd590a089a937bf519e2ddeb0d521,
   "/components/ClerkSessionProvider#ClerkSessionProvider": ClerkSessionProvider_554e49909a701d8e4268dd479c78a027,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1

@@ -117,6 +117,7 @@ export default buildConfig({
   admin: {
     components: {
       beforeLogin: ['/components/ClerkSignIn#ClerkSignIn'],
+      beforeDashboard: ['/components/StudioBanner#StudioBanner'],
       providers: ['/components/ClerkSessionProvider#ClerkSessionProvider'],
     },
     meta: { titleSuffix: ' — THENITISHKR Studio' },
