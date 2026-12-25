@@ -103,7 +103,7 @@ services:
       POSTGRES_SEEDS: postgres
       ENABLE_ES: "true"
       ES_SEEDS: elasticsearch
-      ES_VERSION: v8
+      ES_VERSION: v7
 
   postiz:
     image: ghcr.io/gitroomhq/postiz-app:latest
