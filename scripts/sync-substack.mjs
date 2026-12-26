@@ -52,6 +52,15 @@ function extractTag(block, tag) {
   return m ? (m[1] ?? m[2] ?? "").trim() : "";
 }
 
+function upgradeSubstackImageUrl(url) {
+  const s = String(url || "").trim();
+  if (!s) return s;
+  if (s.includes("substackcdn.com/image/fetch/")) {
+    return s.replace(/\/image\/fetch\/[^/]+\//, "/image/fetch/w_1456,c_limit,f_auto,q_auto:best/");
+  }
+  return s;
+}
+
 function sanitizeSubstackBody(rawHtml, title) {
   let html = String(rawHtml || "")
     .replace(/<script[\s\S]*?<\/script>/gi, "")
@@ -63,30 +72,21 @@ function sanitizeSubstackBody(rawHtml, title) {
 
   // Strip Substack editor data-attrs JSON bloat
   html = html.replace(/\sdata-attrs=["'][^"']*["']/gi, "");
-  // Ensure every <img> has an alt attribute and async lazy loading
+  // Ensure every <img> is high-res, crisp, and has width/height/alt/decoding
   html = html.replace(/<img\b([^>]*)>/gi, (full, attrs) => {
-    let next = attrs;
-    if (!/\balt\s*=/i.test(next)) {
-      next += ` alt="${escHtml(title)}"`;
-    }
-    if (!/\bloading\s*=/i.test(next)) {
-      next += ` loading="lazy"`;
-    }
-    if (!/\bdecoding\s*=/i.test(next)) {
-      next += ` decoding="async"`;
-    }
+    let next = attrs.replace(/\ssrc=(["'])([^"']+)\1/i, (m, q, u) => ` src=${q}${upgradeSubstackImageUrl(u)}${q}`);
+    if (!/\balt\s*=/i.test(next)) next += ` alt="${escHtml(title)}"`;
+    if (!/\bloading\s*=/i.test(next)) next += ` loading="lazy"`;
+    if (!/\bdecoding\s*=/i.test(next)) next += ` decoding="async"`;
     if (!/\swidth=["']\d+["']/i.test(next)) {
+      next = next.replace(/\swidth=(["'])[^"']*\1/gi, "");
       next += ` width="1200"`;
     }
     if (!/\sheight=["']\d+["']/i.test(next)) {
+      next = next.replace(/\sheight=(["'])[^"']*\1/gi, "");
       next += ` height="675"`;
     }
-    if (!/\bwidth\s*=/i.test(next)) {
-      next += ` width="1200"`;
-    }
-    if (!/\bheight\s*=/i.test(next)) {
-      next += ` height="675"`;
-    }
+    if (!/\bstyle\s*=/i.test(next)) next += ` style="max-width:100%;height:auto;border-radius:10px;display:block;"`;
     return `<img${next}>`;
   });
 
@@ -201,9 +201,9 @@ function renderArticlePage({ slug, title, seoTitle, description, keywords, pubIs
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="substack-sync" content="true">
-  <link rel="icon" href="/favicon.ico?v=tnk-20260610" sizes="any">
-  <link rel="icon" href="/assets/brand/favicon-64.png?v=tnk-20260610" type="image/png" sizes="64x64">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=tnk-20260610" sizes="180x180">
+  <link rel="icon" href="/favicon.ico?v=tnk-20261227" sizes="any">
+  <link rel="icon" href="/assets/brand/favicon-64.png?v=tnk-20261227" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=tnk-20261227" sizes="180x180">
   <title>${escHtml(seoTitle)}</title>
   <meta name="description" content="${escHtml(description)}">
   <meta name="keywords" content="${escHtml(keywords)}">
@@ -298,6 +298,7 @@ function renderArticlePage({ slug, title, seoTitle, description, keywords, pubIs
         <span>By <a href="/about/">Nitish Kumar (thenitishkr)</a></span>
         <time datetime="${escHtml(pubIso)}">${escHtml(pubHuman)}</time>
       </div>
+      ${!/^\s*(?:<p>\s*)?<img\b/i.test(bodyHtml) && coverImg ? `<figure style="margin:0 0 24px;"><img src="${escHtml(coverImg)}" alt="${escHtml(title)}" width="1408" height="768" fetchpriority="high" loading="eager" style="width:100%;height:auto;border-radius:10px;display:block;"></figure>` : ""}
       <div class="substack-body lead">
         ${bodyHtml}
       </div>
