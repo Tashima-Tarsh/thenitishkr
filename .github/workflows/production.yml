@@ -41,6 +41,9 @@ jobs:
       - name: Independent release crawl
         run: npm run crawl:seo
 
+      - name: Snapshot pre-deploy live sitemap for IndexNow diff
+        run: curl -sL --max-time 15 "https://thenitishkr.in/sitemap.xml" > .build/pre-deploy-sitemap.xml || rm -f .build/pre-deploy-sitemap.xml
+
       - name: Deploy exact main commit
         id: deploy
         uses: cloudflare/wrangler-action@v3
