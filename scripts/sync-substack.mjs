@@ -25,6 +25,8 @@ function stripTags(html) {
     .replace(/&gt;/gi, ">")
     .replace(/&quot;/gi, '"')
     .replace(/&#39;/gi, "'")
+    .replace(/&#(\d+);/g, (_, n) => { const c = Number(n); return Number.isFinite(c) && c > 0 ? String.fromCodePoint(c) : ""; })
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => { const c = parseInt(h, 16); return Number.isFinite(c) && c > 0 ? String.fromCodePoint(c) : ""; })
     .replace(/\s+/g, " ")
     .trim();
 }
