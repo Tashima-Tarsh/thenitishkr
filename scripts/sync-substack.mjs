@@ -444,17 +444,6 @@ async function run() {
     const slug = slugFromLink(link, title);
     if (!slug) continue;
 
-    const destDir = path.join(newsRoot, slug);
-    const destFile = path.join(destDir, "index.html");
-
-    if (fs.existsSync(destFile)) {
-      const existing = fs.readFileSync(destFile, "utf8");
-      if (!existing.includes('data-substack-sync="true"')) {
-        skippedExisting++;
-        continue;
-      }
-    }
-
     const rawPub = extractTag(block, "pubDate");
     const dt = rawPub ? new Date(rawPub) : new Date();
     const pubIso = Number.isNaN(dt.getTime()) ? new Date().toISOString() : dt.toISOString();
@@ -469,58 +458,84 @@ async function run() {
     const description = clampText((rawDesc || plainBody || `${title} — analysis by Nitish Kumar (thenitishkr).`).replace(/["<>]/g, ""), 145);
     const seoTitle = buildTitle(title);
 
-    const enc = block.match(/<enclosure[^>]+url=["']([^"']+)["']/i)?.[1]
+    const enc = upgradeSubstackImageUrl(
+      block.match(/<enclosure[^>]+url=["']([^"']+)["']/i)?.[1]
       || block.match(/<media:(?:content|thumbnail)[^>]+url=["']([^"']+)["']/i)?.[1]
       || rawContent.match(/<img[^>]+src=["']([^"']+)["']/i)?.[1]
-      || `${SITE_ORIGIN}/assets/images/og/index.png`;
+      || `${SITE_ORIGIN}/assets/images/og/index.png`
+    );
 
     const keywords = `thenitishkr, Nitish Kumar thenitishkr, DISHA 6.6, ${title.toLowerCase().replace(/[^a-z0-9\s]+/g, " ").split(/\s+/).filter(w => w.length > 3).slice(0, 8).join(", ")}, India digital governance, Article 12`;
 
-    fs.mkdirSync(destDir, { recursive: true });
-    fs.writeFileSync(
-      destFile,
-      renderArticlePage({
-        slug,
-        title,
-        seoTitle,
-        description,
-        keywords,
-        pubIso,
-        pubHuman,
-        sourceUrl: link,
-        coverImg: enc,
-        bodyHtml: bodyHtml || `<p>${escHtml(description)}</p>`,
-      }),
-      "utf8"
-    );
-    syncedCards.push({ slug, title, pubHuman, pubIso, description });
-    synced++;
+    const destDir = path.join(newsRoot, slug);
+    const destFile = path.join(destDir, "index.html");
+
+    let isCurated = false;
+    if (fs.existsSync(destFile)) {
+      const existing = fs.readFileSync(destFile, "utf8");
+      if (!existing.includes('data-substack-sync="true"')) {
+        isCurated = true;
+        skippedExisting++;
+      }
+    }
+
+    if (!isCurated) {
+      fs.mkdirSync(destDir, { recursive: true });
+      fs.writeFileSync(
+        destFile,
+        renderArticlePage({
+          slug,
+          title,
+          seoTitle,
+          description,
+          keywords,
+          pubIso,
+          pubHuman,
+          sourceUrl: link,
+          coverImg: enc,
+          bodyHtml: bodyHtml || `<p>${escHtml(description)}</p>`,
+        }),
+        "utf8"
+      );
+      synced++;
+    }
+
+    const cardImg = slug === "indias-hidden-puppet-cpgrams-cyber-warning"
+      ? "https://cms.thenitishkr.in/api/media/file/indias-hidden-puppet-cover.jpg"
+      : enc;
+    syncedCards.push({ slug, title, pubHuman, pubIso, description, coverImg: cardImg });
   }
 
 
+  syncedCards.sort((a, b) => Date.parse(b.pubIso) - Date.parse(a.pubIso));
   const newsIndexFile = path.join(newsRoot, "index.html");
   if (syncedCards.length && fs.existsSync(newsIndexFile)) {
     let idxHtml = fs.readFileSync(newsIndexFile, "utf8");
-    const cardsHtml = syncedCards.map(c =>
-      `        <article class="publication-card reveal"><div class="publication-body"><span class="publication-meta">Dispatch &middot; <time datetime="${escHtml(c.pubIso)}">${escHtml(c.pubHuman)}</time></span><h3><a href="/news/${escHtml(c.slug)}/">${escHtml(c.title)}</a></h3><p>${escHtml(c.description)}</p></div></article>`
+    const cardsHtml = syncedCards.map((c, idx) =>
+      `        <article class="news-record-card news-record-card--lead reveal">
+          <a class="news-record-image" href="/news/${escHtml(c.slug)}/"><img src="${escHtml(c.coverImg)}" alt="${escHtml(c.title)}" width="1408" height="768" loading="${idx === 0 ? "eager" : "lazy"}" decoding="async"${idx === 0 ? ' fetchpriority="high"' : ""}></a>
+          <div class="news-record-body"><div class="news-record-meta"><span>Dispatch</span><time datetime="${escHtml(c.pubIso)}">${escHtml(c.pubHuman)}</time></div><h2><a href="/news/${escHtml(c.slug)}/">${escHtml(c.title)}</a></h2><p>${escHtml(c.description)}</p><a class="record-link" href="/news/${escHtml(c.slug)}/">Read the dispatch</a></div>
+        </article>`
     ).join("\n");
-    const sectionHtml = `<!-- SUBSTACK_ARCHIVE_INDEX_START -->
-    <section class="section" id="dispatches-archive" aria-labelledby="dispatches-archive-title">
-      <div class="section-head reveal">
-        <div><p class="eyebrow">Indexed Archive Dispatches</p><h2 id="dispatches-archive-title">Full Dispatches Hosted on thenitishkr.in</h2></div>
-      </div>
-      <div class="publication-grid">
-${cardsHtml}
-      </div>
-    </section>
-    <!-- SUBSTACK_ARCHIVE_INDEX_END -->`;
+    const sectionHtml = `<!-- SUBSTACK_ARCHIVE_INDEX_START -->\n${cardsHtml}\n        <!-- SUBSTACK_ARCHIVE_INDEX_END -->`;
     if (idxHtml.includes("<!-- SUBSTACK_ARCHIVE_INDEX_START -->")) {
       idxHtml = idxHtml.replace(/<!-- SUBSTACK_ARCHIVE_INDEX_START -->[\s\S]*?<!-- SUBSTACK_ARCHIVE_INDEX_END -->/, sectionHtml);
-    } else if (idxHtml.includes("<!-- SUBSTACK_ARCHIVE_INDEX -->")) {
-      idxHtml = idxHtml.replace("<!-- SUBSTACK_ARCHIVE_INDEX -->", sectionHtml);
+    }
+    if (idxHtml.includes("<!-- NEWSROOM_BRIEFING_START -->") && syncedCards.length >= 2) {
+      const briefHtml = `<!-- NEWSROOM_BRIEFING_START -->
+        <a href="/news/${escHtml(syncedCards[0].slug)}/"><span>Latest investigation &middot; ${escHtml(syncedCards[0].pubHuman)}</span><strong>${escHtml(syncedCards[0].title)}</strong></a>
+        <a href="/news/${escHtml(syncedCards[1].slug)}/"><span>Latest dispatch &middot; ${escHtml(syncedCards[1].pubHuman)}</span><strong>${escHtml(syncedCards[1].title)}</strong></a>
+        <!-- NEWSROOM_BRIEFING_END -->`;
+      idxHtml = idxHtml.replace(/<!-- NEWSROOM_BRIEFING_START -->[\s\S]*?<!-- NEWSROOM_BRIEFING_END -->/, briefHtml);
+    }
+    if (idxHtml.includes("<!-- LEAD_CTA_START -->")) {
+      idxHtml = idxHtml.replace(
+        /<!-- LEAD_CTA_START -->[\s\S]*?<!-- LEAD_CTA_END -->/,
+        `<!-- LEAD_CTA_START --><a class="button" href="/news/${escHtml(syncedCards[0].slug)}/">Open lead investigation</a><!-- LEAD_CTA_END -->`
+      );
     }
     fs.writeFileSync(newsIndexFile, idxHtml, "utf8");
-    console.log(`Linked ${syncedCards.length} internal /news/ dispatches in ${newsIndexFile}`);
+    console.log(`Linked ${syncedCards.length} internal /news/ dispatches (newest first) in ${newsIndexFile}`);
   }
 
   console.log(`Synced ${synced} Substack article(s) into ${newsRoot} (preserved ${skippedExisting} curated page(s)).`);
