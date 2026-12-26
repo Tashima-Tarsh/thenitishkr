@@ -27,17 +27,28 @@ function canonicalFor(file) {
   if (file.endsWith("/index.html")) return `${SITE}/${file.replace(/\/index\.html$/, "")}/`;
   return `${SITE}/${file.replace(/\.html$/, "")}`;
 }
+// Decode HTML input once before serializing it as JSON or escaping it for XML.
+function fromHtml(value) {
+  const named = { amp: "&", quot: '"', apos: "'", lt: "<", gt: ">", nbsp: " ", ndash: "–", mdash: "—", rsquo: "’" };
+  return value.replace(/&(\w+|#\d+|#x[\da-f]+);/gi, (raw, key) => {
+    if (!key.startsWith("#")) return Object.hasOwn(named, key) ? named[key] : raw;
+    const cp = /^#x/i.test(key) ? parseInt(key.slice(2), 16) : Number(key.slice(1));
+    return Number.isInteger(cp) && cp >= 32 && cp <= 0x10ffff &&
+      !(cp >= 0xd800 && cp <= 0xdfff) && cp !== 0xfffe && cp !== 0xffff
+      ? String.fromCodePoint(cp) : raw;
+  });
+}
 function titleOf(html, fallback) {
   const og = metaContent(html, "property", "og:title");
   const title = html.match(/<title>([^<]+)<\/title>/i);
-  return og || (title && title[1].replace(/\s*\|\s*thenitishkr.*$/i, "")) || fallback;
+  return og || (title && fromHtml(title[1]).replace(/\s*\|\s*thenitishkr.*$/i, "")) || fallback;
 }
 function descriptionOf(html) {
   return metaContent(html, "name", "description");
 }
 function metaContent(html, attr, value) {
   const tag = html.match(new RegExp(`<meta\\s+[^>]*\\b${attr}=["']${value}["'][^>]*>`, "i"))?.[0] || "";
-  return tag.match(/\bcontent=(["'])(.*?)\1/i)?.[2] || "";
+  return fromHtml(tag.match(/\bcontent=(["'])(.*?)\1/i)?.[2] || "");
 }
 function findHtmlPages(dir = ".") {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
@@ -57,7 +68,8 @@ function dateModifiedOf(html) {
     || "";
 }
 function newsHeadlineOf(html, fallback) {
-  return html.match(/<h1[^>]*>(.*?)<\/h1>/i)?.[1]?.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()
+  const heading = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || "";
+  return fromHtml(heading.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim()
     || html.match(/"headline"\s*:\s*"([^"]+)"/i)?.[1]
     || fallback;
 }
