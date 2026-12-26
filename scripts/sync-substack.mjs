@@ -326,16 +326,23 @@ function renderArticlePage({ slug, title, seoTitle, description, keywords, pubIs
 
 async function run() {
   let xml = "";
+  const headers = {
+    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "Accept": "application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
+    "Accept-Language": "en-US,en;q=0.9",
+  };
   try {
-    const res = await fetch(SUBSTACK_FEED, {
-      headers: { "User-Agent": "thenitishkr-sync/1.0" },
-      signal: AbortSignal.timeout(15000),
-    });
+    const res = await fetch(SUBSTACK_FEED, { headers, signal: AbortSignal.timeout(15000) });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     xml = await res.text();
   } catch (err) {
-    console.warn(`Substack sync skipped (feed unreachable): ${err.message}`);
-    return;
+    try {
+      const { execFileSync } = await import("node:child_process");
+      xml = execFileSync("curl", ["-fsSL", "--max-time", "15", "-A", headers["User-Agent"], "-H", "Accept: application/rss+xml,application/xml,text/xml", SUBSTACK_FEED], { encoding: "utf8" });
+    } catch (curlErr) {
+      console.warn(`Substack sync skipped (feed unreachable): ${err.message}`);
+      return;
+    }
   }
 
   const itemMatches = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/gi)];
