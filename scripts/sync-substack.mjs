@@ -339,9 +339,21 @@ async function run() {
     try {
       const { execFileSync } = await import("node:child_process");
       xml = execFileSync("curl", ["-fsSL", "--max-time", "15", "-A", headers["User-Agent"], "-H", "Accept: application/rss+xml,application/xml,text/xml", SUBSTACK_FEED], { encoding: "utf8" });
-    } catch (curlErr) {
-      console.warn(`Substack sync skipped (feed unreachable): ${err.message}`);
-      return;
+    } catch {
+      try {
+        const proxyRes = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(SUBSTACK_FEED)}`, { signal: AbortSignal.timeout(15000) });
+        if (!proxyRes.ok) throw new Error(`Proxy HTTP ${proxyRes.status}`);
+        xml = await proxyRes.text();
+      } catch {
+        const cachePath = path.join(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")), "substack-feed-cache.xml");
+        if (fs.existsSync(cachePath)) {
+          xml = fs.readFileSync(cachePath, "utf8");
+          console.log("Using cached Substack feed fallback (" + cachePath + ")");
+        } else {
+          console.warn(`Substack sync skipped (feed unreachable): ${err.message}`);
+          return;
+        }
+      }
     }
   }
 
