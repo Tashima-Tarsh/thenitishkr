@@ -216,7 +216,7 @@ html, body, .site-header, .breadcrumb-nav { background: #fff !important; }
   letter-spacing: 0.06em !important;
   text-transform: uppercase !important;
 }
-.case-study-page .docket-row p { margin: 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important; font-size: 13.5px !important; line-height: 1.55 !important; }
+.case-study-page .docket-row p, .case-study-page .docket-row em { margin: 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important; color: #0f172a !important; font-size: 13.5px !important; line-height: 1.55 !important; }
 
 .case-study-page .record-meta-strip,
 .case-study-page .case-study-stats {
@@ -319,3 +319,7 @@ html, body, .site-header, .breadcrumb-nav { background: #fff !important; }
   .case-study-page .case-study-stats { grid-template-columns: 1fr !important; }
   .case-study-page .docket-row { grid-template-columns: 1fr !important; gap: 4px !important; }
 }
+
+/* Force dark readable ink everywhere */
+.case-study-page p, .case-study-page li, .case-study-page dd, .case-study-page td, .case-study-page em, .case-study-page strong:not(.button) { color: #0f172a !important; }
+.case-study-page .hero-actions .button:first-child { color: #fff !important; }

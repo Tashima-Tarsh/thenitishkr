@@ -808,3 +808,7 @@ body:has(.a12-page) .share-follow { background: #fff !important; box-shadow: non
   outline-offset: -1px !important;
   box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08) !important;
 }
+
+/* Force dark readable ink everywhere */
+.a12-page p, .a12-page li, .a12-page dd, .a12-page td, .a12-page em,
+.dcp-page p, .dcp-page li, .dcp-page dd, .dcp-page td, .dcp-page em { color: #0f172a !important; }
