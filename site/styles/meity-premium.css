@@ -1,3 +1,4 @@
+html, body, main, .case-study-page { --ink: #0f172a !important; --charcoal: #1e293b !important; --muted: #475569 !important; background: #fff !important; color: #0f172a !important; }
 html, body, .site-header, .breadcrumb-nav { background: #fff !important; }
 .case-study-page {
   --c-ink: #0f172a;

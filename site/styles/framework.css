@@ -1,3 +1,4 @@
+html, body, main, .a12-page, .dcp-page { --ink: #0f172a !important; --charcoal: #1e293b !important; --muted: #475569 !important; background: #fff !important; color: #0f172a !important; }
 .a12-page,
 .dcp-page {
   --framework-navy: #0b2f57;
