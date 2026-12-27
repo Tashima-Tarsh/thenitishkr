@@ -747,3 +747,64 @@ body:has(.a12-page) .share-follow { background: #fff !important; box-shadow: non
   .a12-page > .section,
   .a12-audit-section > .section { padding-top: 28px !important; padding-bottom: 28px !important; }
 }
+
+/* === 2026-12-27 Editorial & better-ui Polish for Article 12 & DCP === */
+.a12-page, .dcp-page {
+  --framework-navy: #0b2f57;
+  --framework-ink: #0f172a;
+  --framework-line: rgba(15, 23, 42, 0.12);
+  --framework-muted-line: rgba(15, 23, 42, 0.1);
+  --framework-soft: #f8fafc;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+}
+.a12-page h1, .a12-page h2, .a12-page h3,
+.dcp-page h1, .dcp-page h2, .dcp-page h3 {
+  font-family: "Libre Baskerville", Baskerville, Georgia, serif !important;
+  color: #0b2f57 !important;
+  -webkit-text-fill-color: #0b2f57 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+.a12-page .reveal, .dcp-page .reveal { opacity: 1 !important; transform: none !important; }
+.a12-page p, .a12-page li, .dcp-page p, .dcp-page li {
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  background: transparent !important;
+  color: #334155 !important;
+  line-height: 1.72 !important;
+}
+.a12-page .a12-hero-copy, .dcp-page .dcp-hero-copy,
+.a12-page .a12-section, .dcp-page .dcp-section,
+.a12-page .a12-card, .dcp-page .dcp-card,
+.a12-page .a12-officer-panel, .dcp-page .dcp-officer-panel,
+.a12-page .a12-route-grid > *, .dcp-page .dcp-route-grid > * {
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
+  border-radius: 12px !important;
+  background: #fff !important;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04) !important;
+}
+.a12-page .a12-route-grid, .dcp-page .dcp-route-grid {
+  border: 0 !important;
+  gap: 14px !important;
+  background: transparent !important;
+}
+.a12-page .button, .dcp-page .button,
+.a12-page .a12-page-nav__cta, .dcp-page .dcp-page-nav__cta,
+.a12-page .a12-inline-cta > a, .dcp-page .dcp-inline-cta > a {
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+}
+.a12-page img, .dcp-page img {
+  display: block !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  height: auto !important;
+  object-fit: cover !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  outline: 1px solid oklch(0 0 0 / 0.1) !important;
+  outline-offset: -1px !important;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08) !important;
+}
