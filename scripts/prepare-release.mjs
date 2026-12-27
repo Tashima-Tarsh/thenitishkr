@@ -25,7 +25,7 @@ if (fs.existsSync(pandemicPage)) {
   const source = fs.readFileSync(pandemicPage, "utf8");
   if (!source.includes("/news/indias-hidden-puppet-cpgrams-cyber-warning/")) {
     const followUp = `<aside aria-label="Follow-up investigation">
-        <p><strong>Follow-up investigation</strong> · <a href="https://thenitishkr.in/news/indias-hidden-puppet-cpgrams-cyber-warning/#complaint-records">What happened to the two CPGRAMS cyber complaints filed on 20 May?</a> Read the closure timeline and the questions sent to CERT-In. <a href="https://thenitishkr.in/hi/news/indias-hidden-puppet-cpgrams-cyber-warning/" lang="hi-IN" hreflang="hi-IN">हिंदी में पढ़ें</a></p>
+        <p><strong>Follow-up investigation</strong> · <a href="https://thenitishkr.in/news/indias-hidden-puppet-cpgrams-cyber-warning/#complaint-records">What happened to the two CPGRAMS cyber complaints filed on 20 May?</a> Read the closure timeline and the questions sent to CERT-In.</p>
       </aside>`;
     fs.writeFileSync(pandemicPage, source.replace("</article>", followUp + "\n    </article>"));
   }
