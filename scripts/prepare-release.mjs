@@ -19,6 +19,17 @@ fs.cpSync(source, output, {
 fs.copyFileSync(path.join(root, "CITATION.cff"), path.join(output, "CITATION.cff"));
 execFileSync(process.execPath, [path.join(root, "scripts", "sync-payload-articles.mjs"), output], { stdio: "inherit" });
 execFileSync(process.execPath, [path.join(root, "scripts", "sync-substack.mjs"), output], { stdio: "inherit" });
+// Add the follow-up after Substack sync so new imports keep the editorial link.
+const pandemicPage = path.join(output, "news/cyber-pandemic-has-it-entered-india/index.html");
+if (fs.existsSync(pandemicPage)) {
+  const source = fs.readFileSync(pandemicPage, "utf8");
+  if (!source.includes("/news/indias-hidden-puppet-cpgrams-cyber-warning/")) {
+    const followUp = `<aside aria-label="Follow-up investigation">
+        <p><strong>Follow-up investigation</strong> · <a href="https://thenitishkr.in/news/indias-hidden-puppet-cpgrams-cyber-warning/#complaint-records">What happened to the two CPGRAMS cyber complaints filed on 20 May?</a> Read the closure timeline and the questions sent to CERT-In. <a href="https://thenitishkr.in/hi/news/indias-hidden-puppet-cpgrams-cyber-warning/" lang="hi-IN" hreflang="hi-IN">हिंदी में पढ़ें</a></p>
+      </aside>`;
+    fs.writeFileSync(pandemicPage, source.replace("</article>", followUp + "\n    </article>"));
+  }
+}
 execFileSync(process.execPath, [path.join(root, "scripts", "build-newsroom-index.mjs"), output], { stdio: "inherit" });
 for (const script of ["apply-translations.mjs", "apply-schema-harness.mjs", "generate-discovery.cjs"]) {
   execFileSync(process.execPath, [path.join(root, "scripts", script)], {
