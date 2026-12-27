@@ -503,7 +503,7 @@ async function run() {
     }
 
     const cardImg = slug === "indias-hidden-puppet-cpgrams-cyber-warning"
-      ? "https://cms.thenitishkr.in/api/media/file/indias-hidden-puppet-cover.jpg"
+      ? "https://thenitishkr.in/assets/images/news/indias-hidden-puppet-cover.jpg?v=20261227"
       : enc;
     syncedCards.push({ slug, title, pubHuman, pubIso, description, coverImg: cardImg });
   }
