@@ -1,0 +1,150 @@
+/* Shared Intelligence layouts. Keep all overrides local to this collection. */
+#main-content {
+  --night: var(--tnk-indigo, #121821);
+  --accent: var(--tnk-crimson, #ce1c59);
+  --highlight: var(--tnk-lime, #c7ff11);
+  --pale: var(--tnk-ink-on-dark-muted, #cbd5e1);
+  --edge: 1px solid var(--tnk-border, #dedede);
+  --pad: max(5vw, (100vw - 1200px) / 2);
+  overflow-wrap: anywhere;
+}
+#main-content [id] { scroll-margin-top: 104px; }
+#main-content :is(.arch-hero, .disaster-intro, .newspaper-hero, .document-banner) {
+  max-width: none;
+  background: var(--night) !important;
+  color: white;
+  padding: clamp(36px,5vw,72px) var(--pad);
+  border-bottom: 4px solid var(--accent);
+}
+#main-content h1 {
+  color: white !important;
+  letter-spacing: -.045em;
+  line-height: 1.05;
+  font-size: clamp(38px,4.7vw,68px);
+  text-wrap: balance;
+}
+#main-content :is(.arch-kicker, .newspaper-hero .eyebrow, .disaster-intro .eyebrow, .document-banner .eyebrow) {
+  color: var(--highlight) !important;
+  background: transparent !important;
+  padding: 0;
+  border: 0;
+  letter-spacing: .09em;
+}
+#main-content :is(.arch-hero h1 span,.intel-deck,.lede,.article-byline,.document-banner p) { color: var(--pale) !important; }
+#main-content :is(.arch-btn,.btn) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 18px;
+  border-radius: 3px !important;
+  font: 700 15px/1.4 var(--tnk-font-sans,system-ui);
+  letter-spacing: normal;
+  text-transform: none;
+}
+#main-content :is(.arch-btn,.btn.primary) { background: var(--accent) !important; color: white !important; border-color: var(--accent) !important; }
+#main-content .arch-btn--ghost { background: white !important; color: var(--night) !important; border-color: white !important; }
+#main-content :is(.arch-btn,.btn):hover { background: #a41447 !important; color: white !important; }
+#main-content a:focus-visible { outline: 3px solid #00869c; outline-offset: 3px; }
+
+/* Searchable register */
+.intel-archival {
+  --arch-paper: #fff;
+  --arch-sheet: #fff;
+  --arch-tab: #f2f3f4;
+  --arch-ink: #121821;
+  --arch-ink-soft: #334155;
+  --arch-muted: #505c6e;
+  --arch-rule: #d5dce5;
+  --arch-rule-strong: #121821;
+  --arch-seal: #ad174c;
+  --arch-seal-bg: #fff0f6;
+  --arch-serif: var(--arch-sans);
+  --arch-mono: var(--arch-sans);
+}
+#main-content .arch-wrap { width: min(90%,1200px); }
+#main-content .arch-hero .arch-wrap { width: 100%; }
+.arch-hero-grid { align-items: center; }
+#main-content .arch-hero h1 span { font-size: 16px; margin: 24px 0 12px; }
+#main-content .arch-plate { background: transparent; padding: 0; border: none; }
+#main-content .arch-plate figcaption { color: var(--pale); }
+#main-content .arch-metrics { border: 0; }
+#main-content .arch-metric { background: #1e2633; border-color: #374151; color: white; }
+#main-content .arch-metric strong { color: white; }
+#main-content .arch-metric span { color: var(--pale); }
+#main-content a.arch-metric:hover { background: #303e50; }
+#main-content .arch-card { border: var(--edge); border-top: 3px solid var(--night); padding: 24px; }
+#main-content .arch-card:hover { border-top-color: var(--accent); background: #f8f9fb; }
+#main-content .arch-card-foot { color: #ab1749; }
+#main-content .arch-card h3 { font-size: 24px !important; letter-spacing: -.025em; }
+
+/* Case records reuse the MeitY table, docket and evidence layouts. */
+#main-content .record-intro { grid-template-columns: minmax(0,1.6fr) minmax(320px,1fr); }
+.record-intro .case-verification-panel { color: var(--night); background: white; border-color: var(--highlight); }
+#main-content .record-summary { background: white; }
+.record-summary > p { max-width: 82ch; }
+.record-summary .case-study-docket { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 36px; box-shadow: none; }
+.record-summary .docket-row { display: block; }
+#main-content .record-summary .docket-row p { margin-top: 6px; }
+.docket-cta { display: grid; gap: 4px; padding: 20px; background: #f2f3f4; }
+.related-cases, .author-comment { margin-top: 30px; padding: 24px; background: #f8f9fb; }
+#main-content .case-study-section :is(ul,ol) { padding-left: 1.3em; line-height: 1.65; }
+#main-content .case-study-section h3 { margin-top: 20px; }
+#main-content .case-study-card strong { font-size: clamp(23px,2.1vw,31px); }
+
+/* Disaster archive with searchable evidence, chronology and legal sources */
+#main-content.mandacrime-archive { --archive-navy: var(--night); }
+#main-content .disaster-intro .archive-container { width: 100% !important; }
+#main-content .disaster-intro .lede { max-width: 72ch; }
+#main-content .metric { background: #1e2633 !important; border: 0 !important; border-radius: 0 !important; padding: 18px; min-height: 0; }
+#main-content .metric b { color: white !important; font: 750 clamp(20px,1.9vw,28px)/1.3 var(--tnk-font-sans,system-ui); }
+#main-content .metric span { color: var(--pale) !important; font-size: 14px; }
+.ndma-journey { border-bottom: var(--edge); }
+.ndma-journey > div { display: flex; flex-wrap: wrap; gap: 14px 24px; width: min(1180px,90%); margin: auto; font-size: 14px; font-weight: 700; }
+.ndma-journey span, .ndma-journey a:hover { color: #ad174c; }
+#main-content .filters > * { max-width: 100%; }
+#main-content .ledger-guide { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); gap: 20px; margin: 24px 0; }
+#main-content :is(.ledger-next,.timeline-next) { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; background: #f2f3f4; margin-top: 24px; padding: 22px; }
+#main-content :is(.ledger-next,.timeline-next) span { display: block; }
+#main-content :is(.ledger-kicker,.law-label,.timeline-index) { color: #ad174c; font-weight: 700; }
+#main-content .source-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+#main-content .table-wrap { max-width: 100%; }
+#main-content .table-wrap table { min-width: 740px; }
+#main-content .table-wrap th { background: var(--night) !important; color: white !important; }
+
+/* Essay and document shelf */
+#main-content .newspaper-hero h1 { margin: 20px 0; }
+#main-content .newspaper-hero .subtitle { color: white; font: 600 clamp(20px,2vw,28px)/1.4 var(--tnk-font-sans,system-ui); }
+.article-byline a { color: white; text-decoration: underline; }
+#main-content .newspaper-cover { padding-top: 32px; }
+#main-content .article-copy { font: 18px/1.75 var(--tnk-font-sans,system-ui); }
+#main-content .article-copy p { text-align: left; }
+#main-content .article-copy h2 { color: var(--night); font-size: clamp(26px,3vw,40px); }
+#main-content.document-index > section:first-child { max-width: none; padding: 0; }
+#main-content .document-banner { display: block; margin: 0; }
+.document-banner h1 { margin: 14px 0; }
+.document-banner p { max-width: 72ch; }
+#main-content .research-archives-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,310px),1fr));
+  gap: 20px;
+  padding: 38px var(--pad);
+}
+#main-content .archive-card { display: flex; flex-direction: column; gap: 12px; padding: 24px; background: white; color: var(--night); border: var(--edge); border-top: 3px solid var(--night); }
+#main-content .archive-card:hover { border-top-color: var(--accent); }
+#main-content .arc-tag { font-size: 12px; font-weight: 700; color: #ad174c; text-transform: uppercase; }
+#main-content .arc-title { font-size: 22px; line-height: 1.2; font-weight: 700; }
+#main-content .arc-meta { font-size: 14px; margin-top: auto; color: #505c6e; }
+
+@media (max-width: 980px) {
+  #main-content .record-intro, .record-summary .case-study-docket { grid-template-columns: 1fr; }
+  #main-content .metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 640px) {
+  #main-content .metrics { grid-template-columns: 1fr; }
+  #main-content .metric { padding: 12px; }
+  .arch-kicker { letter-spacing: .04em; }
+  #main-content .arch-card { padding: 18px; }
+  .ndma-journey > div { gap: 10px 16px; }
+  .ndma-journey span { width: 100%; }
+  #main-content .article-copy { font-size: 17px; }
+}
