@@ -48,390 +48,14 @@
   <meta name="twitter:description" content="Case 02 links MeitY, W.P.(Crl.) 163/2026, stolen citizen data, foreign servers, digital arrest evidence and CERT-In replies.">
   <meta name="twitter:image" content="https://thenitishkr.in/assets/images/supreme-court-meity-order.png">
   <meta name="twitter:image:alt" content="Follow the Data: MeitY, Stolen Data and W.P.(Crl.) 163/2026">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="/styles/site.css?v=20260613">
-  <style>
-    .case-study-page { --case-red:#8b1111; --case-navy:#071a42; --case-gold:#b8872c; --case-green:#1d5d41; }
-    .case-study-hero { grid-template-columns:minmax(0,.96fr) minmax(360px,.84fr); gap:28px; align-items:stretch; padding-top:clamp(34px,5vw,56px); padding-bottom:clamp(34px,5vw,54px); }
-    .case-study-copy,.case-study-docket,.case-study-card,.case-study-note,.case-study-section,.case-study-table-wrap,.profile-dossier { border:1px solid rgba(7,26,66,.14); border-radius:var(--radius); background:rgba(255,255,255,.98); box-shadow:var(--shadow); }
-    .case-study-copy { padding:clamp(24px,3vw,38px); border-top:7px solid var(--case-red); }
-    .case-study-copy h1 { font-size:clamp(48px,6.7vw,86px); line-height:.96; max-width:980px; }
-    .case-study-copy .hero-line { margin-top:14px; color:var(--charcoal); font-size:clamp(22px,2.4vw,32px); line-height:1.15; }
-    .case-study-copy p:not(.eyebrow):not(.hero-line) { margin-top:14px; color:var(--muted); max-width:900px; }
-    .case-study-docket { padding:22px; border-top:7px solid var(--case-navy); display:grid; gap:14px; }
-    .docket-row { display:grid; grid-template-columns:126px 1fr; gap:12px; padding-bottom:13px; border-bottom:1px solid rgba(36,33,31,.08); }
-    .docket-row:last-child { border-bottom:0; padding-bottom:0; }
-    .docket-row span { color:var(--case-red); font-size:11px; font-weight:900; letter-spacing:.12em; text-transform:uppercase; }
-    .docket-row p { color:var(--ink); font-size:14px; line-height:1.5; }
-    .case-study-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; padding-top:0; }
-    .case-study-card { padding:20px; border-top:5px solid var(--case-red); min-height:168px; }
-    .case-study-card:nth-child(2) { border-top-color:var(--case-navy); }
-    .case-study-card:nth-child(3) { border-top-color:var(--case-gold); }
-    .case-study-card:nth-child(4) { border-top-color:var(--case-green); }
-    .case-study-card strong { display:block; color:var(--case-red); font-family:"Cormorant Garamond",Georgia,serif; font-size:clamp(34px,4vw,48px); line-height:.95; }
-    .case-study-card span { display:block; margin-top:10px; color:var(--charcoal); font-size:12px; font-weight:900; letter-spacing:.08em; text-transform:uppercase; }
-    .case-study-card p { margin-top:8px; color:var(--muted); font-size:13px; line-height:1.45; }
-    .case-study-layout { display:grid; grid-template-columns:minmax(0,.74fr) minmax(320px,.36fr); gap:22px; align-items:start; }
-    .case-study-section { padding:clamp(22px,3vw,32px); margin-bottom:18px; }
-    .case-study-section h2 { font-size:clamp(34px,4.8vw,56px); }
-    .case-study-section h3 { margin-top:24px; font-size:28px; }
-    .case-study-section p { margin-top:14px; color:#3f3933; }
-    .case-study-section ul,.case-study-section ol { margin:16px 0 0; padding-left:20px; color:var(--muted); }
-    .case-study-section li { margin:9px 0; }
-    .case-study-note { padding:18px; border-left:5px solid var(--case-gold); margin-top:18px; color:var(--muted); }
-    .case-study-quote { margin-top:20px; padding:18px; border-left:5px solid var(--case-red); background:#fffaf5; color:var(--charcoal); font-weight:800; }
-    .case-study-aside { position:sticky; top:92px; display:grid; gap:16px; }
-    .case-study-aside .case-study-card { min-height:0; }
-    .case-study-list { display:grid; gap:12px; margin-top:18px; }
-    .case-study-list div { padding:14px 0; border-top:1px solid rgba(6,38,81,.14); }
-    .case-study-list strong { display:block; color:var(--case-red); font-size:12px; letter-spacing:.1em; text-transform:uppercase; }
-    .case-study-list p { margin-top:4px; color:var(--muted); font-size:14px; }
-    .profile-dossier { padding:20px; border-top:5px solid var(--case-navy); }
-    .profile-dossier h3 { margin-top:8px; font-size:30px; }
-    .profile-dossier p { margin-top:10px; color:var(--muted); }
-    .profile-strip { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
-    .profile-strip span { border:1px solid rgba(7,26,66,.14); border-radius:999px; padding:7px 10px; font-size:11px; font-weight:900; letter-spacing:.08em; text-transform:uppercase; color:var(--case-navy); background:#fffaf5; }
-    .case-study-table-wrap { overflow:auto; }
-    .case-study-table { width:100%; border-collapse:collapse; min-width:760px; }
-    .case-study-table th,.case-study-table td { padding:14px 16px; border-bottom:1px solid rgba(36,33,31,.1); text-align:left; vertical-align:top; }
-    .case-study-table th { color:var(--case-red); font-size:11px; font-weight:900; letter-spacing:.1em; text-transform:uppercase; background:#fffaf5; }
-    .case-study-table td { color:#3f3933; font-size:14px; }
-    @media (max-width:1000px) { .case-study-hero,.case-study-layout { grid-template-columns:1fr; } .case-study-stats { grid-template-columns:repeat(2,minmax(0,1fr)); } .case-study-aside { position:static; } }
-    @media (max-width:620px) { .case-study-stats { grid-template-columns:1fr; } .docket-row { grid-template-columns:1fr; gap:4px; } .case-study-copy h1 { font-size:clamp(42px,16vw,62px); } }
-    .case-verification-panel { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:10px 20px; margin:20px 0 28px; padding:18px; background:#f7f9fc; border:1px solid rgba(7,26,66,.1); border-left:4px solid var(--red); border-radius:6px; }
-    .case-verification-panel div { display:flex; flex-direction:column; gap:2px; }
-    .case-verification-panel dt { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600; }
-    .case-verification-panel dd { font-size:14px; font-weight:500; margin:0; color:#1a2340; }
-    .pdf-cta-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; margin-top:18px; }
-    .pdf-cta {
-      display:flex;
-      min-height:78px;
-      align-items:center;
-      justify-content:center;
-      padding:14px 16px;
-      border:1px solid var(--case-navy);
-      background:#fff;
-      color:var(--case-navy) !important;
-      font-size:13px;
-      font-weight:900;
-      line-height:1.25;
-      text-align:center;
-      text-decoration:none;
-      text-transform:none;
-    }
-    .pdf-cta:hover { background:var(--case-navy); color:#fff !important; }
-    .source-card-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px; margin-top:18px; }
-    .source-card {
-      display:flex;
-      min-height:190px;
-      flex-direction:column;
-      gap:10px;
-      padding:18px;
-      border:1px solid rgba(6,38,81,.18);
-      background:#fff;
-    }
-    .source-card span {
-      color:var(--case-red) !important;
-      font-size:11px;
-      font-weight:900;
-      letter-spacing:.08em;
-      text-transform:uppercase;
-    }
-    .source-card strong {
-      display:block;
-      color:var(--case-navy) !important;
-      font-size:18px;
-      line-height:1.22;
-    }
-    .source-card p { flex:1; margin:0 !important; color:#3f3933 !important; font-size:14px; line-height:1.55; }
-    .source-card a {
-      align-self:flex-start;
-      padding:9px 12px;
-      border:1px solid var(--case-navy);
-      color:var(--case-navy) !important;
-      font-size:12px;
-      font-weight:900;
-      text-decoration:none;
-    }
-    .source-card a:hover { background:var(--case-navy); color:#fff !important; }
-    @media (max-width:760px) {
-      .case-study-page .reveal {
-        animation:none;
-        will-change:auto;
-      }
-      .case-study-layout > article > .case-study-section:nth-of-type(n+3),
-      .case-study-aside,
-      .case-study-page .citation-block,
-      .case-study-page .read-next-nav,
-      .case-study-page .share-follow,
-      .case-study-page .site-footer {
-        content-visibility:auto;
-        contain-intrinsic-size:1px 720px;
-      }
-      .case-study-table-wrap,
-      .source-card-grid,
-      .pdf-cta-grid {
-        content-visibility:auto;
-        contain-intrinsic-size:1px 340px;
-      }
-    }
-  </style>
   <script id="case-study-schema" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Follow the Data: W.P.(Crl.) 163/2026 and MeitY Record","alternativeHeadline":"Article 12 Infected: Citizen Not Found, 2015-2026","description":"Case 02 record on W.P.(Crl.) 163/2026, MeitY digital governance, cyber-surveillance representation, data sovereignty, Digital Constitutional Personhood, and the Supreme Court routing of the matter for examination.","author":{"@id":"https://thenitishkr.in/about/#person"},"datePublished":"2026-06-10T09:00:00+05:30","subjectOf":[{"@type":"NewsArticle","headline":"SC asks MeitY to examine PIL seeking recovery or destruction of stolen personal data of citizens","url":"https://www.ptinews.com/story/national/sc-asks-meity-to-examine-pil-seeking-recovery-or-destruction-of-stolen-personal-data-of-citizens/3681804","publisher":{"@type":"Organization","name":"PTI"}},{"@type":"NewsArticle","headline":"SC asks MeitY to examine PIL seeking recovery or destruction of stolen personal data of citizens","url":"https://m.economictimes.com/news/india/sc-asks-meity-to-examine-pil-seeking-recovery-or-destruction-of-stolen-personal-data-of-citizens/articleshow/131194292.cms","publisher":{"@type":"Organization","name":"Economic Times"}},{"@type":"NewsArticle","headline":"Examine PIL on stolen data of citizens, Supreme Court directs Ministry of Electronics and IT","url":"https://www.tribuneindia.com/news/india/examine-pil-on-stolen-data-of-citizens-supreme-court-directs-ministry-of-electronics-and-it/","publisher":{"@type":"Organization","name":"The Tribune"}},{"@type":"NewsArticle","headline":"Supreme Court asks MeitY to examine PIL seeking recovery or destruction of stolen personal data of citizens","url":"https://www.deccanherald.com/india/supreme-court-asks-meity-to-examine-pil-seeking-recovery-or-destruction-of-stolen-personal-data-of-citizens-4008290","publisher":{"@type":"Organization","name":"Deccan Herald"}},{"@type":"NewsArticle","headline":"Cyber security consultant plea on destruction of stolen personal data of Indian citizens","url":"https://www.verdictum.in/supreme-court/cyber-security-consultant-plea-destruction-stolen-personal-data-indian-citizens-1614263","publisher":{"@type":"Organization","name":"Verdictum"}},{"@type":"NewsArticle","headline":"Consider how to destroy, recover data kept abroad","url":"https://www.newindianexpress.com/india/2026/May/20/consider-how-to-destroy-recover-data-kept-abroad","publisher":{"@type":"Organization","name":"New Indian Express"}},{"@type":"NewsArticle","headline":"Supreme Court, India data theft, foreign servers, DPDP Act, MeitY petition","url":"https://news.abplive.com/technology/supreme-court-india-data-theft-foreign-servers-dpdp-act-meity-petition-1844663","publisher":{"@type":"Organization","name":"ABP Live"}},{"@type":"NewsArticle","headline":"Supreme Court directs IT Ministry to tackle stolen Indian data on foreign servers amid digital arrest threats","url":"https://lawtrend.in/supreme-court-directs-it-ministry-to-tackle-stolen-indian-data-on-foreign-servers-amid-digital-arrest-threats/","publisher":{"@type":"Organization","name":"LawTrend"}}],"dateModified":"2026-07-06T00:00:00+05:30","isBasedOn":["W.P. (Crl.) No. 163/2026, Nitish Kumar v. Union of India & Ors., Supreme Court of India","Intervenor Application in Suo Motu W.P. (Crl.) No. 3/2025, In Re: Victims of Digital Arrest and Organized Cyber Crime"],"citation":["https://thenitishkr.in/assets/docs/WRIT_P_CRL_163_2026_REDACTED.pdf","https://thenitishkr.in/assets/docs/Digital_Arrest_root_cause_REDACTED.pdf","https://www.ftc.gov/news-events/news/press-releases/2016/06/mobile-advertising-network-inmobi-settles-ftc-charges-it-tracked-hundreds-millions-consumers","https://www.ftc.gov/news-events/news/press-releases/2016/03/ftc-issues-warning-letters-app-developers-using-silverpush-code","https://www.mea.gov.in/extradition-from-india","https://www.indiacode.nic.in/handle/123456789/1440","https://www.unodc.org/corruption/en/uncac/ratification-status.html","https://www.indiatvnews.com/technology/news/scammers-steal-rs-2-140-crore-in-10-months-using-fake-digital-arrests-mha-report-2024-11-01-959766","https://scroll.in/latest/1084796/indians-lost-rs-22845-crore-to-cyber-fraud-in-2024-a-206-rise-from-previous-year-centre","https://www.tribuneindia.com/news/business/chinese-loan-apps-ed-freezes-deposits-worth-rs-78-crore-after-raids-on-razorpay-others-443513","https://thenitishkr.in/assets/docs/cert-in-reply-to-shri-nitish-kumar-2026-07-06.pdf","https://thenitishkr.in/assets/docs/cert-in-letter-to-meity-regarding-shri-nitish-kumar.pdf","https://thenitishkr.in/assets/docs/letter-reply-2026.pdf"],"hasPart":[{"@type":"DigitalDocument","name":"WRIT P CRL 163 2026 REDACTED PDF","encodingFormat":"application/pdf","url":"https://thenitishkr.in/assets/docs/WRIT_P_CRL_163_2026_REDACTED.pdf"},{"@type":"DigitalDocument","name":"Digital Arrest Root Cause REDACTED PDF","encodingFormat":"application/pdf","url":"https://thenitishkr.in/assets/docs/Digital_Arrest_root_cause_REDACTED.pdf"},{"@type":"DigitalDocument","name":"CERT-In Reply to Shri Nitish Kumar - 6 July 2026","encodingFormat":"application/pdf","url":"https://thenitishkr.in/assets/docs/cert-in-reply-to-shri-nitish-kumar-2026-07-06.pdf"},{"@type":"DigitalDocument","name":"CERT-In Letter to MeitY Regarding Shri Nitish Kumar","encodingFormat":"application/pdf","url":"https://thenitishkr.in/assets/docs/cert-in-letter-to-meity-regarding-shri-nitish-kumar.pdf"},{"@type":"DigitalDocument","name":"Letter Reply PDF","encodingFormat":"application/pdf","url":"https://thenitishkr.in/assets/docs/letter-reply-2026.pdf"}],"about":["MeitY","Digital Arrest","Digital Constitutional Personhood","Article 12","Article 14","Article 21","Puttaswamy","IT Act 2000","DPDP Act 2023","PMLA","Extradition Act Section 3(4)","UNCAC Article 44","data exfiltration","adtech surveillance","InMobi","SilverPush","Digital Dacoity"],"keywords":"Follow the Data, India under critical surveillance, digital arrest root cause, MeitY digital governance, W.P. Crl. 163/2026, Digital Constitutional Personhood, Article 12 infected, citizen not found 2015 2026, data exfiltration India, digital dacoity, cyber fraud data trail","isAccessibleForFree":true,"speakable":{"@type":"SpeakableSpecification","cssSelector":["h1",".lead"]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://thenitishkr.in/"},{"@type":"ListItem","position":2,"name":"Intelligence","item":"https://thenitishkr.in/intelligence/"},{"@type":"ListItem","position":3,"name":"Follow the Data","item":"https://thenitishkr.in/intelligence/meity-digital-governance/"}]}]}</script>
   <script id="cyber-crime-evidence-schema" type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","@id":"https://thenitishkr.in/intelligence/meity-digital-governance/#cyber-crime-evidence-pdfs","name":"Cyber Crime evidence PDFs for MeitY digital-governance case record","description":"Additional Cyber Crime evidence PDFs linked from the MeitY digital-governance case study for reader verification and source review.","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"DigitalDocument","name":"APUS Android Performance Manager","encodingFormat":"application/pdf","url":"https://thenitishkr.in/assets/docs/apus-android-performance-manager.pdf","about":["APUS","Android performance manager","cyber evidence","digital governance"]}},{"@type":"ListItem","position":2,"item":{"@type":"DigitalDocument","name":"Digital Dacoit: How India Was Looted","encodingFormat":"application/pdf","url":"https://thenitishkr.in/assets/docs/digital-dacoit-how-india-was-looted.pdf","about":["Digital dacoity","cyber crime","India","public-interest evidence"]}},{"@type":"ListItem","position":3,"item":{"@type":"DigitalDocument","name":"Digital Dacoity - National Importance","encodingFormat":"application/pdf","url":"https://thenitishkr.in/assets/docs/digital-dacoity-national-importance.pdf","about":["Digital dacoity","national importance","cyber evidence","MeitY"]}},{"@type":"ListItem","position":4,"item":{"@type":"DigitalDocument","name":"Forensic Intelligence Report","encodingFormat":"application/pdf","url":"https://thenitishkr.in/assets/docs/forensic-intelligence-report.pdf","about":["forensic intelligence","cyber crime","digital evidence","MeitY"]}},{"@type":"ListItem","position":5,"item":{"@type":"DigitalDocument","name":"SilverPush, Silveredge Technologies Pvt. Ltd. and InMobi Pte. Ltd.","encodingFormat":"application/pdf","url":"https://thenitishkr.in/assets/docs/silverpush-silveredge-technologies-inmobi.pdf","about":["SilverPush","Silveredge Technologies","InMobi","AdTech surveillance","cyber evidence"]}}]}</script>
   <script id="public-record-source-schema" type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","@id":"https://thenitishkr.in/intelligence/meity-digital-governance/#public-record-source-matrix","name":"Public-record source matrix for named persons in Indian digital loan-app investigations","description":"A status-specific source register based on publicly accessible reporting. Inclusion records public agency-action status for each cited name.","numberOfItems":8,"itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"CreativeWork","name":"Zhu Wei / Lambo public-record entry","description":"Reported arrested in the Hyderabad illegal instant-loan-app investigation; cited reports associated the operation with approximately 1.4 crore transactions worth about INR 21,000 crore.","about":"Zhu Wei / Lambo","additionalProperty":{"@type":"PropertyValue","name":"Authority named","value":"Hyderabad Police / Telangana Police"},"citation":["https://news.google.com/rss/articles/CBMiqgFBVV95cUxQRkoyeWZkMDk4aVhqYlhJWU9Mck0yTGpFMGhOTHYtNi1Jc2tQekZYYlNyZTVZYUlnTXZZVWh6LWttbW5wMEtWakFRcFp1YmtuRWhVZVBiT0pyT1FDUzVLWVZZTXV1MzhDV2tzVTJ2bXFMUWNUemlNMnVNekotc0RxbEdVSTlNQ08yR1draGE4NmhHZlVQVWFYTUMwcy1TRmt4bDZJelNjVGpaQQ?oc=5","https://news.google.com/rss/articles/CBMimwFBVV95cUxQc2FyN1libmRKaVZOeEw2eFM2WlJ1SXZCU3FoRWJmQVd2RjR2RFZrU29zbHRSdmdLV1RCM09tNVBtazJwcE1FMkpLWVRhb2tvdmtlcWtJNVI5bEE4N3YyRWJLc1FnM20tck1SekFYLVlGWi1xUWM1LUFubHBfbS1UbVdEdlhPUVZUcmoxREhFZ19Oa3Vkc0drcDNRZw?oc=5"]}},{"@type":"ListItem","position":2,"item":{"@type":"CreativeWork","name":"Yi Bai / Dennis public-record entry","description":"Reported arrested in a Telangana loan-app investigation and described as connected with Xikai Holding PTE Ltd and Skyline Innovation Technology India Pvt Ltd.","about":"Yi Bai / Dennis","additionalProperty":{"@type":"PropertyValue","name":"Authority named","value":"Cyberabad Police / Telangana Police"},"citation":"https://news.google.com/rss/articles/CBMiwgFBVV95cUxQNHhObnpKWHZydzVEbG5UZmV2blQySlA3Q1NfcUZtWDkwd1Z4Z2FGZXlVbTZNQ2F3b21aSXpieTFPdTBBQnpEd1pzLXdZR1ZVUWxackJTVjJ3MlJmcm9naWZpdFFtV2xIaThsWDdZMzR0bV9Cb18zZ0FPajNvYW9INm1EZ3VGQ1A5MXhXNFhEalRrVnNEaHRJbUpOai1lZlJMNktfdXJiYTFvdURYQllfU3hmVk44TzNGc0M5dGhVUHEtUQ?oc=5"}},{"@type":"ListItem","position":3,"item":{"@type":"CreativeWork","name":"Liang Tiantian public-record entry","description":"Reported among Chinese nationals arrested or booked in Telangana instant-loan-app investigations.","about":"Liang Tiantian","additionalProperty":{"@type":"PropertyValue","name":"Authority named","value":"Telangana Police"},"citation":"https://news.google.com/rss/articles/CBMiwgFBVV95cUxQNHhObnpKWHZydzVEbG5UZmV2blQySlA3Q1NfcUZtWDkwd1Z4Z2FGZXlVbTZNQ2F3b21aSXpieTFPdTBBQnpEd1pzLXdZR1ZVUWxackJTVjJ3MlJmcm9naWZpdFFtV2xIaThsWDdZMzR0bV9Cb18zZ0FPajNvYW9INm1EZ3VGQ1A5MXhXNFhEalRrVnNEaHRJbUpOai1lZlJMNktfdXJiYTFvdURYQllfU3hmVk44TzNGc0M5dGhVUHEtUQ?oc=5"}},{"@type":"ListItem","position":4,"item":{"@type":"CreativeWork","name":"Shen Zhenhua / Tony public-record entry","description":"Reported as a prime accused in Odisha EOW's Kredit Gold case; Look Out Circular and proposed Red Corner Notice routes were publicly reported.","about":"Shen Zhenhua / Tony","additionalProperty":{"@type":"PropertyValue","name":"Authority named","value":"Odisha EOW / Bureau of Immigration / CBI-Interpol route"},"citation":"https://news.google.com/rss/articles/CBMi9wFBVV95cUxQcHpiUm9iaG1MOEpEVkNuSWFRLXVPck9aclNCZ0tQSzRVN0JvcUs1amhsOWlKYm03MnZhWGJXZjR0NExRcjJKT2luU1NWcmZpeXBFamE3clFDcUFObHB3S3VscGFBSlRoclo4M0pRX0dvLUR3OWYyaktZVHVKc0lZNXRkMF81N1hEcDhTMDJMdGNMLXk0NjdkTmJJWWZaWDFMblRtbGl5d1ZGakNCSTdSeGZVSi1CV1dmM3lCNUJ1elE4SFBNV25PekxZQl9VMXRFWHFidDRuTTcwZ3FTRThfMUt0c0p3OHZkTlA1ZzlZU1BCY04ycmhV?oc=5"}},{"@type":"ListItem","position":5,"item":{"@type":"CreativeWork","name":"Quan Hongwei / Paul public-record entry","description":"Reported as a prime accused in the Kredit Gold matter and subject to a Look Out Circular.","about":"Quan Hongwei / Paul","additionalProperty":{"@type":"PropertyValue","name":"Authority named","value":"Odisha EOW / Bureau of Immigration"},"citation":"https://news.google.com/rss/articles/CBMi9wFBVV95cUxQcHpiUm9iaG1MOEpEVkNuSWFRLXVPck9aclNCZ0tQSzRVN0JvcUs1amhsOWlKYm03MnZhWGJXZjR0NExRcjJKT2luU1NWcmZpeXBFamE3clFDcUFObHB3S3VscGFBSlRoclo4M0pRX0dvLUR3OWYyaktZVHVKc0lZNXRkMF81N1hEcDhTMDJMdGNMLXk0NjdkTmJJWWZaWDFMblRtbGl5d1ZGakNCSTdSeGZVSi1CV1dmM3lCNUJ1elE4SFBNV25PekxZQl9VMXRFWHFidDRuTTcwZ3FTRThfMUt0c0p3OHZkTlA1ZzlZU1BCY04ycmhV?oc=5"}},{"@type":"ListItem","position":6,"item":{"@type":"CreativeWork","name":"Yang Haiying / Doris public-record entry","description":"Reported as a prime accused in the Kredit Gold matter and subject to a Look Out Circular.","about":"Yang Haiying / Doris","additionalProperty":{"@type":"PropertyValue","name":"Authority named","value":"Odisha EOW / Bureau of Immigration"},"citation":"https://news.google.com/rss/articles/CBMi9wFBVV95cUxQcHpiUm9iaG1MOEpEVkNuSWFRLXVPck9aclNCZ0tQSzRVN0JvcUs1amhsOWlKYm03MnZhWGJXZjR0NExRcjJKT2luU1NWcmZpeXBFamE3clFDcUFObHB3S3VscGFBSlRoclo4M0pRX0dvLUR3OWYyaktZVHVKc0lZNXRkMF81N1hEcDhTMDJMdGNMLXk0NjdkTmJJWWZaWDFMblRtbGl5d1ZGakNCSTdSeGZVSi1CV1dmM3lCNUJ1elE4SFBNV25PekxZQl9VMXRFWHFidDRuTTcwZ3FTRThfMUt0c0p3OHZkTlA1ZzlZU1BCY04ycmhV?oc=5"}},{"@type":"ListItem","position":7,"item":{"@type":"CreativeWork","name":"Liu Yi public-record entry","description":"Reported subject to a Bureau of Immigration Look Out Circular in an Odisha EOW illegal-loan-app matter; reporting also described a proposed CBI/Interpol route.","about":"Liu Yi","additionalProperty":{"@type":"PropertyValue","name":"Authority named","value":"Odisha EOW / Bureau of Immigration / CBI-Interpol route"},"citation":"https://news.google.com/rss/articles/CBMi-wFBVV95cUxQb2x6dm1tbVRDb011ZmFrMUE5V3Q2VGhBYzl2ajNqUFl2UUp1VVhudmR0YnRaLTU3RHdiQ2lJS2lEYjRQNGI5RnlaQmRTWHJoMXZmNGdZTUNkX0tISDBHdVQwVVp0YzBZN2M0RmQ1NWpMTFNWenBZNHBoRnFJTVBOSkxBQThnMU1VVlU4cEtqV3F5Z0hHM2V5M3VCRDJxQTFMbUxWbmNQWmNKYkNjb3czT1JHa2ZBWTA4ZzJtaVRDb09oX1VVUzA5YW9ZN1VVNmthYlVmbjIyc0VUMTZJcVljUjRqejZVMzRVdkFEQ2VCLWlQUjRQWTBiRnN4NA?oc=5"}},{"@type":"ListItem","position":8,"item":{"@type":"CreativeWork","name":"He Jian public-record entry","description":"Reported arrested by Rachakonda Police in the continuing instant-loan-app investigation.","about":"He Jian","additionalProperty":{"@type":"PropertyValue","name":"Authority named","value":"Rachakonda Police"},"citation":"https://news.google.com/rss/articles/CBMirAFBVV95cUxQZmZ5SU0yanc5UVBaWWNPMHBPZ1QxZFRsR1dkNVlhdlliLU5HQnJoT2kzWUEzUE1kVTNDVW1UZlAwbHNKZ3ZITi1nSkV0WlpGekZQaU9naVpRQ3M5N2pUZjhDT3ZXUS14d0ttQ2tCTEYwWEZ3MzdRTUFPNVp6VlNJWThiMHpRU2d0RjFNX2VrbklsOGVoTGR5QnFUZllYRW11dnhBTmhWZGVQZDZS?oc=5"}}]}</script>
   <script id="press-news-schema" type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","@id":"https://thenitishkr.in/intelligence/meity-digital-governance/#news-article","headline":"Follow the Data: W.P.(Crl.) 163/2026 and MeitY Record","description":"Case 02 record on W.P.(Crl.) 163/2026, MeitY digital governance, cyber-surveillance representation, data sovereignty, Digital Constitutional Personhood, and the Supreme Court routing of the matter for examination.","image":["https://thenitishkr.in/assets/images/supreme-court-meity-order.png"],"datePublished":"2026-06-10T09:00:00+05:30","dateModified":"2026-06-11T00:00:00+05:30","articleSection":"Digital Rights","isAccessibleForFree":true,"author":{"@id":"https://thenitishkr.in/about/#person"},"publisher":{"@type":"Organization","name":"thenitishkr","url":"https://thenitishkr.in","logo":{"@type":"ImageObject","url":"https://thenitishkr.in/apple-touch-icon.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://thenitishkr.in/intelligence/meity-digital-governance/"},"isBasedOn":["https://thenitishkr.in/assets/docs/WRIT_P_CRL_163_2026_REDACTED.pdf","https://thenitishkr.in/assets/docs/Digital_Arrest_root_cause_REDACTED.pdf","https://www.ftc.gov/news-events/news/press-releases/2016/06/mobile-advertising-network-inmobi-settles-ftc-charges-it-tracked-hundreds-millions-consumers","https://www.ftc.gov/news-events/news/press-releases/2016/03/ftc-issues-warning-letters-app-developers-using-silverpush-code","https://www.mea.gov.in/extradition-from-india","https://www.indiacode.nic.in/handle/123456789/1440","https://www.unodc.org/corruption/en/uncac/ratification-status.html"],"about":["W.P.(Crl.) No. 163/2026","MeitY","Digital governance","Cyber surveillance","Digital Arrest","Article 12","Digital Constitutional Personhood"],"keywords":"W.P.(Crl.) 163/2026, Supreme Court, MeitY, cyber surveillance representation, digital governance, Digital Arrest, Article 12, digital rights India","speakable":{"@type":"SpeakableSpecification","cssSelector":["h1",".lead"]}}</script>
-  <link rel="stylesheet" href="/styles/editorial.css?v=preview-20260610">
-  <style id="meity-professional-treatment">
-    body:has(.case-study-page) {
-      background: #fff !important;
-      color: #050505 !important;
-    }
-
-    body:has(.case-study-page) .breadcrumb-nav,
-    body:has(.case-study-page) .read-next-nav,
-    body:has(.case-study-page) .share-follow {
-      background: #fff !important;
-      border-color: #111 !important;
-      box-shadow: none !important;
-    }
-
-    .case-study-page {
-      --meity-navy: #0b2f57;
-      --meity-ink: #050505;
-      --meity-line: #111;
-      --meity-soft: #f7f9fc;
-      background: #fff !important;
-      color: var(--meity-ink) !important;
-    }
-
-    .case-study-page *,
-    .case-study-page a {
-      color: var(--meity-ink) !important;
-      text-shadow: none !important;
-    }
-
-    .case-study-page h1,
-    .case-study-page h2,
-    .case-study-page h3,
-    .case-study-page .hero-line,
-    .case-study-page .case-study-card strong {
-      color: var(--meity-navy) !important;
-      letter-spacing: 0 !important;
-    }
-
-    .case-study-page .case-study-hero {
-      display: grid !important;
-      grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.62fr) !important;
-      gap: 18px !important;
-      align-items: stretch !important;
-      background: #fff !important;
-      border-bottom: 1px solid var(--meity-line) !important;
-      padding-top: clamp(22px, 4vw, 42px) !important;
-      padding-bottom: clamp(20px, 4vw, 36px) !important;
-    }
-
-    .case-study-page .case-study-copy,
-    .case-study-page .case-study-docket,
-    .case-study-page .case-study-card,
-    .case-study-page .case-study-note,
-    .case-study-page .case-study-section,
-    .case-study-page .case-study-table-wrap,
-    .case-study-page .profile-dossier,
-    .case-study-page .case-verification-panel,
-    .case-study-page .record-meta-strip .card,
-    .case-study-page .case-study-list div,
-    .case-study-page .docket-row {
-      background: #fff !important;
-      border: 1px solid var(--meity-line) !important;
-      border-radius: 8px !important;
-      box-shadow: none !important;
-    }
-
-    .case-study-page .case-study-copy {
-      display: grid !important;
-      gap: 12px !important;
-      align-content: start !important;
-      padding: clamp(18px, 3vw, 30px) !important;
-    }
-
-    .case-study-page .case-study-copy h1 {
-      font-size: clamp(48px, 7vw, 88px) !important;
-      line-height: 0.96 !important;
-      max-width: 100% !important;
-      margin: 0 !important;
-    }
-
-    .case-study-page .case-study-copy .hero-line {
-      max-width: 920px !important;
-      margin: 0 !important;
-      font-size: clamp(21px, 2.7vw, 34px) !important;
-      line-height: 1.12 !important;
-      font-weight: 800 !important;
-    }
-
-    .case-study-page .case-study-copy .lead,
-    .case-study-page .case-study-copy p:not(.eyebrow):not(.hero-line):not(.publication-line) {
-      max-width: 920px !important;
-      margin: 0 !important;
-      font-size: clamp(16px, 1.55vw, 18px) !important;
-      line-height: 1.58 !important;
-      color: var(--meity-ink) !important;
-    }
-
-    .case-study-page .case-verification-panel {
-      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-      gap: 8px !important;
-      margin: 0 !important;
-      padding: 12px !important;
-      border-left-width: 1px !important;
-    }
-
-    .case-study-page .case-verification-panel div {
-      border: 1px solid #d2d2d2 !important;
-      border-radius: 6px !important;
-      padding: 10px !important;
-      background: #fff !important;
-    }
-
-    .case-study-page .case-verification-panel dt,
-    .case-study-page .eyebrow,
-    .case-study-page .publication-line,
-    .case-study-page .docket-row span,
-    .case-study-page .case-study-card span,
-    .case-study-page .record-meta-strip .label,
-    .case-study-page .case-study-list strong {
-      display: inline-flex !important;
-      width: fit-content !important;
-      max-width: 100% !important;
-      background: #fff !important;
-      border: 1px solid var(--meity-line) !important;
-      border-radius: 4px !important;
-      padding: 0.28rem 0.52rem !important;
-      color: var(--meity-ink) !important;
-      font-weight: 800 !important;
-      letter-spacing: 0 !important;
-      text-transform: none !important;
-    }
-
-    .case-study-page .case-study-docket {
-      align-content: start !important;
-      gap: 10px !important;
-      padding: 18px !important;
-    }
-
-    .case-study-page .docket-row {
-      grid-template-columns: 108px minmax(0, 1fr) !important;
-      gap: 10px !important;
-      padding: 10px !important;
-    }
-
-    .case-study-page .hero-actions {
-      display: flex !important;
-      flex-wrap: wrap !important;
-      gap: 10px !important;
-      margin-top: 2px !important;
-    }
-
-    .case-study-page .button,
-    .case-study-page .button.secondary,
-    .case-study-page .btn {
-      min-height: 44px !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      background: #fff !important;
-      border: 1px solid var(--meity-line) !important;
-      border-radius: 6px !important;
-      color: var(--meity-ink) !important;
-      box-shadow: none !important;
-      padding: 0.74rem 1rem !important;
-      font-weight: 800 !important;
-    }
-
-    .case-study-page .hero-actions .button:first-child,
-    .case-study-page .share-actions .button:not(.secondary) {
-      background: var(--meity-navy) !important;
-      border-color: var(--meity-navy) !important;
-      color: #fff !important;
-    }
-
-    .case-study-page .record-meta-strip,
-    .case-study-page .case-study-stats {
-      align-items: stretch !important;
-    }
-
-    .case-study-page .record-meta-strip .card,
-    .case-study-page .case-study-card {
-      display: grid !important;
-      align-content: start !important;
-      height: 100% !important;
-      min-height: 158px !important;
-      padding: 18px !important;
-    }
-
-    .case-study-page .case-study-section,
-    .case-study-page .case-study-note,
-    .case-study-page .profile-dossier {
-      padding: clamp(1rem, 3vw, 1.55rem) !important;
-    }
-
-    .case-study-page .case-study-section p,
-    .case-study-page .case-study-section li,
-    .case-study-page .case-study-note p,
-    .case-study-page .case-study-quote,
-    .case-study-page .profile-dossier p {
-      background: #fff !important;
-      border: 1px solid #d2d2d2 !important;
-      border-radius: 6px !important;
-      padding: 0.72rem 0.82rem !important;
-      color: var(--meity-ink) !important;
-    }
-
-    .case-study-page table {
-      background: #fff !important;
-      border-collapse: collapse !important;
-      border: 1px solid var(--meity-line) !important;
-    }
-
-    .case-study-page th,
-    .case-study-page td {
-      background: #fff !important;
-      border: 1px solid var(--meity-line) !important;
-      color: var(--meity-ink) !important;
-    }
-
-    @media (max-width: 1000px) {
-      .case-study-page .case-study-hero,
-      .case-study-page .case-study-layout {
-        grid-template-columns: 1fr !important;
-      }
-
-      .case-study-page .case-verification-panel {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .case-study-page .case-verification-panel,
-      .case-study-page .case-study-stats {
-        grid-template-columns: 1fr !important;
-      }
-
-      .case-study-page .docket-row {
-        grid-template-columns: 1fr !important;
-      }
-
-      .case-study-page .case-study-copy h1 {
-        font-size: clamp(42px, 16vw, 64px) !important;
-      }
-    }
-  </style>
   <script id="legal-document-schema" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LegalDocument","@id":"https://thenitishkr.in/intelligence/meity-digital-governance/#petition-163","name":"W.P.(Crl.) No. 163/2026 — Nitish Kumar v. Union of India & Ors.","description":"Writ Petition (Criminal) filed before the Supreme Court of India on data sovereignty, citizen data held on foreign servers, and MeitY accountability. Disposed 19 May 2026 with a direction that MeitY examine the representation.","url":"https://thenitishkr.in/assets/docs/WRIT_P_CRL_163_2026_REDACTED.pdf","encodingFormat":"application/pdf","datePublished":"2026-05-19T00:00:00+05:30","inLanguage":"en-IN","author":{"@id":"https://thenitishkr.in/about/#person"},"about":["data sovereignty","MeitY","Digital Constitutional Personhood","citizen data","foreign servers","Article 32"],"legislationJurisdiction":"IN","legislationIdentifier":"W.P.(Crl.) No. 163/2026"},{"@type":"LegalDocument","@id":"https://thenitishkr.in/intelligence/meity-digital-governance/#petition-3-2025","name":"Intervenor Application — Suo Motu W.P.(Crl.) No. 3/2025","description":"Intervenor application filed in the Supreme Court Suo Motu writ on digital arrest and organized cyber crime, presenting root-cause analysis and architectural evidence.","url":"https://thenitishkr.in/assets/docs/Digital_Arrest_root_cause_REDACTED.pdf","encodingFormat":"application/pdf","datePublished":"2025-01-01T00:00:00+05:30","inLanguage":"en-IN","author":{"@id":"https://thenitishkr.in/about/#person"},"about":["Digital Arrest","organized cyber crime","DISHA","root cause analysis"],"legislationJurisdiction":"IN","legislationIdentifier":"Suo Motu W.P.(Crl.) No. 3/2025"}]}</script>
   <script id="faq-schema" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://thenitishkr.in/intelligence/meity-digital-governance/#faq","mainEntity":[{"@type":"Question","name":"What is W.P.(Crl.) No. 163/2026?","acceptedAnswer":{"@type":"Answer","text":"W.P.(Crl.) No. 163/2026 is a writ petition filed by Nitish Kumar (thenitishkr) before the Supreme Court of India. It concerns personal data of Indian citizens held on foreign servers, data sovereignty, and the accountability of MeitY and CERT-In. The Supreme Court disposed it on 19 May 2026 with a direction that MeitY examine the representation."}},{"@type":"Question","name":"What did the Supreme Court direct in this case?","acceptedAnswer":{"@type":"Answer","text":"The Supreme Court directed the Ministry of Electronics and Information Technology (MeitY) to examine the petitioner's representation. The Court did not adjudicate the underlying claims on their merits."}},{"@type":"Question","name":"What is Digital Constitutional Personhood?","acceptedAnswer":{"@type":"Answer","text":"Digital Constitutional Personhood is a constitutional research framework developed by Nitish Kumar (thenitishkr) that argues a citizen's digital identity, data, and online presence are an extension of their constitutional personhood under Articles 14, 19, and 21 of the Indian Constitution."}},{"@type":"Question","name":"What is a Digital Arrest?","acceptedAnswer":{"@type":"Answer","text":"Digital Arrest refers to a form of cyber fraud where criminals impersonate law enforcement officials online and coerce victims into paying money under threat of fake legal action. The Supreme Court took suo motu cognizance of this phenomenon in W.P.(Crl.) No. 3/2025."}},{"@type":"Question","name":"Who is Nitish Kumar thenitishkr?","acceptedAnswer":{"@type":"Answer","text":"Nitish Kumar (thenitishkr) is an independent cyber-security researcher, author, National Cyber Security Scholar, and inventor of DISHA Intelligence Architecture. He is the petitioner-in-person in W.P.(Crl.) No. 163/2026 before the Supreme Court of India. He is distinct from the Indian politician of the same name."}}]}</script>
-  <link rel="stylesheet" href="/styles/meity-premium.css?v=20261227c">
   <!-- Google tag queued after first paint -->
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -464,17 +88,7 @@
     })();
   </script>
   <link rel="stylesheet" href="/styles/chrome.css?v=20261224-eseye">
-  <style>
-    #main-content .case-study-copy > p.eyebrow,
-    body > section.share-follow > div > p:not(.eyebrow) {
-      color: #243954 !important;
-      background-color: #fff;
-    }
-    #main-content > div.section > p.lead > a {
-      text-decoration: underline !important;
-      text-underline-offset: .18em;
-    }
-  </style>
+  <link rel="stylesheet" href="/styles/meity-premium.css?v=20261229">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a><div class="utility-bar" aria-label="Utility links">
@@ -501,39 +115,29 @@
       <a class="nav-cta" href="/intelligence/">Open Archive <span aria-hidden="true">&rsaquo;</span></a>
     </nav>
   </header><nav aria-label="Breadcrumb" class="breadcrumb-nav"><div class="breadcrumb"><a href="/">Home</a><span class="breadcrumb-sep" aria-hidden="true">&#8250;</span><a href="/intelligence/">Intelligence</a><span class="breadcrumb-sep" aria-hidden="true">&#8250;</span><span aria-current="page">Follow the Data</span></div></nav><main id="main-content" class="case-study-page">
-  <section class="section hero case-study-hero">
-    <div class="case-study-copy reveal" data-case-label="Case file 02">
+  <section class="section case-study-hero">
+    <div class="case-study-copy" data-case-label="Case file 02">
       <p class="eyebrow">Case 02 / MeitY Digital Governance</p>
       <p class="publication-line">Final update <time datetime="2026-07-06T00:00:00+05:30">6 July 2026</time> · By <a href="/about/">Nitish Kumar (thenitishkr)</a></p>
       <h1>Follow the Data</h1>
-      <dl class="case-verification-panel">
-        <div><dt>Case status</dt><dd>Live</dd></div>
-        <div><dt>Evidence class</dt><dd>Official records · Corroborated reporting</dd></div>
-        <div><dt>Last verified</dt><dd>6 July 2026</dd></div>
-        <div><dt>Procedural posture</dt><dd>W.P.(Crl.) 163/2026 disposed 19 May 2026 · MeitY directed to examine</dd></div>
-        <div><dt>What this record establishes</dt><dd>Personal data on foreign servers, MeitY compliance question, Supreme Court procedural direction issued</dd></div>
-        <div><dt>What it does not establish</dt><dd>An adjudicated legal finding — this is a research and evidence record.</dd></div>
-      </dl>
+
       <p class="hero-line">India under critical surveillance: Article 12 Infected, citizen not found, 2015-2026.</p>
       <p class="lead">A forensic case study of India's digital dacoity and the data dimension the State is alleged not to have investigated.</p>
-      <p>Built on W.P. (Crl.) No. 163/2026 and the Digital Arrest root-cause intervention in Suo Motu W.P. (Crl.) No. 3/2025. The page separates public record, petitioner contention, accused-person allegations, and proposed remedies.</p>
+
       <div class="hero-actions"><a class="button" href="#figures">Read exact figures</a><a class="button secondary" href="#agency-correspondence">Open agency replies</a></div>
     </div>
-    <aside class="case-study-docket reveal">
+    <div class="case-art">
       <figure class="case-hero-visual">
         <img src="/assets/images/supreme-court-meity-order.png" alt="Supreme Court of India order forwarded to MeitY in W.P. (Crl.) No. 163/2026" width="1536" height="1536" fetchpriority="high">
         <figcaption><span>Documentary record</span><span>W.P. (Crl.) No. 163/2026</span></figcaption>
       </figure>
-      <div class="docket-row"><span>Record</span><p>W.P. (Crl.) No. 163/2026, <em>Nitish Kumar v. Union of India &amp; Ors.</em>, and Intervenor Application in Suo Motu W.P. (Crl.) No. 3/2025.</p></div>
-      <div class="docket-row"><span>Issue</span><p>Whether the State followed the money while leaving the data architecture, identity exposure, surveillance layer, and extradition bridge insufficiently tested.</p></div>
-      <div class="docket-row"><span>Legal frame</span><p>Article 12, Article 14, Article 21, <em>Puttaswamy</em>, IT Act 2000, DPDP Act 2023, PMLA 2002, Extradition Act Section 3(4), UNCAC Article 44, and UNTOC.</p></div>
-      <div class="docket-row"><span>Standard</span><p>Accused and absconders are described as accused/absconders in official prosecution materials and FIRs, not as adjudicated criminals.</p></div>
-    </aside>
+    </div>
   </section>
-  <nav class="case-journey" aria-label="Follow this case" data-case-journey>
+  <nav class="case-journey record-toolkit" aria-label="Follow this case" data-case-journey>
     <div class="case-journey__inner">
       <span class="case-journey__label">Follow this case</span>
       <a href="#case-overview">Overview</a>
+      <a href="#agency-correspondence">Agency replies</a>
       <a href="#figures">Key figures</a>
       <a href="#interim-questions">Questions</a>
       <a href="#public-source-matrix">Source matrix</a>
@@ -542,23 +146,44 @@
       <a class="case-journey__cta" href="#cite-heading">Cite this record</a>
     </div>
   </nav>
+  <section class="section case-summary" aria-labelledby="summary-title">
+    <div>
+      <h2 id="summary-title">Case at a glance</h2>
+      <p>Built on W.P. (Crl.) No. 163/2026 and the Digital Arrest root-cause intervention in Suo Motu W.P. (Crl.) No. 3/2025. The page separates public record, petitioner contention, accused-person allegations, and proposed remedies.</p>
+      <div class="case-study-docket">
+        <div class="docket-row"><span>Record</span><p>W.P. (Crl.) No. 163/2026, <em>Nitish Kumar v. Union of India &amp; Ors.</em>, and Intervenor Application in Suo Motu W.P. (Crl.) No. 3/2025.</p></div>
+      <div class="docket-row"><span>Issue</span><p>Whether the State followed the money while leaving the data architecture, identity exposure, surveillance layer, and extradition bridge insufficiently tested.</p></div>
+      <div class="docket-row"><span>Legal frame</span><p>Article 12, Article 14, Article 21, <em>Puttaswamy</em>, IT Act 2000, DPDP Act 2023, PMLA 2002, Extradition Act Section 3(4), UNCAC Article 44, and UNTOC.</p></div>
+      <div class="docket-row"><span>Standard</span><p>Accused and absconders are described as accused/absconders in official prosecution materials and FIRs, not as adjudicated criminals.</p></div>
+      </div>
+    </div>
+    <aside aria-label="Verification and scope">
+      <dl class="case-verification-panel">
+        <div><dt>Case status</dt><dd>Live</dd></div>
+        <div><dt>Evidence class</dt><dd>Official records · Corroborated reporting</dd></div>
+        <div><dt>Last verified</dt><dd>6 July 2026</dd></div>
+        <div><dt>Procedural posture</dt><dd>W.P.(Crl.) 163/2026 disposed 19 May 2026 · MeitY directed to examine</dd></div>
+        <div><dt>What this record establishes</dt><dd>Personal data on foreign servers, MeitY compliance question, Supreme Court procedural direction issued</dd></div>
+        <div><dt>What it does not establish</dt><dd>An adjudicated legal finding — this is a research and evidence record.</dd></div>
+      </dl>
+    </aside>
+  </section>
     <section class="section grid-3 record-meta-strip" aria-label="Record status and page contents">
-      <article class="card reveal"><span class="label">Final update</span><h2><time datetime="2026-07-06">6 July 2026</time></h2><p>Evidence record updated with CERT-In and MeitY correspondence PDFs.</p></article>
-      <article class="card reveal"><span class="label">Source status</span><h2>Court filings / agency replies / source PDFs</h2><p>Case-study analysis based on W.P. (Crl.) No. 163/2026, agency correspondence, and source PDFs.</p></article>
-      <article class="card reveal"><span class="label">Contents</span><h2>Read by section</h2><p class="inline-links"><a href="#figures">Exact figures</a><a href="#interim-questions">Interim questions</a><a href="#agency-correspondence">Agency replies</a><a href="#source-pdf">Source PDFs</a></p></article>
+      <article class="record-meta"><span class="label">Final update</span><h2><time datetime="2026-07-06">6 July 2026</time></h2><p>Evidence record updated with CERT-In and MeitY correspondence PDFs.</p></article>
+      <article class="record-meta"><span class="label">Source status</span><h2>Court filings / agency replies / source PDFs</h2><p>Case-study analysis based on W.P. (Crl.) No. 163/2026, agency correspondence, and source PDFs.</p></article>
+      <article class="record-meta"><span class="label">Contents</span><h2>Read by section</h2><p class="inline-links"><a href="#figures">Exact figures</a><a href="#interim-questions">Interim questions</a><a href="#agency-correspondence">Agency replies</a><a href="#source-pdf">Source PDFs</a></p></article>
     </section>
 
-
   <section class="section case-study-stats" id="figures" aria-label="Exact figures from the case study">
-    <article class="case-study-card reveal"><strong>&#8377;54,000 cr</strong><span>Loss frame</span><p>Documented digital-fraud losses referred to in the Supreme Court digital-arrest context.</p></article>
-    <article class="case-study-card reveal"><strong>~80 million</strong><span>Data exposure claim</span><p>KYC-linked citizen records alleged to have circulated through dark-web and criminal data channels.</p></article>
-    <article class="case-study-card reveal"><strong>~&#8377;800 cr</strong><span>PMLA attachment</span><p>Money dimension pursued through attachments, arrests, and prosecution complaints.</p></article>
-    <article class="case-study-card reveal"><strong>103</strong><span>Indian arrests</span><p>Operational arrests recorded in the money-laundering and cyber-fraud enforcement path.</p></article>
+    <article class="case-study-card"><strong>&#8377;54,000 cr</strong><span>Loss frame</span><p>Documented digital-fraud losses referred to in the Supreme Court digital-arrest context.</p></article>
+    <article class="case-study-card"><strong>~80 million</strong><span>Data exposure claim</span><p>KYC-linked citizen records alleged to have circulated through dark-web and criminal data channels.</p></article>
+    <article class="case-study-card"><strong>~&#8377;800 cr</strong><span>PMLA attachment</span><p>Money dimension pursued through attachments, arrests, and prosecution complaints.</p></article>
+    <article class="case-study-card"><strong>103</strong><span>Indian arrests</span><p>Operational arrests recorded in the money-laundering and cyber-fraud enforcement path.</p></article>
   </section>
 
   <section class="section case-study-layout">
     <article>
-      <section class="case-study-section reveal" id="case-overview">
+      <section class="case-study-section" id="case-overview">
         <p class="eyebrow">Thesis</p>
         <h2>The money is the symptom. The data is the crime scene.</h2>
         <p>The petitioner's central argument is direct: a digital-fraud system cannot be solved only by freezing accounts after money leaves. If identity data, KYC files, call signals, location patterns, device permissions, and behavioural metadata have already escaped into foreign or criminal infrastructure, the same citizens can be targeted again and again.</p>
@@ -567,7 +192,7 @@
         <aside class="case-prompt"><span>Continue through the record</span><strong>What answers does the case seek from public authorities?</strong><a href="#interim-questions">Read the six questions <span aria-hidden="true">&#8595;</span></a></aside>
       </section>
 
-      <section class="case-study-section reveal">
+      <section class="case-study-section">
         <p class="eyebrow">Profile</p>
         <h2>Person on record.</h2>
         <div class="profile-dossier">
@@ -579,10 +204,10 @@
         </div>
       </section>
 
-      <section class="case-study-section reveal" id="interim-questions">
+      <section class="case-study-section" id="interim-questions">
         <p class="eyebrow">Interim questions</p>
         <h2>Six sworn answers the record asks for.</h2>
-        <div class="case-study-table-wrap">
+        <div class="case-study-table-wrap" tabindex="0" role="region" aria-label="Scrollable evidence table">
           <table class="case-study-table">
             <thead><tr><th>Affidavit</th><th>From</th><th>Question forced</th></tr></thead>
             <tbody>
@@ -597,11 +222,11 @@
         </div>
       </section>
 
-      <section class="case-study-section reveal">
+      <section class="case-study-section">
         <p class="eyebrow">Criminal-analysis profile</p>
         <h2>Named accused and absconders, not convicted persons.</h2>
         <p>The filings focus on an asymmetry: Indian operational workers were arrested, while alleged foreign architects identified in prosecution materials were not brought back through the legal bridge the petitioner says was available.</p>
-        <div class="case-study-table-wrap">
+        <div class="case-study-table-wrap" tabindex="0" role="region" aria-label="Scrollable evidence table">
           <table class="case-study-table">
             <thead><tr><th>Name / alias</th><th>Alleged role in record</th><th>Status alleged in filing</th></tr></thead>
             <tbody>
@@ -617,11 +242,11 @@
         <div class="case-study-note">Verified government-record reading: this page records the official accused, absconder, arrest, booking, LOC and agency-action framing available through the cited public record trail.</div>
       </section>
 
-      <section class="case-study-section reveal" id="public-source-matrix">
+      <section class="case-study-section" id="public-source-matrix">
         <p class="eyebrow">Public-record corroboration</p>
         <h2>Named-person source matrix.</h2>
         <p>This matrix records government-record and public agency-reporting status in Indian digital-loan-app investigations: named, arrested, booked, shown as absconding, or made subject to Look Out Circular / Interpol-route action. Different investigations and transliterations are kept beside the matching agency record.</p>
-        <div class="case-study-table-wrap">
+        <div class="case-study-table-wrap" tabindex="0" role="region" aria-label="Scrollable evidence table">
           <table class="case-study-table">
             <thead><tr><th>Person / alias</th><th>Public record located</th><th>Authority named</th><th>Source trail</th></tr></thead>
             <tbody>
@@ -640,10 +265,10 @@
       </section>
       <aside class="case-prompt case-prompt--wide"><span>Verify before concluding</span><strong>Open the filings, reports and correspondence preserved with this case.</strong><a href="#source-pdf">Go to source documents <span aria-hidden="true">&#8595;</span></a></aside>
 
-      <section class="case-study-section reveal" id="authority-bridge">
+      <section class="case-study-section" id="authority-bridge">
         <p class="eyebrow">Government authority bridge</p>
         <h2>The legal and technical route already exists.</h2>
-        <div class="case-study-table-wrap">
+        <div class="case-study-table-wrap" tabindex="0" role="region" aria-label="Scrollable evidence table">
           <table class="case-study-table">
             <thead><tr><th>Authority</th><th>Why it matters</th><th>Official path</th></tr></thead>
             <tbody>
@@ -658,7 +283,7 @@
         <blockquote class="case-study-quote">Verified government-record material shows multiple Chinese nationals named, arrested, booked, shown as absconding, or made subject to Look Out Circular / Interpol-route action in Indian digital loan-app investigations by Hyderabad Police, Cyberabad Police, Rachakonda Police, Odisha EOW, Bureau of Immigration, ED, and related agencies.</blockquote>
       </section>
 
-      <section class="case-study-section reveal">
+      <section class="case-study-section">
         <p class="eyebrow">Root cause</p>
         <h2>The alleged three-layer data architecture.</h2>
         <ol>
@@ -669,7 +294,7 @@
         <p>The case does not claim every listed technology company ran the fraud. The sharper claim is that documented surveillance technologies and SDK behaviour should have been investigated under Indian law where they may have enabled profiling.</p>
       </section>
 
-      <section class="case-study-section reveal">
+      <section class="case-study-section">
         <p class="eyebrow">AdTech layer</p>
         <h2>The second body of the crime.</h2>
         <ul>
@@ -679,10 +304,10 @@
         </ul>
       </section>
 
-      <section class="case-study-section reveal">
+      <section class="case-study-section">
         <p class="eyebrow">ED audit fault</p>
         <h2>What was pursued, and what the petition says was missed.</h2>
-        <div class="case-study-table-wrap">
+        <div class="case-study-table-wrap" tabindex="0" role="region" aria-label="Scrollable evidence table">
           <table class="case-study-table">
             <thead><tr><th>Record shows</th><th>Petitioner allegation</th><th>Why it matters</th></tr></thead>
             <tbody>
@@ -694,7 +319,7 @@
         </div>
       </section>
 
-      <section class="case-study-section reveal" id="source-pdf">
+      <section class="case-study-section" id="source-pdf">
         <p class="eyebrow">Primary sources</p>
         <h2>Court and root-cause source files.</h2>
         <p>The public-facing case study is backed by the uploaded source files. Readers can open the source record directly and compare this summary against the PDF trail.</p>
@@ -709,7 +334,7 @@
         </div>
       </section>
 
-      <section class="case-study-section reveal" id="agency-correspondence">
+      <section class="case-study-section" id="agency-correspondence">
         <p class="eyebrow">Agency correspondence</p>
         <h2>CERT-In and MeitY reply record.</h2>
         <p>The following letters are added as the correspondence trail connected with this MeitY digital-governance record. They are presented as source documents so readers can open the replies directly.</p>
@@ -720,7 +345,7 @@
         </div>
       </section>
 
-      <section class="case-study-section reveal" id="case-media-coverage">
+      <section class="case-study-section" id="case-media-coverage">
         <p class="eyebrow">National Media Coverage</p>
         <h2>News reporting on W.P.(Crl.) No. 163/2026.</h2>
         <p>The Supreme Court proceedings and the resulting direction to the Ministry of Electronics and IT are preserved below as a readable source register. Each card links to the publication record and separates media coverage from the petitioner's argument.</p>
@@ -737,11 +362,11 @@
       </section>
       <aside class="case-prompt case-prompt--wide"><span>Use this record</span><strong>Cite the canonical page or continue to the authority trail.</strong><a href="#verified-citations">Review verified citations <span aria-hidden="true">&#8595;</span></a></aside>
 
-      <section class="case-study-section reveal" id="verified-citations">
+      <section class="case-study-section" id="verified-citations">
         <p class="eyebrow">Verification backlinks</p>
         <h2>External authority trail for journalists and researchers.</h2>
         <p>These outbound citations are used as verification links, not decoration. They separate confirmed public records from petitioner argument and unresolved claims.</p>
-        <div class="case-study-table-wrap">
+        <div class="case-study-table-wrap" tabindex="0" role="region" aria-label="Scrollable evidence table">
           <table class="case-study-table">
             <thead><tr><th>Verified issue</th><th>Authority link</th><th>Use on this page</th></tr></thead>
             <tbody>
@@ -759,11 +384,11 @@
     </article>
 
     <aside class="case-study-aside">
-      <article class="case-study-card reveal"><strong>163/2026</strong><span>Supreme Court record</span><p>Article 32 data-dimension petition before the Supreme Court of India.</p></article>
-      <article class="case-study-card reveal"><strong>2015-2026</strong><span>Critical period</span><p>Digital-governance expansion, loan-app fraud, data harvesting, and AI-era targeting.</p></article>
-      <article class="case-study-card reveal"><strong>&#8377;719 cr</strong><span>Single case frame</span><p>Chinese-loan-app laundering figure referenced in the enforcement record.</p></article>
-      <article class="case-study-note reveal"><strong>Verified record reading</strong><p>Facts, accused-person references, estimates, and remedies are kept beside their cited record trail.</p></article>
-      <article class="case-study-section reveal">
+      <article class="case-study-card"><strong>163/2026</strong><span>Supreme Court record</span><p>Article 32 data-dimension petition before the Supreme Court of India.</p></article>
+      <article class="case-study-card"><strong>2015-2026</strong><span>Critical period</span><p>Digital-governance expansion, loan-app fraud, data harvesting, and AI-era targeting.</p></article>
+      <article class="case-study-card"><strong>&#8377;719 cr</strong><span>Single case frame</span><p>Chinese-loan-app laundering figure referenced in the enforcement record.</p></article>
+      <article class="case-study-note"><strong>Verified record reading</strong><p>Facts, accused-person references, estimates, and remedies are kept beside their cited record trail.</p></article>
+      <article class="case-study-section">
         <p class="eyebrow">Case posture</p>
         <div class="case-study-list">
           <div><strong>Public record</strong><p>Court filings, regulatory records, agency actions, and open evidence.</p></div>
