@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -5,6 +6,18 @@ const SUBSTACK_FEED = process.env.SUBSTACK_FEED_URL || "https://thenitishkr.subs
 const SITE_ORIGIN = "https://thenitishkr.in";
 const targetRoot = path.resolve(process.argv[2] || "dist");
 const newsRoot = path.join(targetRoot, "news");
+
+const recordsDir = fileURLToPath(new URL("./substack-records/", import.meta.url));
+const editorial = {
+  "the-silent-citizen-price-tag-patronage": {
+    title: "BJP Rule, Campaign Cash and India’s Citizen Data Crisis",
+    description: "Nitish Kumar examines 49 data and cybersecurity incidents from 2016 to 2026 and asks how political patronage affects privacy under BJP rule.",
+    questions: [
+      ["What does the 2016–2026 chronology cover?", "The article lists 49 entries across banking, telecom, healthcare, government, advertising technology, insurance and digital infrastructure in India."],
+      ["How can readers check the chronology?", "The numbered links at the end of the article lead to the reports cited for individual entries. The political analysis is Nitish Kumar’s interpretation."]
+    ]
+  }
+};
 
 function escHtml(str) {
   return String(str || "")
@@ -57,7 +70,7 @@ function extractTag(block, tag) {
 function upgradeSubstackImageUrl(url) {
   const s = String(url || "").trim();
   if (!s) return s;
-  if (s.includes("substackcdn.com/image/fetch/")) {
+  if (s.includes("substackcdn.com/image/fetch/") && !s.includes("/fetch/$s_")) {
     return s.replace(/\/image\/fetch\/[^/]+\//, "/image/fetch/w_1456,c_limit,f_auto,q_auto:best/");
   }
   return s;
@@ -92,7 +105,7 @@ function sanitizeSubstackBody(rawHtml, title) {
     return `<img${next}>`;
   });
 
-  return html.trim();
+  return html.replace(/<(\/?)h1\b/gi, "<$1h2").trim();
 }
 
 function slugFromLink(link, title) {
@@ -197,6 +210,12 @@ function renderArticlePage({ slug, title, seoTitle, description, keywords, pubIs
     ]
   };
 
+  const questions = editorial[slug]?.questions;
+  if (questions) {
+    schema["@graph"].find(node => node["@type"] === "FAQPage").mainEntity =
+      questions.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } }));
+    schema["@graph"].find(node => node["@type"] === "NewsArticle").speakable.cssSelector = ["h1", ".dispatch-summary"];
+  }
   return `<!doctype html>
 <html lang="en-IN">
 <head>
@@ -240,6 +259,13 @@ function renderArticlePage({ slug, title, seoTitle, description, keywords, pubIs
     .substack-body img { max-width: 100%; height: auto; border-radius: 8px; margin: 18px 0; }
     .substack-body blockquote { margin: 22px 0; padding: 14px 18px; border-left: 4px solid #ce1c59; background: #f8f9fb; }
     .substack-source-box { margin-top: 36px; padding: 18px 20px; border: 1px solid #dedede; border-left: 4px solid #121821; background: #f8f9fb; border-radius: 6px; font-size: 14px; }
+    .substack-body.lead { max-width: none; overflow-wrap: anywhere; }
+    .substack-body figure { margin: 24px 0; }
+    .substack-body figcaption { color: #455265; font: 14px/1.55 system-ui,sans-serif; }
+    .substack-body a, .substack-source-box a { text-decoration: underline; text-underline-offset: 3px; }
+    .dispatch-summary { color: #334155; font-size: 19px; line-height: 1.55; }
+    .substack-source-box details { margin-bottom: 16px; }
+    .substack-source-box summary { cursor: pointer; font-weight: 700; }
   </style>
   <script type="application/ld+json">${JSON.stringify(schema)}</script>
   <script>
@@ -300,10 +326,15 @@ function renderArticlePage({ slug, title, seoTitle, description, keywords, pubIs
         <span>By <a href="/about/">Nitish Kumar (thenitishkr)</a></span>
         <time datetime="${escHtml(pubIso)}">${escHtml(pubHuman)}</time>
       </div>
-      ${!/^\s*(?:<p>\s*)?<img\b/i.test(bodyHtml) && coverImg ? `<figure style="margin:0 0 24px;"><img src="${escHtml(coverImg)}" alt="${escHtml(title)}" width="1408" height="768" fetchpriority="high" loading="eager" style="width:100%;height:auto;border-radius:10px;display:block;"></figure>` : ""}
+      ${!questions && !/^\s*(?:<p>\s*)?<img\b/i.test(bodyHtml) && coverImg ? `<figure style="margin:0 0 24px;"><img src="${escHtml(coverImg)}" alt="${escHtml(title)}" width="1408" height="768" fetchpriority="high" loading="eager" style="width:100%;height:auto;border-radius:10px;display:block;"></figure>` : ""}
+      ${questions ? `<p class="dispatch-summary">${escHtml(description)}</p>` : ""}
       <div class="substack-body lead">
         ${bodyHtml}
       </div>
+      ${questions ? `<section class="substack-source-box" aria-label="About the investigation">
+        ${questions.map(([q,a]) => `<details><summary>${escHtml(q)}</summary><p>${escHtml(a)}</p></details>`).join("")}
+        <a href="${escHtml(sourceUrl)}">Read the original on Substack</a>
+      </section>` : ""}
     </article>
   </main>
   <footer class="site-footer">
@@ -432,6 +463,14 @@ async function run() {
     }
   }
 
+  // The live version wins. Keep reviewed entries available during feed outages
+  // and after they roll out of the provider's recent-items window.
+  if (fs.existsSync(recordsDir)) {
+    for (const name of fs.readdirSync(recordsDir).filter(name => name.endsWith(".xml"))) {
+      xml += "\n" + fs.readFileSync(path.join(recordsDir, name), "utf8");
+    }
+  }
+  const seen = new Set();
   const itemMatches = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/gi)];
   let synced = 0;
   let skippedExisting = 0;
@@ -444,7 +483,8 @@ async function run() {
     if (!title || !link) continue;
 
     const slug = slugFromLink(link, title);
-    if (!slug) continue;
+    if (!slug || seen.has(slug)) continue;
+    seen.add(slug);
 
     const rawPub = extractTag(block, "pubDate");
     const dt = rawPub ? new Date(rawPub) : new Date();
@@ -455,10 +495,19 @@ async function run() {
 
     const rawDesc = stripTags(extractTag(block, "description"));
     const rawContent = extractTag(block, "content:encoded") || extractTag(block, "description");
-    const bodyHtml = sanitizeSubstackBody(rawContent, title);
+    let bodyHtml = sanitizeSubstackBody(rawContent, title);
+    if (editorial[slug]) {
+      // Use the original signed image URLs, without the Substack zoom controls.
+      bodyHtml = bodyHtml.replace(/<div class="captioned-image-container">[\s\S]*?<\/figure><\/div>/g, figure => {
+        const img = figure.match(/<img\b[^>]*>/i)?.[0];
+        const caption = figure.match(/<figcaption[^>]*>[\s\S]*?<\/figcaption>/i)?.[0] || "";
+        if (!img) return figure;
+        return "<figure>" + img.replace('loading="lazy"', figure.includes('fetchpriority="high"') ? 'loading="eager"' : 'loading="lazy"') + caption + "</figure>";
+      });
+    }
     const plainBody = stripTags(bodyHtml);
-    const description = clampText((rawDesc || plainBody || `${title} — analysis by Nitish Kumar (thenitishkr).`).replace(/["<>]/g, ""), 145);
-    const seoTitle = buildTitle(title);
+    const description = editorial[slug]?.description || clampText((rawDesc || plainBody || `${title} — analysis by Nitish Kumar (thenitishkr).`).replace(/["<>]/g, ""), 145);
+    const seoTitle = editorial[slug]?.title || buildTitle(title);
 
     const enc = upgradeSubstackImageUrl(
       block.match(/<enclosure[^>]+url=["']([^"']+)["']/i)?.[1]
