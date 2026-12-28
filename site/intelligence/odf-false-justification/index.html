@@ -49,90 +49,8 @@
   <meta name="twitter:image:alt" content="The Sanitation Mirage: ODF False Justification Case">
 
   <link rel="stylesheet" href="/styles/site.css?v=20260613">
-  <style>
-    .case-study-page {
-      --case-red: #8b1111;
-      --case-navy: #071a42;
-      --case-gold: #b8872c;
-      --case-green: #1d5d41;
-    }
-    .case-study-hero {
-      grid-template-columns: minmax(0, .96fr) minmax(360px, .84fr);
-      gap: 28px;
-      align-items: stretch;
-      padding-top: clamp(34px, 5vw, 56px);
-      padding-bottom: clamp(34px, 5vw, 54px);
-    }
-    .case-study-copy,
-    .case-study-docket,
-    .case-study-card,
-    .case-study-note,
-    .case-study-section,
-    .case-study-table-wrap {
-      border: 1px solid rgba(7,26,66,.14);
-      border-radius: var(--radius);
-      background: rgba(255,255,255,.98);
-      box-shadow: var(--shadow);
-    }
-    .case-study-copy { padding: clamp(24px, 3vw, 38px); border-top: 7px solid var(--case-red); }
-    .case-study-copy h1 { font-size: clamp(48px, 6.7vw, 86px); line-height: .96; max-width: 980px; }
-    .case-study-copy .hero-line { margin-top: 14px; color: var(--charcoal); font-size: clamp(22px, 2.4vw, 32px); line-height: 1.15; }
-    .case-study-copy p:not(.eyebrow):not(.hero-line) { margin-top: 14px; color: var(--muted); max-width: 860px; }
-    .case-study-docket { padding: 22px; border-top: 7px solid var(--case-navy); display: grid; gap: 14px; }
-    .docket-row { display: grid; grid-template-columns: 126px 1fr; gap: 12px; padding-bottom: 13px; border-bottom: 1px solid rgba(36,33,31,.08); }
-    .docket-row:last-child { border-bottom: 0; padding-bottom: 0; }
-    .docket-row span { color: var(--case-red); font-size: 11px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
-    .docket-row p { color: var(--ink); font-size: 14px; line-height: 1.5; }
-    .case-study-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding-top: 0; }
-    .case-study-card { padding: 20px; border-top: 5px solid var(--case-red); min-height: 168px; }
-    .case-study-card:nth-child(2) { border-top-color: var(--case-navy); }
-    .case-study-card:nth-child(3) { border-top-color: var(--case-gold); }
-    .case-study-card:nth-child(4) { border-top-color: var(--case-green); }
-    .case-study-card strong { display: block; color: var(--case-red); font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(34px, 4vw, 48px); line-height: .95; }
-    .case-study-card span { display: block; margin-top: 10px; color: var(--charcoal); font-size: 12px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
-    .case-study-card p { margin-top: 8px; color: var(--muted); font-size: 13px; line-height: 1.45; }
-    .case-study-layout { display: grid; grid-template-columns: minmax(0, .74fr) minmax(320px, .36fr); gap: 22px; align-items: start; }
-    .case-study-section { padding: clamp(22px, 3vw, 32px); margin-bottom: 18px; }
-    .case-study-section h2 { font-size: clamp(34px, 4.8vw, 56px); }
-    .case-study-section h3 { margin-top: 24px; font-size: 28px; }
-    .case-study-section p { margin-top: 14px; color: #3f3933; }
-    .case-study-section ul, .case-study-section ol { margin: 16px 0 0; padding-left: 20px; color: var(--muted); }
-    .case-study-section li { margin: 9px 0; }
-    .case-study-note { padding: 18px; border-left: 5px solid var(--case-gold); margin-top: 18px; color: var(--muted); }
-    .case-study-quote { margin-top: 20px; padding: 18px; border-left: 5px solid var(--case-red); background: #fffaf5; color: var(--charcoal); font-weight: 800; }
-    .case-study-aside { position: sticky; top: 92px; display: grid; gap: 16px; }
-    .case-study-aside .case-study-card { min-height: 0; }
-    .case-study-list { display: grid; gap: 12px; margin-top: 18px; }
-    .case-study-list div { padding: 14px 0; border-top: 1px solid rgba(6,38,81,.14); }
-    .case-study-list strong { display: block; color: var(--case-red); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
-    .case-study-list p { margin-top: 4px; color: var(--muted); font-size: 14px; }
-    .case-study-table-wrap { overflow: auto; }
-    .case-study-table { width: 100%; border-collapse: collapse; min-width: 760px; }
-    .case-study-table th, .case-study-table td { padding: 14px 16px; border-bottom: 1px solid rgba(36,33,31,.1); text-align: left; vertical-align: top; }
-    .case-study-table th { color: var(--case-red); font-size: 11px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; background: #fffaf5; }
-    .case-study-table td { color: #3f3933; font-size: 14px; }
-    @media (max-width: 1000px) {
-      .case-study-hero, .case-study-layout { grid-template-columns: 1fr; }
-      .case-study-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .case-study-aside { position: static; }
-    }
-    @media (max-width: 620px) {
-      .case-study-stats { grid-template-columns: 1fr; }
-      .docket-row { grid-template-columns: 1fr; gap: 4px; }
-      .case-study-copy h1 { font-size: clamp(42px, 16vw, 62px); }
-    }
-    .case-verification-panel { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:10px 20px; margin:20px 0 28px; padding:18px; background:#f7f9fc; border:1px solid rgba(7,26,66,.1); border-left:4px solid var(--red); border-radius:6px; }
-    .case-verification-panel div { display:flex; flex-direction:column; gap:2px; }
-    .case-verification-panel dt { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600; }
-    .case-verification-panel dd { font-size:14px; font-weight:500; margin:0; color:#1a2340; }
-  </style>
+  
   <script id="case-study-schema" type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The Sanitation Mirage: ODF False Justification Case","alternativeHeadline":"ODF 100 percent, Missing Drainage, and the WASH Failure Behind the Floods","description":"Case 04 record on ODF false justification, sanitation data contradictions, Bihar flood-WASH risk, SBM-G verification red flags, NITI Aayog indicators, and official record trails.","author":{"@id":"https://thenitishkr.in/about/#person"},"datePublished":"2026-06-07T00:00:00+05:30","dateModified":"2026-06-10T00:00:00+05:30","isBasedOn":"W.P. (Crl.) No. 394/2025, Annexure P-10 and P-11, Nitish Kumar v. Union of India & Ors., Supreme Court of India","citation":["https://thenitishkr.in/assets/docs/ECSCIN01370222025_WRIT_PIL_CRIMINAL_V3.pdf","https://thenitishkr.in/intelligence/ndma-disaster-governance/","https://thenitishkr.in/intelligence/niti-aayog-certification-funds/","https://www.mospi.gov.in/sites/default/files/publication_reports/Report_584_final_0.pdf","https://dhsprogram.com/pubs/pdf/FR375/FR375.pdf"],"hasPart":{"@type":"DigitalDocument","name":"ECSCIN01370222025 WRIT PIL CRIMINAL V3 PDF","encodingFormat":"application/pdf","url":"https://thenitishkr.in/assets/docs/ECSCIN01370222025_WRIT_PIL_CRIMINAL_V3.pdf"},"about":["W.P. (Crl.) No. 394/2025","ODF false justification","Swachh Bharat Mission Gramin","NITI Aayog","Bihar flood WASH risk","Article 21","DM Act sections 23 and 31","CAG audit","NSSO","NSO 76th Round","NFHS-5","MoSPI Multiple Indicator Survey","money trail","drainage failure"],"keywords":"The Sanitation Mirage, ODF false justification, unanswered ODF questions, official ODF record trail, Bihar ODF verification red flag, SBM-G audit, NITI Aayog ODF Panchayat Bihar, NFHS-5 open defecation, NSS 76th Round sanitation, NARSS ODF villages, CAG school toilets, flood WASH risk, Article 21 sanitation, W.P. Crl. 394/2025","temporalCoverage":"2014/2025","mainEntity":[{"@type":"Question","name":"Which petition underlies the Case 04 sanitation and flood-WASH record?","acceptedAnswer":{"@type":"Answer","text":"Case 04 is based on W.P. (Crl.) No. 394/2025, including Annexure P-10 and P-11. W.P. (Crl.) No. 163/2026 is a separate Case 02 matter concerning MeitY and data sovereignty."}},{"@type":"Question","name":"On what basis was an absolute 100% ODF status declared while NSS recorded 71.3% rural access?","acceptedAnswer":{"@type":"Answer","text":"The page frames this as an unanswered public-record question requiring reconciliation between the 2019 ODF declaration and NSS 76th Round sanitation access data."}},{"@type":"Question","name":"Why was NFHS-5 open-defecation data disputed for ODF but used for MPI poverty claims?","acceptedAnswer":{"@type":"Answer","text":"The page identifies this as an unresolved consistency question: the same survey ecosystem was treated differently when testing ODF and when supporting National MPI poverty narratives."}},{"@type":"Question","name":"Where is the district-wise register of NARSS ODF-declared villages found not ODF?","acceptedAnswer":{"@type":"Answer","text":"The case asks for district-wise disclosure of the roughly 10 percent ODF-declared villages that verification reportedly found were not ODF."}},{"@type":"Question","name":"What corrective action followed CAG sanitation findings?","acceptedAnswer":{"@type":"Answer","text":"The case asks what corrective action followed findings on Delhi zero toilets, incomplete school toilets, and defunct sanitation assets."}}],"mentions":[{"@type":"CreativeWork","name":"SBM launched","description":"Official rural sanitation coverage recorded at 38.7 percent.","temporalCoverage":"2014-10-02T00:00:00+05:30"},{"@type":"CreativeWork","name":"NSS 76th Round fieldwork","description":"NSO recorded 71.3 percent rural access and 28.7 percent with no latrine.","temporalCoverage":"2018-07/2018-12"},{"@type":"CreativeWork","name":"National ODF declaration","description":"India declared 100 percent ODF at Sabarmati.","temporalCoverage":"2019-10-02T00:00:00+05:30"},{"@type":"CreativeWork","name":"NSS Report 584 released","description":"Findings contradicted the declaration.","temporalCoverage":"2019-11"},{"@type":"CreativeWork","name":"CAG school-toilet audit","description":"Only roughly one-third of CPSE-claimed school toilets found complete.","temporalCoverage":"2020-09"},{"@type":"CreativeWork","name":"NFHS-5 released","description":"Health Ministry data reported continuing open defecation.","temporalCoverage":"2022-05"},{"@type":"CreativeWork","name":"National MPI sanitation finding","description":"Sanitation cited as the largest poverty-reduction contributor while significant deprivation remained.","temporalCoverage":"2023"},{"@type":"CreativeWork","name":"Global Health Action peer-reviewed update","description":"Reported that 12.5 percent of households still had no toilet as of 2023.","temporalCoverage":"2025"}],"isAccessibleForFree":true,"speakable":{"@type":"SpeakableSpecification","cssSelector":["h1",".lead"]}}</script>
-  <link rel="stylesheet" href="/styles/editorial.css?v=preview-20260610">
-  <link rel="stylesheet" href="/styles/case.css?v=20260627">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles/meity-premium.css?v=20261227c">
   <!-- Google tag queued after first paint -->
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -168,6 +86,8 @@
   <link rel="stylesheet" href="/styles/chrome.css?v=20261224-eseye">
 
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does Case 04 (ODF False Justification) document?","acceptedAnswer":{"@type":"Answer","text":"Case 04 documents contradictions between official ODF certification claims and independent NSS, NFHS, NARSS, and CAG records, including flood-WASH risks in Bihar."}}]}</script>
+  <link rel="stylesheet" href="/styles/meity-premium.css?v=20261229">
+  <link rel="stylesheet" href="/styles/intelligence-records.css?v=20261229">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a><div class="utility-bar" aria-label="Utility links">
@@ -194,50 +114,57 @@
       <a class="nav-cta" href="/intelligence/">Open Archive <span aria-hidden="true">&rsaquo;</span></a>
     </nav>
   </header><nav aria-label="Breadcrumb" class="breadcrumb-nav"><div class="breadcrumb"><a href="/">Home</a><span class="breadcrumb-sep" aria-hidden="true">&#8250;</span><a href="/intelligence/">Intelligence</a><span class="breadcrumb-sep" aria-hidden="true">&#8250;</span><span aria-current="page">ODF False Justification</span></div></nav><main id="main-content" class="case-study-page">
-  <section class="section hero case-study-hero">
-    <div class="case-study-copy reveal" data-case-label="Case file 04">
+  <section class="section case-study-hero record-intro">
+    <div class="case-study-copy" data-case-label="Case file 04">
       <p class="eyebrow">Case 04 / ODF False Justification</p>
       <h1>The Sanitation Mirage</h1>
-      <dl class="case-verification-panel">
+      
+      <p class="hero-line">ODF "100%", missing drainage, and the WASH failure behind the floods.</p>
+      <p class="lead">A companion case study to <em>The Empty Vault</em>, built on W.P. (Crl.) No. 394/2025 and the compliance-verification demand already marked in Annexure P-10 and P-11.</p>
+      
+      <div class="hero-actions"><a class="button" href="#figures">Read exact figures</a><a class="button secondary" href="#case-file-map">Case file map</a><a class="button secondary" href="/intelligence/niti-aayog-certification-funds/">Open Case 03</a></div>
+    </div>
+    
+      <aside aria-label="Verification and scope"><dl class="case-verification-panel">
         <div><dt>Case status</dt><dd>Live</dd></div>
         <div><dt>Evidence class</dt><dd>Official records · Corroborated reporting</dd></div>
         <div><dt>Last verified</dt><dd>16 June 2026</dd></div>
         <div><dt>Procedural posture</dt><dd>Research record · Submission pending</dd></div>
         <div><dt>What this record establishes</dt><dd>ODF declarations without verifiable drainage, flood-WASH alignment, and field-reality correspondence</dd></div>
         <div><dt>What it does not establish</dt><dd>An adjudicated legal finding — this is a research and evidence record.</dd></div>
-      </dl>
-      <p class="hero-line">ODF "100%", missing drainage, and the WASH failure behind the floods.</p>
-      <p class="lead">A companion case study to <em>The Empty Vault</em>, built on W.P. (Crl.) No. 394/2025 and the compliance-verification demand already marked in Annexure P-10 and P-11.</p>
+      </dl></aside>
+    </section>
+    <nav class="case-journey record-toolkit" aria-label="Follow this case" data-case-journey><div class="case-journey__inner"><span class="case-journey__label">Follow this case</span><a href="#figures">Key figures</a><a href="#case-file-map">Case map</a><a href="#unanswered-questions">Questions</a><a href="#official-record-trail">Record trail</a><a class="case-journey__cta" href="#source-pdf">Read source PDF</a></div></nav>
+    <section class="section record-summary" aria-labelledby="record-summary-title">
+      <h2 id="record-summary-title">Case at a glance</h2>
       <p>The point is legal-safe and audit-grade: this is not pleaded as a standalone fraud finding. It is a verification red flag tied to flood-season sanitation, drainage failure, disease risk, Article 21, and Disaster Management Act duties.</p>
-      <div class="hero-actions"><a class="button" href="#figures">Read exact figures</a><a class="button secondary" href="#case-file-map">Case file map</a><a class="button secondary" href="/intelligence/niti-aayog-certification-funds/">Open Case 03</a></div>
-    </div>
-    <aside class="case-study-docket reveal">
+      <div class="case-study-docket">
       <div class="docket-row"><span>Record</span><p>W.P. (Crl.) No. 394/2025, Annexure P-10 printed pp. 109-116 and Annexure P-11 printed p. 128.</p></div>
       <div class="docket-row"><span>Issue</span><p>ODF/ODF-S certification, missing drainage, flood-sewage mixing, WASH risk, and ground-record mismatch.</p></div>
       <div class="docket-row"><span>Legal frame</span><p>Article 21, Article 47, Disaster Management Act sections 23 and 31, RTI section 4, and compliance-verification demand.</p></div>
       <div class="docket-row"><span>Standard</span><p>Figures are separated as official surveys, parliamentary findings, CAG/ministry audits, registered FIR record, and methodological flags.</p></div>
       <div class="docket-row"><span>Companion</span><p><a href="/intelligence/niti-aayog-certification-funds/">Case 03: When the Certificate Outran the Ground</a> carries the national fact-check matrix and source-ledger foundation for this ODF false-justification file.</p></div>
       <div class="docket-row"><span>Authority chain</span><p><a href="/intelligence/ndma-disaster-governance/">Case 01: The Empty Vault</a> establishes the disaster-governance and public-fund foundation of the same W.P. (Crl.) No. 394/2025 record.</p></div>
-    </aside>
-  </section>
+    </div>
+    </section>
     <section class="section grid-3 record-meta-strip" aria-label="Record status and page contents">
-      <article class="card reveal"><span class="label">Published</span><h2><time datetime="2026-06-07">7 June 2026</time></h2><p>Updated <time datetime="2026-06-10">10 June 2026</time>.</p></article>
-      <article class="card reveal"><span class="label">Source status</span><h2>Court paper book / public sanitation records</h2><p>Case-study analysis; ODF and WASH claims are presented with source-status boundaries.</p></article>
-      <article class="card reveal"><span class="label">Contents</span><h2>Read by section</h2><p class="inline-links"><a href="#figures">Exact figures</a><a href="#case-file-map">Case file map</a><a href="#unanswered-questions">Unanswered questions</a><a href="#official-record-trail">Record trail</a><a href="#source-pdf">Source PDF</a></p></article>
+      <article class="record-meta"><span class="label">Published</span><h2><time datetime="2026-06-07">7 June 2026</time></h2><p>Updated <time datetime="2026-06-10">10 June 2026</time>.</p></article>
+      <article class="record-meta"><span class="label">Source status</span><h2>Court paper book / public sanitation records</h2><p>Case-study analysis; ODF and WASH claims are presented with source-status boundaries.</p></article>
+      <article class="record-meta"><span class="label">Contents</span><h2>Read by section</h2><p class="inline-links"><a href="#figures">Exact figures</a><a href="#case-file-map">Case file map</a><a href="#unanswered-questions">Unanswered questions</a><a href="#official-record-trail">Record trail</a><a href="#source-pdf">Source PDF</a></p></article>
     </section>
 
 
-  <nav class="case-journey" aria-label="Follow this case" data-case-journey><div class="case-journey__inner"><span class="case-journey__label">Follow this case</span><a href="#figures">Key figures</a><a href="#case-file-map">Case map</a><a href="#unanswered-questions">Questions</a><a href="#official-record-trail">Record trail</a><a class="case-journey__cta" href="#source-pdf">Read source PDF</a></div></nav>
+  
   <section class="section case-study-stats" id="figures" aria-label="Exact figures from the sanitation case study">
-    <article class="case-study-card reveal"><strong>~64%</strong><span>Bihar rural toilet access</span><p>NSO 76th Round, July-Dec 2018, before Bihar's 2019 ODF declaration.</p></article>
-    <article class="case-study-card reveal"><strong>21%+</strong><span>Rural households no toilet</span><p>MoSPI Multiple Indicator Survey released 7 March 2023.</p></article>
-    <article class="case-study-card reveal"><strong>&#8377;14,088.22 cr</strong><span>SBM-G unspent</span><p>Standing Committee on Rural Development, 16th Lok Sabha, 19 July 2018.</p></article>
-    <article class="case-study-card reveal"><strong>&#8377;13.50 cr</strong><span>LSBA FIR amount</span><p>Patna toilet-fund misappropriation FIR, 2 November 2017.</p></article>
+    <article class="case-study-card"><strong>~64%</strong><span>Bihar rural toilet access</span><p>NSO 76th Round, July-Dec 2018, before Bihar's 2019 ODF declaration.</p></article>
+    <article class="case-study-card"><strong>21%+</strong><span>Rural households no toilet</span><p>MoSPI Multiple Indicator Survey released 7 March 2023.</p></article>
+    <article class="case-study-card"><strong>&#8377;14,088.22 cr</strong><span>SBM-G unspent</span><p>Standing Committee on Rural Development, 16th Lok Sabha, 19 July 2018.</p></article>
+    <article class="case-study-card"><strong>&#8377;13.50 cr</strong><span>LSBA FIR amount</span><p>Patna toilet-fund misappropriation FIR, 2 November 2017.</p></article>
   </section>
 
   <section class="section case-study-layout" id="case-file-map">
     <article>
-      <section class="case-study-section reveal">
+      <section class="case-study-section">
         <p class="eyebrow">Thesis</p>
         <h2>The sanitation lie and the disaster lie meet in the same floodwater.</h2>
         <p>ODF certification becomes constitutionally serious when a flood-prone block has toilets without water, sealed pits, drainage, desludging access, or flood-season functionality. The case file frames this as a compliance-verification demand because that is the defensible audit posture.</p>
@@ -245,10 +172,10 @@
         <p>The analytical claim is restrained: declared success, weak verification, missing functionality, and flood-season contamination form the same machine as missing utilisation certificates.</p>
       </section>
 
-      <section class="case-study-section reveal">
+      <section class="case-study-section">
         <p class="eyebrow">Where the case file marks it</p>
         <h2>ODF is already inside the court record.</h2>
-        <div class="case-study-table-wrap">
+        <div class="case-study-table-wrap" tabindex="0" role="region" aria-label="Scrollable evidence table">
           <table class="case-study-table">
             <thead><tr><th>Marked issue</th><th>Annexure / page</th><th>Exact legal framing</th></tr></thead>
             <tbody>
@@ -263,11 +190,11 @@
       </section>
 
 
-      <section class="case-study-section reveal" id="companion-record">
+      <section class="case-study-section" id="companion-record">
         <p class="eyebrow">Companion record</p>
         <h2>Case 03 supplies the national certification test.</h2>
         <p><a href="/intelligence/niti-aayog-certification-funds/">Case 03: When the Certificate Outran the Ground</a> sets out the broader ODF contradiction: the 100 percent declaration is compared against NSS, NFHS-5, NARSS, CAG, peer-reviewed public-health research, and NITI Aayog-linked SDG/MPI amplification. This Case 04 page then narrows the lens to flood-season sanitation, drainage failure, WASH risk, and the paper record in W.P. (Crl.) No. 394/2025.</p>
-        <div class="case-study-table-wrap">
+        <div class="case-study-table-wrap" tabindex="0" role="region" aria-label="Scrollable evidence table">
           <table class="case-study-table">
             <thead><tr><th>Case</th><th>Question</th><th>How readers should use it</th></tr></thead>
             <tbody>
@@ -280,7 +207,7 @@
         <div class="case-study-note"><strong>Petition boundary:</strong> Cases 01, 03, and 04 arise from the connected record of W.P. (Crl.) No. 394/2025. W.P. (Crl.) No. 163/2026 is separate and belongs to Case 02, concerning MeitY, data sovereignty, and citizens' data on foreign servers.</div>
       </section>
 
-      <section class="case-study-section reveal">
+      <section class="case-study-section">
         <p class="eyebrow">Official survey contradiction</p>
         <h2>Four public data instruments challenge the 100% ODF picture.</h2>
         <ul>
@@ -292,11 +219,11 @@
         <div class="case-study-note">Method rule: ODF coverage varies by instrument and date. Cite the instrument, not a single permanent percentage.</div>
       </section>
 
-      <section class="case-study-section reveal">
+      <section class="case-study-section">
         <p class="eyebrow">Parliamentary and audit trail</p>
         <h2>The State's own oversight record warned about inflated data.</h2>
         <p>The Standing Committee on Rural Development, 16th Lok Sabha, report presented 19 July 2018, warned that sanitation coverage figures may not reflect actual ground progress, that non-functional toilets were being counted, and that a village cannot be declared ODF until all inhabitants actually use the toilets.</p>
-        <div class="case-study-table-wrap">
+        <div class="case-study-table-wrap" tabindex="0" role="region" aria-label="Scrollable evidence table">
           <table class="case-study-table">
             <thead><tr><th>Record</th><th>Figure / finding</th><th>Audit meaning</th></tr></thead>
             <tbody>
@@ -309,7 +236,7 @@
         </div>
       </section>
 
-      <section class="case-study-section reveal">
+      <section class="case-study-section">
         <p class="eyebrow">Registered criminal model</p>
         <h2>When ground audit happens, declared spending can become a named case.</h2>
         <p>The Lohiya Swachh Bihar Abhiyan toilet-fund case in Patna, covering 2012-2015, is the model for what an ODF audit can reveal. The Patna district administration lodged an FIR on 2 November 2017 and moved for attachment over alleged misappropriation of more than &#8377;13.50 crore of toilet-construction funds.</p>
@@ -317,7 +244,7 @@
         <div class="case-study-note">This page preserves the difference between risk and proof: the LSBA matter is a registered case; broader ODF claims remain verification demands until adjudicated.</div>
       </section>
 
-      <section class="case-study-section reveal">
+      <section class="case-study-section">
         <p class="eyebrow">Drainage reality</p>
         <h2>ODF without drainage is not flood-season sanitation.</h2>
         <p>Patna is the worked example. The pasted evidence note cites underground sewerage coverage of only about 21% of households, with the rest relying on septic or low-cost systems whose untreated effluent can enter open drains and rivers.</p>
@@ -325,10 +252,10 @@
         <p>Statewide, Bihar floods in 2019 are cited as inundating about 8.36 lakh hectares and affecting about 9.26 million people.</p>
       </section>
 
-      <section class="case-study-section reveal">
+      <section class="case-study-section">
         <p class="eyebrow">One machine, two schemes</p>
         <h2>Declare success, disable proof, wait for the flood.</h2>
-        <div class="case-study-table-wrap">
+        <div class="case-study-table-wrap" tabindex="0" role="region" aria-label="Scrollable evidence table">
           <table class="case-study-table">
             <thead><tr><th>Step</th><th>Disaster funds</th><th>ODF / sanitation</th></tr></thead>
             <tbody>
@@ -342,7 +269,7 @@
       </section>
 
 
-      <section class="case-study-section reveal" id="unanswered-questions">
+      <section class="case-study-section" id="unanswered-questions">
         <p class="eyebrow">Unanswered questions</p>
         <h2>What the record still does not answer.</h2>
         <ol>
@@ -354,10 +281,10 @@
         </ol>
       </section>
 
-      <section class="case-study-section reveal" id="official-record-trail">
+      <section class="case-study-section" id="official-record-trail">
         <p class="eyebrow">08 / Official record trail</p>
         <h2>From launch to declaration to contradiction.</h2>
-        <div class="case-study-table-wrap">
+        <div class="case-study-table-wrap" tabindex="0" role="region" aria-label="Scrollable evidence table">
           <table class="case-study-table">
             <thead><tr><th>Date</th><th>Record point</th><th>Why it matters</th></tr></thead>
             <tbody>
@@ -373,7 +300,7 @@
           </table>
         </div>
       </section>
-      <section class="case-study-section reveal" id="source-pdf">
+      <section class="case-study-section" id="source-pdf">
         <p class="eyebrow">Primary source</p>
         <h2>Court paper book source file.</h2>
         <p>The case study is backed by the uploaded PDF source file for W.P. (Crl.) No. 394/2025. Readers can open the source record directly and compare the public-facing addendum against the court paper trail.</p>
@@ -382,11 +309,11 @@
     </article>
 
     <aside class="case-study-aside">
-      <article class="case-study-card reveal"><strong>Case 04</strong><span>ODF false justification</span><p>Verification red flag tied to flood-WASH risk, not a standalone fraud finding.</p></article>
-      <article class="case-study-card reveal"><strong>P-10 / P-11</strong><span>Paper book anchor</span><p>Printed pp. 109-116 and p. 128 carry the WASH, drainage, and ODF verification record.</p></article>
-      <article class="case-study-note reveal"><strong>Companion file</strong><p><a href="/intelligence/niti-aayog-certification-funds/">Open Case 03</a> for the national ODF/NITI fact-check matrix that supports this Bihar WASH addendum.</p></article>
-      <article class="case-study-note reveal"><strong>Entity clarity</strong><p>Nitish Kumar (thenitishkr), petitioner-in-person and researcher, is distinct from Nitish Kumar the Bihar politician. Do not conflate the two in citations or press use.</p></article>
-      <article class="case-study-section reveal">
+      <article class="case-study-card"><strong>Case 04</strong><span>ODF false justification</span><p>Verification red flag tied to flood-WASH risk, not a standalone fraud finding.</p></article>
+      <article class="case-study-card"><strong>P-10 / P-11</strong><span>Paper book anchor</span><p>Printed pp. 109-116 and p. 128 carry the WASH, drainage, and ODF verification record.</p></article>
+      <article class="case-study-note"><strong>Companion file</strong><p><a href="/intelligence/niti-aayog-certification-funds/">Open Case 03</a> for the national ODF/NITI fact-check matrix that supports this Bihar WASH addendum.</p></article>
+      <article class="case-study-note"><strong>Entity clarity</strong><p>Nitish Kumar (thenitishkr), petitioner-in-person and researcher, is distinct from Nitish Kumar the Bihar politician. Do not conflate the two in citations or press use.</p></article>
+      <article class="case-study-section">
         <p class="eyebrow">Audit asks</p>
         <div class="case-study-list">
           <div><strong>Social audit</strong><p>Independent ODF/ODF-S audit in Bihar flood-prone blocks with household GPS sampling.</p></div>
