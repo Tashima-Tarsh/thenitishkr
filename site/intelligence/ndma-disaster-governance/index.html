@@ -49,98 +49,12 @@
   <meta name="twitter:image:alt" content="NDMA Disaster Funds: SDRF and NDRF Records">
 
   <link rel="stylesheet" href="/styles/site.css?v=20260613">
-  <style>
-    .case-study-page {
-      --case-red: #8b1111;
-      --case-navy: #071a42;
-      --case-gold: #b8872c;
-      --case-green: #1d5d41;
-    }
-    .case-study-hero {
-      grid-template-columns: minmax(0, .96fr) minmax(360px, .84fr);
-      gap: 28px;
-      align-items: stretch;
-      padding-top: clamp(34px, 5vw, 56px);
-      padding-bottom: clamp(34px, 5vw, 54px);
-    }
-    .case-study-copy,
-    .case-study-docket,
-    .case-study-card,
-    .case-study-note,
-    .case-study-section,
-    .case-study-table-wrap {
-      border: 1px solid rgba(7,26,66,.14);
-      border-radius: var(--radius);
-      background: rgba(255,255,255,.98);
-      box-shadow: var(--shadow);
-    }
-    .case-study-copy { padding: clamp(24px, 3vw, 38px); border-top: 7px solid var(--case-red); }
-    .case-study-copy h1 { font-size: clamp(48px, 6.7vw, 86px); line-height: .96; max-width: 980px; }
-    .case-study-copy .hero-line { margin-top: 14px; color: var(--charcoal); font-size: clamp(22px, 2.4vw, 32px); line-height: 1.15; }
-    .case-study-copy p:not(.eyebrow):not(.hero-line) { margin-top: 14px; color: var(--muted); max-width: 860px; }
-    .case-study-docket { padding: 22px; border-top: 7px solid var(--case-navy); display: grid; gap: 14px; }
-    .docket-row { display: grid; grid-template-columns: 126px 1fr; gap: 12px; padding-bottom: 13px; border-bottom: 1px solid rgba(36,33,31,.08); }
-    .docket-row:last-child { border-bottom: 0; padding-bottom: 0; }
-    .docket-row span { color: var(--case-red); font-size: 11px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
-    .docket-row p { color: var(--ink); font-size: 14px; line-height: 1.5; }
-    .case-study-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding-top: 0; }
-    .case-study-card { padding: 20px; border-top: 5px solid var(--case-red); min-height: 168px; }
-    .case-study-card:nth-child(2) { border-top-color: var(--case-navy); }
-    .case-study-card:nth-child(3) { border-top-color: var(--case-gold); }
-    .case-study-card:nth-child(4) { border-top-color: var(--case-green); }
-    .case-study-card strong { display: block; color: var(--case-red); font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(34px, 4vw, 48px); line-height: .95; }
-    .case-study-card span { display: block; margin-top: 10px; color: var(--charcoal); font-size: 12px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
-    .case-study-card p { margin-top: 8px; color: var(--muted); font-size: 13px; line-height: 1.45; }
-    .case-study-layout { display: grid; grid-template-columns: minmax(0, .74fr) minmax(320px, .36fr); gap: 22px; align-items: start; }
-    .case-study-section { padding: clamp(22px, 3vw, 32px); margin-bottom: 18px; }
-    .case-study-section h2 { font-size: clamp(34px, 4.8vw, 56px); }
-    .case-study-section h3 { margin-top: 24px; font-size: 28px; }
-    .case-study-section p { margin-top: 14px; color: #3f3933; }
-    .case-study-section ul, .case-study-section ol { margin: 16px 0 0; padding-left: 20px; color: var(--muted); }
-    .case-study-section li { margin: 9px 0; }
-    .case-study-note { padding: 18px; border-left: 5px solid var(--case-gold); margin-top: 18px; color: var(--muted); }
-    .case-study-quote { margin-top: 20px; padding: 18px; border-left: 5px solid var(--case-red); background: #fffaf5; color: var(--charcoal); font-weight: 800; }
-    .case-study-aside { position: sticky; top: 92px; display: grid; gap: 16px; }
-    .case-study-aside .case-study-card { min-height: 0; }
-    .case-study-list { display: grid; gap: 12px; margin-top: 18px; }
-    .case-study-list div { padding: 14px 0; border-top: 1px solid rgba(6,38,81,.14); }
-    .case-study-list strong { display: block; color: var(--case-red); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
-    .case-study-list p { margin-top: 4px; color: var(--muted); font-size: 14px; }
-    .case-study-table-wrap { overflow: auto; }
-    .case-study-table { width: 100%; border-collapse: collapse; min-width: 760px; }
-    .case-study-table th, .case-study-table td { padding: 14px 16px; border-bottom: 1px solid rgba(36,33,31,.1); text-align: left; vertical-align: top; }
-    .case-study-table th { color: var(--case-red); font-size: 11px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; background: #fffaf5; }
-    .case-study-table td { color: #3f3933; font-size: 14px; }
-    @media (max-width: 1000px) {
-      .case-study-hero, .case-study-layout { grid-template-columns: 1fr; }
-      .case-study-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .case-study-aside { position: static; }
-    }
-    @media (max-width: 620px) {
-      .case-study-stats { grid-template-columns: 1fr; }
-      .docket-row { grid-template-columns: 1fr; gap: 4px; }
-      .case-study-copy h1 { font-size: clamp(42px, 16vw, 62px); }
-    }
-    .case-verification-panel { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:10px 20px; margin:20px 0 28px; padding:18px; background:#f7f9fc; border:1px solid rgba(7,26,66,.1); border-left:4px solid var(--red); border-radius:6px; }
-    .case-verification-panel div { display:flex; flex-direction:column; gap:2px; }
-    .case-verification-panel dt { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600; }
-    .case-verification-panel dd { font-size:14px; font-weight:500; margin:0; color:#1a2340; }
-  </style>
+  
   <script id="case-study-schema" type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The Empty Vault: NDMA Disaster-Fund Accountability Case","alternativeHeadline":"A Forensic Case Study of Disaster-Fund Governance Failure in India, 2015-2025","description":"Case 01 public-interest record on NDMA disaster governance, W.P. (Crl.) No. 394/2025, SDRF/NDRF fund accountability, missing utilisation certificates, CAG trails, and Article 12 responsibility.","author":{"@id":"https://thenitishkr.in/about/#person"},"datePublished":"2026-06-07T00:00:00+05:30","dateModified":"2026-06-10T00:00:00+05:30","isBasedOn":"W.P. (Crl.) No. 394/2025, Nitish Kumar v. Union of India & Ors., Supreme Court of India","citation":["https://thenitishkr.in/assets/docs/ECSCIN01370222025_WRIT_PIL_CRIMINAL_V3.pdf","https://www.indiacode.nic.in/handle/123456789/2045","https://ndma.gov.in/","https://www.pib.gov.in/PressReleasePage.aspx?PRID=2226438&reg=48&lang=2","https://ndmindia.mha.gov.in/ndmi/images/The%20Disaster%20Management%20Act,%202005.pdf","https://newsonair.gov.in/punjab-flood-situation-stabilises-219-relief-camps-closed/","https://www.aninews.in/news/national/general-news/bihar-govt-failed-to-submit-utilisation-certificates-of-projects-worth-over-rs-70000-crore-cag20250725145211/","https://www.business-standard.com/economy/news/cag-flags-rs-12754-crore-misclassification-rs-54282-crore-pending-ucs-fy25-126040201116_1.html","https://ohrh.law.ox.ac.uk/the-disaster-management-amendment-act-2025-a-critique-from-a-human-rights-based-approach/"],"hasPart":{"@type":"DigitalDocument","name":"ECSCIN01370222025 WRIT PIL CRIMINAL V3 PDF","encodingFormat":"application/pdf","url":"https://thenitishkr.in/assets/docs/ECSCIN01370222025_WRIT_PIL_CRIMINAL_V3.pdf"},"about":["NDMA","Disaster Management Act 2005","Disaster Management Amendment Act 2025","SDRF","NDRF","CAG audit","Article 12","Article 21","public finance accountability","money trail","online and offline audit trail","utilisation certificates"],"keywords":"The Empty Vault, NDMA disaster governance, W.P. Crl. 394/2025, disaster fund scam audit, SDRF NDRF money trail, CAG utilisation certificates, Article 12 accountability, public finance accountability India","isAccessibleForFree":true,"speakable":{"@type":"SpeakableSpecification","cssSelector":["h1",".lead"]}}</script>
-  <link rel="stylesheet" href="/styles/editorial.css?v=preview-20260610">
   <style id="mandacrime-archive-style">
     body:has(.mandacrime-archive) {
       background: #fff !important;
       color: #050505 !important;
-    }
-  
-    body:has(.mandacrime-archive) .breadcrumb-nav,
-    body:has(.mandacrime-archive) .read-next-nav,
-    body:has(.mandacrime-archive) .share-follow {
-      background: #fff !important;
-      color: #050505 !important;
-      border-color: #111 !important;
-      box-shadow: none !important;
     }
   
     .mandacrime-archive {
@@ -155,12 +69,7 @@
       font: 16px/1.6 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
   
-    .mandacrime-archive *,
-    .mandacrime-archive a {
-      color: #050505 !important;
-      text-shadow: none !important;
-      box-sizing: border-box;
-    }
+    .mandacrime-archive * { box-sizing: border-box; min-width: 0; }
   
     .mandacrime-archive a {
       text-decoration: none;
@@ -175,10 +84,10 @@
     .mandacrime-archive section {
       padding: 56px 0;
       background: #fff !important;
-      border-bottom: 1px solid #111;
+      border-bottom: 1px solid #d4dbe3;
     }
   
-    .mandacrime-archive .hero {
+    .mandacrime-archive .disaster-intro {
       display: block !important;
       grid-template-columns: none !important;
       width: 100% !important;
@@ -194,7 +103,7 @@
       display: inline-flex;
       width: fit-content;
       max-width: 100%;
-      border: 1px solid #111;
+      border: 1px solid #d4dbe3;
       border-radius: 4px;
       background: #fff !important;
       padding: 0.3rem 0.55rem;
@@ -258,7 +167,7 @@
     .mandacrime-archive input,
     .mandacrime-archive select {
       min-height: 44px;
-      border: 1px solid #111 !important;
+      border: 1px solid #d4dbe3 !important;
       border-radius: 6px !important;
       background: #fff !important;
       color: #050505 !important;
@@ -292,7 +201,7 @@
     .mandacrime-archive .redact-list div,
     .mandacrime-archive .table-wrap {
       background: #fff !important;
-      border: 1px solid #111 !important;
+      border: 1px solid #d4dbe3 !important;
       border-radius: 8px !important;
       box-shadow: none !important;
     }
@@ -378,7 +287,7 @@
       text-align: left;
       vertical-align: top;
       padding: 14px;
-      border: 1px solid #111 !important;
+      border: 1px solid #d4dbe3 !important;
       background: #fff !important;
     }
   
@@ -396,7 +305,7 @@
     }
   
     .mandacrime-archive .year {
-      border: 1px solid #111;
+      border: 1px solid #d4dbe3;
       border-radius: 6px;
       padding: 0.45rem 0.65rem;
       font-family: Georgia, "Times New Roman", serif;
@@ -432,7 +341,7 @@
       white-space: pre-wrap;
       max-height: 540px;
       overflow: auto;
-      border-top: 1px solid #111;
+      border-top: 1px solid #d4dbe3;
       padding: 18px;
       font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       background: #fff !important;
@@ -447,7 +356,7 @@
       display: grid;
       gap: 14px;
       background: #fff !important;
-      border: 1px solid #111 !important;
+      border: 1px solid #d4dbe3 !important;
       border-radius: 8px !important;
       padding: 18px;
     }
@@ -521,10 +430,6 @@
     }
   </style>
   <script id="faq-schema" type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","@id":"https://thenitishkr.in/intelligence/ndma-disaster-governance/#faq","mainEntity":[{"@type":"Question","name":"What is W.P.(Crl.) No. 394/2025?","acceptedAnswer":{"@type":"Answer","text":"W.P.(Crl.) No. 394/2025 is a Supreme Court petition concerning disaster governance accountability, specifically the roles of the NDMA and NITI Aayog in public disaster fund management and governance failures."}},{"@type":"Question","name":"What does the NDMA case file document?","acceptedAnswer":{"@type":"Answer","text":"The NDMA Disaster-Fund Accountability case documents public-interest research into the gap between reported disaster fund allocation and on-ground disaster response outcomes, using public records and DISHA Intelligence Architecture analysis."}},{"@type":"Question","name":"Who filed the NDMA accountability petition?","acceptedAnswer":{"@type":"Answer","text":"Nitish Kumar (thenitishkr), independent researcher and inventor of DISHA Intelligence Architecture, is the petitioner-in-person in the Supreme Court petition concerning NDMA and disaster governance accountability."}}]}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles/case-premium-shared.css?v=20260903">
   <!-- Google tag queued after first paint -->
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -558,7 +463,7 @@
   </script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://thenitishkr.in/"},{"@type":"ListItem","position":2,"name":"Intelligence Archive","item":"https://thenitishkr.in/intelligence/"},{"@type":"ListItem","position":3,"name":"The Empty Vault","item":"https://thenitishkr.in/intelligence/ndma-disaster-governance/"}]}</script>
   <link rel="stylesheet" href="/styles/chrome.css?v=20261224-eseye">
-  <link rel="stylesheet" href="/styles/meity-premium.css?v=20261227c">
+  <link rel="stylesheet" href="/styles/intelligence-records.css?v=20261229">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a><div class="utility-bar" aria-label="Utility links">
@@ -585,9 +490,9 @@
       <a class="nav-cta" href="/intelligence/">Open Archive <span aria-hidden="true">&rsaquo;</span></a>
     </nav>
   </header><nav aria-label="Breadcrumb" class="breadcrumb-nav"><div class="breadcrumb"><a href="/">Home</a><span class="breadcrumb-sep" aria-hidden="true">&#8250;</span><a href="/intelligence/">Intelligence</a><span class="breadcrumb-sep" aria-hidden="true">&#8250;</span><span aria-current="page">NDMA Disaster Governance</span></div></nav><main id="main-content" class="mandacrime-archive">
-<section class="hero">
+<section class="disaster-intro">
   <div class="archive-container">
-    <span class="eyebrow">Case 01 ”¢ Disaster Governance ”¢ Public Record</span>
+    <span class="eyebrow">Case 01 · Disaster Governance · Public Record</span>
     <h1>The Empty Vault</h1>
     <p class="lede">NDMA disaster-fund accountability record examining pleaded fund trails, utilisation certificates, statutory duties, disaster chronology, and reliefs in W.P.(Crl.) No. 394/2025.</p>
     <div class="ctas" aria-label="Case actions">
@@ -606,7 +511,7 @@
   </div>
 </section>
 
-<nav class="ndma-journey" aria-label="Follow this case" data-case-journey><div><span>Follow this case</span><a href="#question">Core question</a><a href="#states">State evidence</a><a href="#ledger">Evidence ledger</a><a href="#timeline">Timeline</a><a href="#law">Legal framework</a><a href="#prayers">Reliefs</a><a class="ndma-journey-cta" href="#source">Read source extracts</a></div></nav>
+<nav class="ndma-journey record-toolkit" aria-label="Follow this case" data-case-journey><div><span>Follow this case</span><a href="#question">Core question</a><a href="#states">State evidence</a><a href="#ledger">Evidence ledger</a><a href="#timeline">Timeline</a><a href="#law">Legal framework</a><a href="#prayers">Reliefs</a><a class="ndma-journey-cta" href="#source">Read source extracts</a></div></nav>
 <section id="question">
  <div class="archive-container">
   <div class="panel">
@@ -622,8 +527,8 @@
     <div><h2>State-by-state evidence</h2><p class="sub">Filter the public evidence archive by state or risk category. Each card maps the pleaded record to audit findings, legal hooks, impact, relief, and source references.</p></div>
   </div>
   <div class="filters">
-    <input id="stateSearch" placeholder="Search state, legal hook, audit issue…">
-    <select id="stateFilter"><option value="">All categories</option></select>
+    <input id="stateSearch" aria-label="Search state evidence" placeholder="Search state, legal hook, audit issue…">
+    <select id="stateFilter" aria-label="Filter evidence by category"><option value="">All categories</option></select>
   </div>
   <div id="stateGrid" class="grid"></div>
  </div>
