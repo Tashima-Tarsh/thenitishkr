@@ -48,56 +48,8 @@
   <link rel="me" href="https://www.wikidata.org/wiki/Q140001166">
   <link rel="me" href="https://www.amazon.com/author/nikukr">
   <link rel="stylesheet" href="/styles/site.css?v=20260613">
-  <style>
-    .case-study-page { --case-red:#8b1111; --case-navy:#071a42; --case-gold:#b8872c; --case-green:#1d5d41; }
-    .case-study-hero { grid-template-columns:minmax(0,.96fr) minmax(340px,.64fr); gap:24px; align-items:stretch; padding-top:clamp(34px,5vw,56px); padding-bottom:clamp(32px,5vw,52px); }
-    .case-study-copy,.case-study-docket,.case-study-card,.case-study-note,.case-study-section,.case-study-table-wrap { border:1px solid rgba(7,26,66,.14); border-radius:var(--radius); background:rgba(255,255,255,.98); box-shadow:var(--shadow); }
-    .case-study-copy { padding:clamp(24px,3vw,38px); border-top:7px solid var(--case-red); }
-    .case-study-copy h1 { font-size:clamp(44px,6vw,76px); line-height:.98; max-width:980px; }
-    .case-study-copy .hero-line { margin-top:14px; color:var(--charcoal); font-size:clamp(21px,2.3vw,30px); line-height:1.18; }
-    .case-study-copy p:not(.eyebrow):not(.hero-line) { margin-top:14px; color:var(--muted); max-width:920px; }
-    .case-study-docket { padding:22px; border-top:7px solid var(--case-navy); display:grid; gap:14px; }
-    .docket-row { display:grid; grid-template-columns:116px 1fr; gap:12px; padding-bottom:13px; border-bottom:1px solid rgba(36,33,31,.08); }
-    .docket-row:last-child { border-bottom:0; padding-bottom:0; }
-    .docket-row span { color:var(--case-red); font-size:11px; font-weight:900; letter-spacing:.12em; text-transform:uppercase; }
-    .docket-row p { color:var(--ink); font-size:14px; line-height:1.5; }
-    .case-study-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; padding-top:0; }
-    .case-study-card { padding:20px; border-top:5px solid var(--case-red); min-height:156px; }
-    .case-study-card:nth-child(2) { border-top-color:var(--case-navy); }
-    .case-study-card:nth-child(3) { border-top-color:var(--case-gold); }
-    .case-study-card:nth-child(4) { border-top-color:var(--case-green); }
-    .case-study-card strong { display:block; color:var(--case-red); font-family:"Cormorant Garamond",Georgia,serif; font-size:clamp(32px,4vw,46px); line-height:.98; }
-    .case-study-card span { display:block; margin-top:10px; color:var(--charcoal); font-size:12px; font-weight:900; letter-spacing:.08em; text-transform:uppercase; }
-    .case-study-card p { margin-top:8px; color:var(--muted); font-size:13px; line-height:1.45; }
-    .case-study-layout { display:grid; grid-template-columns:minmax(0,.72fr) minmax(300px,.34fr); gap:22px; align-items:start; }
-    .case-study-section { padding:clamp(22px,3vw,32px); margin-bottom:18px; }
-    .case-study-section h2 { font-size:clamp(32px,4.4vw,52px); }
-    .case-study-section h3 { margin-top:22px; font-size:26px; }
-    .case-study-section p { margin-top:14px; color:#3f3933; }
-    .case-study-section ul,.case-study-section ol { margin:16px 0 0; padding-left:20px; color:var(--muted); }
-    .case-study-section li { margin:9px 0; }
-    .case-study-note { padding:18px; border-left:5px solid var(--case-gold); margin-top:18px; color:var(--muted); }
-    .case-study-quote { margin-top:20px; padding:18px; border-left:5px solid var(--case-red); background:#fffaf5; color:var(--charcoal); font-weight:800; }
-    .case-study-aside { position:sticky; top:92px; display:grid; gap:16px; }
-    .case-study-table-wrap { overflow:auto; }
-    .case-study-table { width:100%; border-collapse:collapse; min-width:720px; }
-    .case-study-table th,.case-study-table td { padding:14px 16px; border-bottom:1px solid rgba(36,33,31,.1); text-align:left; vertical-align:top; }
-    .case-study-table th { color:var(--case-red); font-size:11px; font-weight:900; letter-spacing:.1em; text-transform:uppercase; background:#fffaf5; }
-    .case-study-table td { color:#3f3933; font-size:14px; }
-    @media (max-width:1000px) { .case-study-hero,.case-study-layout { grid-template-columns:1fr; } .case-study-stats { grid-template-columns:repeat(2,minmax(0,1fr)); } .case-study-aside { position:static; } }
-    @media (max-width:620px) { .case-study-stats { grid-template-columns:1fr; } .docket-row { grid-template-columns:1fr; gap:4px; } .case-study-copy h1 { font-size:clamp(40px,15vw,58px); } }
-    .case-verification-panel { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:10px 20px; margin:20px 0 28px; padding:18px; background:#f7f9fc; border:1px solid rgba(7,26,66,.1); border-left:4px solid var(--red); border-radius:6px; }
-    .case-verification-panel div { display:flex; flex-direction:column; gap:2px; }
-    .case-verification-panel dt { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600; }
-    .case-verification-panel dd { font-size:14px; font-weight:500; margin:0; color:#1a2340; }
-  </style>
+  
   <script id="case-study-schema" type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://thenitishkr.in/intelligence/niti-aayog-certification-funds/#article","headline":"When the Certificate Outran the Ground: NITI Aayog Case","alternativeHeadline":"NITI Aayog / Certification and Funds - Case 03 Evidence Record","description":"Case 03 evidence record on NITI Aayog, certification and funds, ODF declaration contradictions, NSS/NFHS/NARSS/CAG records, sanitation indicators, and public-record accountability.","url":"https://thenitishkr.in/intelligence/niti-aayog-certification-funds/","datePublished":"2026-06-10T09:00:00+05:30","dateModified":"2026-06-11T00:00:00+05:30","inLanguage":"en-IN","isAccessibleForFree":true,"author":{"@id":"https://thenitishkr.in/about/#person"},"publisher":{"@type":"Organization","name":"thenitishkr","url":"https://thenitishkr.in","logo":{"@type":"ImageObject","url":"https://thenitishkr.in/apple-touch-icon.png"}},"mainEntityOfPage":"https://thenitishkr.in/intelligence/niti-aayog-certification-funds/","isBasedOn":"W.P. (Crl.) No. 394/2025, Nitish Kumar v. Union of India & Ors., Supreme Court of India","about":["W.P. (Crl.) No. 394/2025","NITI Aayog","Open Defecation Free","Swachh Bharat Mission","NSS 76th Round","NFHS-5","NARSS","CAG","SDG India Index","National MPI","public-record accountability"],"keywords":"NITI Aayog certification funds, W.P. Crl. 394/2025, ODF declaration, survey reality gap, NSS 76th round, NFHS-5 sanitation, NARSS, CAG Swachh Bharat Mission, SDG India Index, National MPI, Article 12 accountability","citation":["https://thenitishkr.in/assets/docs/ECSCIN01370222025_WRIT_PIL_CRIMINAL_V3.pdf","https://www.mospi.gov.in/sites/default/files/publication_reports/Report_584_final_0.pdf","https://dhsprogram.com/pubs/pdf/FR375/FR375.pdf","https://www.niti.gov.in/sites/default/files/2023-08/India-National-Multidimentional-Poverty-Index-2023.pdf","https://doi.org/10.1136/bmjgh-2019-002277","https://thenitishkr.in/intelligence/ndma-disaster-governance/","https://thenitishkr.in/intelligence/odf-false-justification/"],"speakable":{"@type":"SpeakableSpecification","cssSelector":["h1",".lead"]}},{"@type":"FAQPage","@id":"https://thenitishkr.in/intelligence/niti-aayog-certification-funds/#faq","mainEntity":[{"@type":"Question","name":"Did NITI Aayog certify ODF status?","acceptedAnswer":{"@type":"Answer","text":"No. ODF status was not certified by NITI Aayog. The case study states that the certification chain came through gram-panchayat self-declaration, district-level verification under sanitation authorities, and NARSS verification. NITI Aayog's exposure is the amplification of contested sanitation data through SDG and MPI indices."}},{"@type":"Question","name":"Which Supreme Court petition is connected to Cases 01, 03 and 04?","acceptedAnswer":{"@type":"Answer","text":"Cases 01, 03 and 04 are connected to W.P. (Crl.) No. 394/2025. W.P. (Crl.) No. 163/2026 is a separate data-sovereignty and MeitY matter presented as Case 02."}},{"@type":"Question","name":"What is the core finding of Case 03?","acceptedAnswer":{"@type":"Answer","text":"The case argues that a self-certification architecture produced a 100 percent ODF claim that India's own surveys and audit materials did not fully confirm, while NITI Aayog-linked indices converted that contested claim into composite public-confidence scores."}}]},{"@type":"BreadcrumbList","@id":"https://thenitishkr.in/intelligence/niti-aayog-certification-funds/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://thenitishkr.in/"},{"@type":"ListItem","position":2,"name":"Intelligence","item":"https://thenitishkr.in/intelligence/"},{"@type":"ListItem","position":3,"name":"NITI Aayog / Certification and Funds","item":"https://thenitishkr.in/intelligence/niti-aayog-certification-funds/"}]}]}</script>
-  <link rel="stylesheet" href="/styles/editorial.css?v=preview-20260610">
-  <link rel="stylesheet" href="/styles/case.css?v=20260627">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles/meity-premium.css?v=20261227c">
   <!-- Google tag queued after first paint -->
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -130,6 +82,8 @@
     })();
   </script>
   <link rel="stylesheet" href="/styles/chrome.css?v=20261224-eseye">
+  <link rel="stylesheet" href="/styles/meity-premium.css?v=20261229">
+  <link rel="stylesheet" href="/styles/intelligence-records.css?v=20261229">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -159,26 +113,33 @@
   </header>
   <nav aria-label="Breadcrumb" class="breadcrumb-nav"><div class="breadcrumb"><a href="/">Home</a><span class="breadcrumb-sep" aria-hidden="true">&#8250;</span><a href="/intelligence/">Intelligence</a><span class="breadcrumb-sep" aria-hidden="true">&#8250;</span><span aria-current="page">NITI Aayog</span></div></nav>
 <main id="main-content" class="case-study-page niti-case">
-    <section class="section hero case-study-hero">
-      <div class="case-study-copy reveal" data-case-label="Case file 03">
+    <section class="section case-study-hero record-intro">
+      <div class="case-study-copy" data-case-label="Case file 03">
       <p class="eyebrow">Case 03 / Evidence Record</p>
       <p class="publication-line">Final update <time datetime="2026-06-10T09:00:00+05:30">10 June 2026</time> · By <a href="/about/">Nitish Kumar (thenitishkr)</a></p>
       <h1>When the Certificate Outran the Ground</h1>
-      <dl class="case-verification-panel">
+      
+        <p class="hero-line">India's ODF declaration, survey reality, NITI Aayog index amplification, and the public-record question.</p>
+        <p class="lead">This case is written in a careful way because precision matters. NITI Aayog did not certify ODF status. The exposure is different: contested sanitation data moved from administrative certification into national indices, poverty headlines, and public confidence without the contradiction being honestly reconciled.</p>
+        
+        <div class="hero-actions"><a class="button" href="#evidence">Start with key evidence</a><a class="button secondary" href="#fact-check-matrix">Review the fact-check</a><a class="button secondary" href="#source-ledger">Verify the source ledger</a></div>
+      </div>
+      
+        <aside aria-label="Verification and scope"><dl class="case-verification-panel">
         <div><dt>Case status</dt><dd>Live</dd></div>
         <div><dt>Evidence class</dt><dd>Official records · Corroborated reporting</dd></div>
         <div><dt>Last verified</dt><dd>16 June 2026</dd></div>
         <div><dt>Procedural posture</dt><dd>Research record · No petition filed</dd></div>
         <div><dt>What this record establishes</dt><dd>Gap between ODF certification figures and NSS/NFHS/NARSS/CAG ground records</dd></div>
         <div><dt>What it does not establish</dt><dd>An adjudicated legal finding — this is a research and evidence record.</dd></div>
-      </dl>
-        <p class="hero-line">India's ODF declaration, survey reality, NITI Aayog index amplification, and the public-record question.</p>
-        <p class="lead">This case is written in a careful way because precision matters. NITI Aayog did not certify ODF status. The exposure is different: contested sanitation data moved from administrative certification into national indices, poverty headlines, and public confidence without the contradiction being honestly reconciled.</p>
-        <p class="answer-capsule">Case 03 tests India's 2019 claim of 100% open-defecation-free status against NSS 76th Round, NFHS-5, NARSS, CAG, and public-health evidence. It asks why contested sanitation data was later amplified through national SDG and multidimensional-poverty narratives without the recorded gaps being reconciled.</p>
+      </dl></aside>
+    </section>
+    <nav class="case-journey record-toolkit" aria-label="Follow this case" data-case-journey><div class="case-journey__inner"><span class="case-journey__label">Follow this case</span><a href="#evidence">Key evidence</a><a href="#fact-check-matrix">Fact-check</a><a href="#source-ledger">Sources</a><a href="#verdict">Verdict</a><a class="case-journey__cta" href="#source-ledger">Read source ledger</a></div></nav>
+    <section class="section record-summary" aria-labelledby="record-summary-title">
+      <h2 id="record-summary-title">Case at a glance</h2>
+      <p class="answer-capsule">Case 03 tests India's 2019 claim of 100% open-defecation-free status against NSS 76th Round, NFHS-5, NARSS, CAG, and public-health evidence. It asks why contested sanitation data was later amplified through national SDG and multidimensional-poverty narratives without the recorded gaps being reconciled.</p>
         <p>The human question is simple. If a certificate says the ground is complete, but citizens, surveys, and audit records still show gaps, who owns the correction?</p>
-        <div class="hero-actions"><a class="button" href="#evidence">Start with key evidence</a><a class="button secondary" href="#fact-check-matrix">Review the fact-check</a><a class="button secondary" href="#source-ledger">Verify the source ledger</a></div>
-      </div>
-      <aside class="case-study-docket reveal">
+      <div class="case-study-docket">
         <div class="docket-row"><span>Case</span><p>NITI Aayog / Certification and Funds. DISHA Intelligence Archive Case 03.</p></div>
         <div class="docket-row"><span>Court record</span><p>W.P. (Crl.) No. 394/2025. This is the same disaster-governance and public-accountability record connected to Cases 01 and 04.</p></div>
         <div class="docket-row"><span>Correction</span><p>ODF was not certified by NITI Aayog. The certification chain runs through self-declaration, sanitation authorities, district verification, and NARSS-type verification.</p></div>
@@ -186,20 +147,20 @@
         <div class="docket-row"><span>Standard</span><p>Legal-safe reading: this is a documented research analysis, not an adjudicated finding.</p></div>
         <div class="docket-row"><span>Companion</span><p><a href="/intelligence/odf-false-justification/">Case 04: The Sanitation Mirage</a> applies this certification-reality gap to flood-WASH risk, drainage failure, and W.P. (Crl.) No. 394/2025.</p></div>
         <a class="docket-cta" href="#source-ledger"><span>Read on this page</span><strong>Open the verified source ledger</strong><span aria-hidden="true">&#8595;</span></a>
-      </aside>
+      </div>
     </section>
 
-    <nav class="case-journey" aria-label="Follow this case" data-case-journey><div class="case-journey__inner"><span class="case-journey__label">Follow this case</span><a href="#evidence">Key evidence</a><a href="#fact-check-matrix">Fact-check</a><a href="#source-ledger">Sources</a><a href="#verdict">Verdict</a><a class="case-journey__cta" href="#source-ledger">Read source ledger</a></div></nav>
+    
     <section class="section case-study-stats" id="evidence">
-      <article class="case-study-card reveal"><strong>71.3%</strong><span>NSS rural access</span><p>NSS 76th Round found rural toilet access far below the near-complete administrative claim.</p></article>
-      <article class="case-study-card reveal"><strong>19%</strong><span>NFHS-5 open defecation</span><p>NFHS-5 reported open defecation after the 2019 ODF declaration. Progress was real; zero was not.</p></article>
-      <article class="case-study-card reveal"><strong>~10%</strong><span>NARSS mismatch</span><p>The government's own verification layer reportedly found some ODF-declared villages were not actually ODF.</p></article>
-      <article class="case-study-card reveal"><strong>~410 mn</strong><span>MPI deprivation frame</span><p>NITI-UNDP-OPHI MPI arithmetic has been cited as leaving a large sanitation-deprived population after ODF.</p></article>
+      <article class="case-study-card"><strong>71.3%</strong><span>NSS rural access</span><p>NSS 76th Round found rural toilet access far below the near-complete administrative claim.</p></article>
+      <article class="case-study-card"><strong>19%</strong><span>NFHS-5 open defecation</span><p>NFHS-5 reported open defecation after the 2019 ODF declaration. Progress was real; zero was not.</p></article>
+      <article class="case-study-card"><strong>~10%</strong><span>NARSS mismatch</span><p>The government's own verification layer reportedly found some ODF-declared villages were not actually ODF.</p></article>
+      <article class="case-study-card"><strong>~410 mn</strong><span>MPI deprivation frame</span><p>NITI-UNDP-OPHI MPI arithmetic has been cited as leaving a large sanitation-deprived population after ODF.</p></article>
     </section>
 
     <section class="section case-study-layout">
       <article>
-        <section class="case-study-section reveal">
+        <section class="case-study-section">
           <p class="eyebrow">Thesis</p>
           <h2>The certificate became louder than the citizen.</h2>
           <p>The strongest case is not that every sanitation gain was false. That would be unfair to the real work done on the ground. The sharper case is that a binary certificate, 100 percent ODF, was placed on top of a non-binary reality: toilets built, toilets accessible, toilets usable, toilets used, and open defecation actually ended are not the same thing.</p>
@@ -207,17 +168,17 @@
           <div class="case-study-quote">This is not a story about toilets alone. It is a story about how public systems turn field reality into a score, and how a score can outrun the ground.</div>
         </section>
 
-        <section class="case-study-section reveal">
+        <section class="case-study-section">
           <p class="eyebrow">Necessary correction</p>
           <h2>NITI Aayog did not certify ODF. Its exposure is amplification.</h2>
           <p>ODF status is tied to gram-panchayat self-declaration, district-level verification under sanitation authorities, and third-party verification systems such as NARSS. That correction protects the argument from an easy rebuttal.</p>
           <p>NITI Aayog's role sits elsewhere. Its SDG India Index and National MPI ecosystem used sanitation data inside composite scores and poverty narratives. The accountability question is whether a planning and evaluation body should have reconciled headline success against NSS, NFHS, NARSS, CAG, and field evidence before amplifying the claim.</p>
         </section>
 
-        <section class="case-study-section reveal">
+        <section class="case-study-section">
           <p class="eyebrow">Contradiction table</p>
           <h2>What the record asks the reader to compare.</h2>
-          <div class="case-study-table-wrap">
+          <div class="case-study-table-wrap" tabindex="0" role="region" aria-label="Scrollable evidence table">
             <table class="case-study-table">
               <thead><tr><th>Record source</th><th>What it says</th><th>Why it matters</th></tr></thead>
               <tbody>
@@ -232,7 +193,7 @@
           </div>
         </section>
 
-        <section class="case-study-section reveal">
+        <section class="case-study-section">
           <p class="eyebrow">Mechanism</p>
           <h2>Why the gap can exist without claiming everything was fake.</h2>
           <ol>
@@ -244,11 +205,11 @@
         </section>
 
 
-        <section class="case-study-section reveal" id="fact-check-matrix">
+        <section class="case-study-section" id="fact-check-matrix">
           <p class="eyebrow">Fact-check matrix</p>
           <h2>The clean comparison a journalist, officer, or court reader can test.</h2>
           <p>The working rule is simple: a claim is only as strong as the most authoritative independent source that confirms it. The matrix below keeps the allegation bounded and readable.</p>
-          <div class="case-study-table-wrap">
+          <div class="case-study-table-wrap" tabindex="0" role="region" aria-label="Scrollable evidence table">
             <table class="case-study-table">
               <thead><tr><th>Official or popular claim</th><th>Strongest contradicting source</th><th>What the record shows</th><th>Verdict</th></tr></thead>
               <tbody>
@@ -262,11 +223,11 @@
           </div>
         </section>
 
-        <section class="case-study-section reveal" id="source-ledger">
+        <section class="case-study-section" id="source-ledger">
           <p class="eyebrow">Source ledger</p>
           <h2>Load-bearing citations are kept visible.</h2>
           <p>The long research note uses a credibility-tiered source method: statutory and constitutional records first, peer-reviewed science second, multilateral records third, and established journalism as corroboration. Case 04 is linked because it applies the same ODF contradiction to Bihar flood-WASH risk and the Supreme Court paper record.</p>
-          <div class="case-study-table-wrap">
+          <div class="case-study-table-wrap" tabindex="0" role="region" aria-label="Scrollable evidence table">
             <table class="case-study-table">
               <thead><tr><th>Tier</th><th>Source path</th><th>Use in this case</th></tr></thead>
               <tbody>
@@ -278,7 +239,7 @@
             </table>
           </div>
         </section>
-        <section class="case-study-section reveal" id="verdict">
+        <section class="case-study-section" id="verdict">
           <p class="eyebrow">Bounded verdict</p>
           <h2>What can be said safely.</h2>
           <p>The record supports a careful charge: India's 100 percent ODF certificate appears stronger than the ground reality shown by independent and internal surveys. The sanitation programme produced real gains, but the absolute certificate is not the same as verified universal behavior change.</p>
@@ -286,7 +247,7 @@
           <div class="case-study-note"><strong>Legal-safe line:</strong> This page presents verified records, documented allegations, research analysis, and public commentary separately. It does not convert the case study into a court finding.</div>
         </section>
 
-        <section class="case-study-section reveal">
+        <section class="case-study-section">
           <p class="eyebrow">Documentary asks</p>
           <h2>What would settle the file.</h2>
           <ul>
@@ -312,10 +273,10 @@
       </article>
 
       <aside class="case-study-aside">
-        <article class="case-study-card reveal"><strong>Case 03</strong><span>Evidence Record</span><p>Now live as a source-led case file in the DISHA Intelligence Archive.</p></article>
-        <article class="case-study-card reveal"><strong>2014-2026</strong><span>Record window</span><p>Sanitation certification, survey contradiction, indices, audit concerns, and statistical-system stress.</p></article>
-        <article class="case-study-note reveal"><strong>Human reading</strong><p>The issue is not whether progress happened. It did. The issue is whether the certificate became stronger than the citizen's actual outcome.</p></article>
-        <article class="case-study-section reveal">
+        <article class="case-study-card"><strong>Case 03</strong><span>Evidence Record</span><p>Now live as a source-led case file in the DISHA Intelligence Archive.</p></article>
+        <article class="case-study-card"><strong>2014-2026</strong><span>Record window</span><p>Sanitation certification, survey contradiction, indices, audit concerns, and statistical-system stress.</p></article>
+        <article class="case-study-note"><strong>Human reading</strong><p>The issue is not whether progress happened. It did. The issue is whether the certificate became stronger than the citizen's actual outcome.</p></article>
+        <article class="case-study-section">
           <p class="eyebrow">Source ledger</p>
           <ul>
             <li>NSS 76th Round, Report No. 584.</li>
