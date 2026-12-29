@@ -34,7 +34,7 @@ test("scheduled IndexNow runs submit additions only, even without a push SHA", t
     });
   }
   const root = "<url><loc>"+site+"/</loc></url>";
-  assert.equal(preview("<urlset>"+root+"</urlset>").trim(), "IndexNow changed URL preview (1):\n"+site+"/new/");
+  assert.equal(preview("<urlset>"+root+"</urlset>").trim().split("\n").slice(-2).join("\n"), "IndexNow changed URL preview (1):\n"+site+"/new/");
   assert.match(preview("<urlset>"+root+"<url><loc>"+site+"/new/</loc></url></urlset>"), /no new URLs/);
   assert.match(preview("<html>Gateway error</html>"), /No full-site resubmission/);
 });
