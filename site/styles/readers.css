@@ -2,19 +2,21 @@
 .hero .reader-lead a{color:#fff;text-decoration:underline;text-underline-offset:.22em}
 .reader-line,.reader-tools{font:400 .98rem/1.65 system-ui,sans-serif;overflow-wrap:anywhere}
 .reader-line{margin:1rem 0}
-.reader-tools{box-sizing:border-box;margin:1.75rem auto;padding:clamp(1rem,3vw,1.65rem);max-width:min(100%,76rem);min-width:0;color:#20213d;background:#f5f6fc;border-left:4px solid #562c89;text-align:left}
-.reader-tools strong,.reader-tools caption{font-weight:750;color:#231b48}
-.reader-tools p,.reader-tools h2{color:inherit;margin:.5rem 0}
-.reader-tools a,.reader-tools button,.reader-line a{color:#49217c;text-decoration:underline;text-underline-offset:.2em}
+.reader-tools{box-sizing:border-box;margin:1.75rem auto;padding:clamp(1rem,3vw,1.65rem);max-width:min(100%,76rem);min-width:0;color:#20213d!important;background:#f5f6fc!important;border-left:4px solid #562c89!important;text-align:left}
+.reader-tools :is(h2,h3,strong,caption,summary){color:#231b48!important}
+.reader-tools strong,.reader-tools caption{font-weight:750}
+.reader-tools :is(p,div,span,li,td){color:#20213d!important}
+.reader-tools p,.reader-tools h2{margin:.5rem 0}
+.reader-tools :is(a,button),.reader-line a{color:#49217c!important;text-decoration:underline;text-underline-offset:.2em}
 .reader-tools a,.reader-tools button{display:inline-block;margin:.25rem .75rem .25rem 0}
 .reader-tools button{font:inherit;cursor:pointer;border:0;background:none;padding:0}
 .reader-tools button[hidden]{display:none}
 .reader-tools summary{cursor:pointer;font-weight:700;padding:.7rem 0}
-.reader-grid{max-width:100%;max-height:70vh;overflow:auto;background:white}
+.reader-grid{max-width:100%;max-height:70vh;overflow:auto;background:#fff!important}
 .reader-grid table{border-collapse:collapse;min-width:38rem;font:400 .93rem/1.45 system-ui,sans-serif}
 .reader-grid :is(td,th,caption){padding:.75rem;text-align:left;vertical-align:top;border-bottom:1px solid #c1c4d4}
-.reader-grid thead th{position:sticky;top:0;background:#231b48;color:white}
-.reader-grid tr:target{background:#fff5d6}
+.reader-grid thead th{position:sticky;top:0;background:#231b48!important;color:#fff!important}
+.reader-grid tr:target{background:#fff5d6!important}
 .reader-grid td:nth-child(2){white-space:nowrap}
 .reader-tools :focus-visible,.reader-line :focus-visible{outline:3px solid #753ba5;outline-offset:3px}
 @media(max-width:650px){.reader-tools a,.reader-tools button{padding-block:.4rem}.reader-line a{display:inline-block;padding-block:.45rem}}

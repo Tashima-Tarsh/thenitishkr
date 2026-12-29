@@ -43,7 +43,7 @@ function distribution(article,slug) {
     const href = base+encodeURIComponent(channel==='whatsapp'?text:url)+(channel==='x'?'&text='+encodeURIComponent(headline):'');
     return `<a data-network="${channel}" rel="noopener noreferrer" target="_blank" href="${esc(href)}">${({x:'X',linkedin:'LinkedIn',whatsapp:'WhatsApp',facebook:'Facebook'})[channel]}</a>`;
   }).join(' ');
-  return {drafts,html:`<aside class="reader-tools" aria-label="Follow this investigation"><strong>Follow the next investigation</strong><p>Get new reporting and the public records behind it by email. ${subscribe('end',slug)}</p><div>Share this report · ${links} <button hidden type="button" data-reader-copy="${esc(drafts.copy.url)}">Copy link</button></div></aside>`};
+  return {drafts,html:`<aside class="reader-tools" aria-label="Follow this investigation"><strong>Follow the next investigation</strong><p>Get new primary-source India cyber &amp; data-leak dossiers by email — free. ${subscribe('end',slug)}</p><div>Share this report · ${links} <button hidden type="button" data-reader-copy="${esc(drafts.copy.url)}">Copy link</button></div></aside>`};
 }
 function chronology(html) {
   const refs = new Map();
@@ -59,7 +59,7 @@ function chronology(html) {
   save('api/chronology.json',JSON.stringify(records,null,2));
   const rows=records.map(r=>`<tr id="record-${r.id}"><th scope="row">${r.id}. ${esc(r.entity)}</th><td>${r.date}</td><td>${esc(r.sector)}</td><td>${esc(r.summary)} ${r.sources.map((s,i)=>`<a href="${esc(s)}" aria-label="Source ${i+1} for ${esc(r.entity)}">[${i+1}]</a>`).join(' ')}</td></tr>`).join('');
   const block=`<section class="reader-tools" id="source-index"><h2>What do the 49 entries cover?</h2><p>These records cover reported exposures, fraud, service disruptions and official responses. Counts refer to different units and may overlap. Entries 17 and 27 describe the same Air India incident.</p>
-  <details><summary>Read the 49 source notes as text</summary><p>Numbers follow the original image. Dates follow the cited event or disclosure and can differ from the notes. A denial or a report of a claim does not establish a breach.</p>
+  <details><summary>Searchable mobile list: all 49 breaches &amp; sources</summary><p>Numbers follow the original image. Dates follow the cited event or disclosure and can differ from the notes. A denial or a report of a claim does not establish a breach.</p>
   <div class="reader-grid" role="region" tabindex="0" aria-label="Scrollable source notes"><table><caption>India’s data and cybersecurity records, 2016–2026</caption><thead><tr><th>Entry</th><th>Date</th><th>Sector</th><th>What the source describes</th></tr></thead><tbody>${rows}</tbody></table></div>
   <a href="/api/chronology.json" download>Download source notes (JSON)</a></details>
   <div>${subscribe('chronology','the-silent-citizen-price-tag-patronage','Get updates on this research')} · Share chronology: <a data-network="x" rel="noopener noreferrer" target="_blank" href="${esc('https://x.com/intent/tweet?url='+encodeURIComponent(tag(origin+feature+'#source-index','x','social','chronology','table'))+'&text='+encodeURIComponent('49 India data breaches & cybersecurity records (2016–2026) with primary source links:'))}">X</a> <a data-network="linkedin" rel="noopener noreferrer" target="_blank" href="${esc('https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(tag(origin+feature+'#source-index','linkedin','social','chronology','table')))}">LinkedIn</a> <a data-network="whatsapp" rel="noopener noreferrer" target="_blank" href="${esc('https://wa.me/?text='+encodeURIComponent('49 India data breaches & cybersecurity records (2016–2026): '+tag(origin+feature+'#source-index','whatsapp','social','chronology','table')))}">WhatsApp</a></div></section>`;
@@ -76,7 +76,8 @@ for (const [url,a] of articles) {
   const {drafts,html:panel}=distribution(a,slug);
   library.push({title:a.title,published:a.pubDate,canonical:a.url,image:a.image,drafts});
   if(url===feature) html=chronology(html);
-  const start=`<div class="reader-line">${subscribe('intro',slug,'Get investigations by email')} · <a href="/authors/nitish-kumar/">Author profile</a> · <a href="/editorial-standards/">Editorial standards</a></div>`;
+  const note=url===feature?'<aside class="reader-tools" aria-label="Editorial note"><strong>Editorial note:</strong> Entries 1–49 link to publicly cited news, parliamentary, regulatory, and company records. Allegations, court filings, and political conclusions reflect the author’s research and interpretation, not judicial findings.</aside>':'';
+  const start=`<div class="reader-line">${subscribe('intro',slug,'Get investigations by email')} · <a href="/authors/nitish-kumar/">Author profile</a> · <a href="/editorial-standards/">Editorial standards</a></div>`+note;
   const end=panel+`<nav class="reader-tools" aria-label="Explore Indian investigations">${topicLinks(url)}</nav>`;
   if(/<div class="substack-body/.test(html)) html=html.replace('<div class="substack-body',()=>start+'<div class="substack-body');
   else html=html.replace(/<\/h1>/i, m=>m+start);
@@ -98,7 +99,7 @@ for(const file of fs.readdirSync(out,{recursive:true}).filter(f=>f.endsWith('ind
   let page=read(file);
   if(/<meta[^>]*noindex/i.test(page)) continue;
   const aiTag = page.includes('/assets/js/ai-referral.js') ? '' : '<script defer src="/assets/js/ai-referral.js"></script>';
-  page=page.replace('</head>','<link rel="alternate" type="application/atom+xml" title="Investigations" href="/atom.xml"><link rel="stylesheet" href="/styles/readers.css"><script defer src="/assets/js/readers.js"></script>'+aiTag+'</head>');
+  page=page.replace('</head>','<link rel="alternate" type="application/atom+xml" title="Investigations" href="/atom.xml"><link rel="stylesheet" href="/styles/readers.css?v=20261230"><script defer src="/assets/js/readers.js"></script>'+aiTag+'</head>');
   // Apply exclusions before the existing Google tag, including its initial page_view.
   page=page.replace(/<head(\s[^>]*)?>/i,m=>m+`<script>
   (()=>{let internal=false;try{internal=localStorage.getItem('tnk-internal')==='1'}catch{}

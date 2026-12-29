@@ -799,13 +799,14 @@ body.disha-architecture-page .glossary-entry {
   gap: 20px;
 }
 
-.citation-text {
+.citation-text,
+body .citation-text {
   margin: 14px 0 0;
   padding: 14px 16px;
   border: 1px solid var(--mantle-border);
   border-radius: 3px;
   background: #0e0b11;
-  color: var(--mantle-ink);
+  color: #eef2ff !important;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 12.5px;
   white-space: pre-wrap;

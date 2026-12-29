@@ -89,7 +89,7 @@ function sanitizeSubstackBody(rawHtml, title) {
     .replace(/\son[a-z]+\s*=\s*["'][^"']*["']/gi, "");
 
   // Strip Substack editor data-attrs JSON bloat and fix truncated ORCID link text
-  html = html.replace(/\sdata-attrs=["'][^"']*["']/gi, "").replace(/0009-0004-6840-446(?!3)/g, "0009-0004-6840-4463");
+  html = html.replace(/\sdata-attrs=["'][^"']*["']/gi, "").replace(/0009-0004-6840-446(?!3)/g, "0009-0004-6840-4463").replace(/\s*\+91-9082843142/g, "");
   // Ensure every <img> is high-res, crisp, and has width/height/alt/decoding
   html = html.replace(/<img\b([^>]*)>/gi, (full, attrs) => {
     let next = attrs.replace(/\ssrc=(["'])([^"']+)\1/i, (m, q, u) => ` src=${q}${upgradeSubstackImageUrl(u)}${q}`);

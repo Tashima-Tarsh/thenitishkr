@@ -55,6 +55,7 @@ test("release includes canonical distribution links and reader attribution", () 
     if(/<meta[^>]*noindex/i.test(html)) continue;
     if(html.includes("G-YJ314E1YHG")) assert.ok(html.includes("googletagmanager.com/gtag/js"),"GA4 loader missing on "+page);
     assert.ok(!/0009-0004-6840-446(?!3)/.test(html),"Truncated ORCID on "+page);
+    assert.ok(!html.includes("9082843142"),"Exposed personal phone on "+page);
     assert.ok(html.includes("/assets/js/ai-referral.js"),"ai-referral.js missing on "+page);
   }
   const featureHtml=fs.readFileSync("dist/news/the-silent-citizen-price-tag-patronage/index.html","utf8");
