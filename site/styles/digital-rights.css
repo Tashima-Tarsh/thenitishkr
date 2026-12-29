@@ -1,0 +1,118 @@
+/* Digital rights, policy and evidence guides */
+#main-content.rights-record {
+  --night: var(--tnk-indigo, #121821);
+  --ink-copy: #334155;
+  --accent: #b7164e;
+  --rule: 1px solid #d7dde4;
+  --gutter: max(5vw, (100vw - 1200px) / 2);
+  max-width: none;
+  background: white;
+  color: var(--ink-copy);
+  overflow-wrap: anywhere;
+}
+.rights-record :is(section,article,div,aside) { min-width: 0; }
+.rights-record [id] { scroll-margin-top: 110px; }
+#main-content.rights-record .section { width: 100%; max-width: none; margin: 0; padding: clamp(30px,4vw,56px) var(--gutter); }
+#main-content.rights-record p { text-align: left; line-height: 1.7; }
+#main-content.rights-record h2 { font-size: clamp(26px,3vw,40px); line-height: 1.15; text-wrap: balance; }
+#main-content.rights-record h3 { font-size: 21px; line-height: 1.28; }
+.rights-record :is(.hero-actions,.definition-actions) { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+#main-content.rights-record :is(.rights-intro,.bill-hero,.definition-hero) {
+  background: var(--night);
+  border: none;
+  border-bottom: 4px solid var(--accent);
+  border-radius: 0;
+  color: white;
+}
+#main-content.rights-record :is(.rights-intro,.bill-hero,.definition-hero) h1 {
+  max-width: 27ch;
+  margin: 16px 0;
+  font-size: clamp(35px,4vw,60px);
+  line-height: 1.07;
+  letter-spacing: -.04em;
+  color: white;
+  text-wrap: balance;
+}
+#main-content.rights-record :is(.rights-intro,.bill-hero,.definition-hero) .eyebrow { color: #c7ff11 !important; }
+#main-content.rights-record :is(.rights-intro,.bill-hero,.definition-hero) .lead { max-width: 73ch; color: #dbe3ee; font-size: 18px; margin-top: 16px; }
+#main-content.rights-record .hero-line { font-size: 22px; font-weight: 650; color: white; }
+#main-content.rights-record .bill-meta { color: #dbe3ee; }
+#main-content.rights-record :is(.bill-status-card,.definition-status,.dcp-promise) { padding: 26px; border: none; border-top: 4px solid #c7ff11; border-radius: 0; background: white; color: var(--night); }
+#main-content.rights-record :is(.bill-status-card,.definition-status) :is(p,strong,li,h2) { color: var(--night); }
+#main-content.rights-record :is(.dcp-promise,.bill-status-card,.definition-status) h2 { font-size: 28px; margin: 10px 0; }
+#main-content.rights-record :is(.record-code,.dcp-proof-card span,.dcp-route-grid span,.dcp-policy-card span,.dcp-inline-cta span,.dcp-cta-panel span,.label,.definition-kicker,.bill-label) {
+  color: var(--accent);
+  text-transform: uppercase;
+  font-weight: 750;
+  font-size: 12px;
+  letter-spacing: .08em;
+}
+.dcp-page .rights-intro, .dcp-foundation { display: grid; grid-template-columns: 1.45fr 1fr; align-items: center; gap: 4vw; }
+.promise-list { margin: 18px 0 0; padding: 0; list-style: none; }
+.promise-list li { border-top: var(--rule); display: flex; gap: 14px; align-items: baseline; padding: 12px 0; line-height: 1.45; }
+.promise-list li span { color: var(--accent); font-size: 13px; font-weight: 750; min-width: 24px; }
+.dcp-page-nav, .dcp-page-nav__links, .dcp-article-map { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 22px; }
+.dcp-page-nav { padding: 18px var(--gutter); border-bottom: var(--rule); justify-content: space-between; font-size: 14px; font-weight: 650; }
+.dcp-page-nav__brand span { display: block; color: #536174; font-size: 12px; }
+.dcp-page-nav__cta, .dcp-page-nav a:hover { color: var(--accent); text-decoration: underline; }
+.dcp-article-map { margin-top: 22px; gap: 8px; }
+.dcp-article-map span { padding: 6px 10px; background: #edf1f5; color: var(--night); font-weight: 650; font-size: 14px; }
+.rights-record :is(.dcp-proof-strip,.dcp-route-grid,.dcp-principle-grid,.dcp-policy-grid,.dcp-workflow,.intel-method-grid,.card-grid,.record-meta-strip) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,250px),1fr));
+  gap: 18px;
+}
+#main-content .dcp-policy-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+#main-content .dcp-workflow { grid-template-columns: repeat(5,minmax(0,1fr)); counter-reset: step; }
+.dcp-workflow article::before { counter-increment: step; content: counter(step,decimal-leading-zero); color: var(--accent); font-size: 14px; font-weight: 750; }
+#main-content.rights-record :is(.dcp-proof-card,.dcp-route-grid a,.dcp-principle,.dcp-policy-card,.dcp-workflow article,.intel-method-card,.guide-link,.record-meta-strip .card) {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px;
+  background: white;
+  color: var(--ink-copy);
+  border: var(--rule);
+  border-top: 3px solid var(--night);
+  box-shadow: none;
+  border-radius: 0;
+}
+#main-content.rights-record :is(.guide-link,.dcp-route-grid a):hover { border-color: var(--accent); background: #f8f9fb; }
+.rights-record :is(.dcp-proof-card,.dcp-route-grid) strong { color: var(--night); font-size: 20px; line-height: 1.35; }
+.dcp-route-grid small, .guide-link::after { color: var(--accent); font-weight: 700; margin-top: auto; }
+.guide-link::after { content: "Read guide →"; font-size: 14px; }
+#main-content.rights-record :is(.record-meta-strip,.card-grid) h2 { font-size: 21px; }
+.rights-record :is(.record-meta-strip,.card-grid,.dcp-route-grid,.dcp-workflow,.dcp-principle-grid,.dcp-policy-grid) { margin-block: 24px; }
+#main-content.rights-record .tone-band { background: #f2f3f4 !important; color: var(--night); }
+#main-content.rights-record .tone-band :is(h2,h3,p) { color: var(--night); }
+.dcp-visual { margin: 0; }
+.dcp-visual img { width: 100%; height: auto; display: block; }
+.dcp-visual figcaption { padding: 12px 0; color: #505c6e; }
+.dcp-officer-panel, .dcp-inventor-statement, .dcp-declaration { padding: 24px; border-left: 4px solid var(--accent); background: #f2f3f4; color: var(--night); }
+.dcp-checklist p { margin: 10px 0; border-top: var(--rule); padding-top: 10px; }
+.dcp-inventor-statement { margin-top: 24px; background: white; }
+.dcp-inventor-statement blockquote, .dcp-declaration p { margin: 0; font-size: clamp(21px,2vw,30px); font-weight: 650; }
+.dcp-inline-cta,.dcp-cta-panel { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center; padding: 24px; background: #f2f3f4; }
+.dcp-inline-cta strong { display: block; }
+#main-content.rights-record .citation-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+#main-content.rights-record .related-card { margin-top: auto; color: var(--accent) !important; text-decoration: underline; }
+#main-content.rights-record .share-follow :is(h2,p) { color: white !important; }
+#main-content.rights-record .emergency-contacts { padding: 20px var(--gutter); background: #fff2f6; border-top: 3px solid var(--accent); color: var(--night); }
+.emergency-contacts > strong { display: block; font-size: 19px; }
+.emergency-contacts span { display: block; margin-top: 6px; line-height: 1.6; }
+.emergency-contacts a { display: inline-block; color: #991641; font-size: 18px; font-weight: 750; text-decoration: underline; }
+#main-content.rights-record:is(.research-guide,.harm-hub) > .section:not(.rights-intro) { background: white; }
+#main-content.research-guide > .section:not(.rights-intro) { padding-inline: max(5vw,(100vw - 860px)/2); }
+.rights-record:is(.research-guide,.harm-hub) .section > h2 { margin: 32px 0 14px; border-top: var(--rule); padding-top: 22px; }
+.rights-record:is(.research-guide,.harm-hub) .section > :is(p,ul,ol) { max-width: 78ch; font-size: 17px; line-height: 1.7; margin: 14px 0; }
+.rights-record :is(p,li) a:not(.button) { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 980px) {
+  .dcp-page .rights-intro, .dcp-foundation { grid-template-columns: 1fr; }
+  #main-content :is(.dcp-workflow,.dcp-policy-grid) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 650px) {
+  #main-content :is(.dcp-workflow,.dcp-policy-grid) { grid-template-columns: 1fr; }
+  .rights-record .button { max-width: 100%; white-space: normal; text-align: center; margin-block: 4px; }
+  .rights-record .hero-actions .button { width: 100%; }
+  .dcp-page-nav__links { gap: 12px; }
+}
