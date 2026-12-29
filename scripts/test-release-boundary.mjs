@@ -31,3 +31,23 @@ test("generated artifacts exist only in the build output", () => {
     assert.ok(!fs.existsSync(path.join("dist", name)), "Private or build-only file in release: " + name);
   }
 });
+
+test("release includes canonical distribution links and reader attribution", () => {
+  const list = JSON.parse(fs.readFileSync("dist/api/distribution.json"));
+  const news = JSON.parse(fs.readFileSync("dist/api/news.json")).items;
+  assert.equal(list.length,news.length);
+  assert.ok(fs.readFileSync("dist/index.html","utf8").includes('class="reader-lead"'));
+  assert.equal(fs.readFileSync("dist/atom.xml","utf8").split("<entry>").length-1,list.length);
+  for (const {canonical,drafts} of list) {
+    const page = fs.readFileSync(path.join("dist",new URL(canonical).pathname,"index.html"),"utf8");
+    for (const token of ['data-subscribe="intro"', 'data-subscribe="end"', 'data-reader-copy=', '/assets/js/readers.js']) assert.ok(page.includes(token),canonical+" "+token);
+    for(const [network,{url}] of Object.entries(drafts)) {
+      assert.equal(url.split("?")[0],canonical);
+      assert.equal(new URL(url).searchParams.get("utm_source"),network);
+    }
+  }
+  const records=JSON.parse(fs.readFileSync("dist/api/chronology.json"));
+  assert.equal(records.length,49);
+  assert.equal(records.flatMap(r=>r.sources).length,54);
+  for(const r of records) assert.ok(r.sources.every(link=>link.startsWith("https://")));
+});

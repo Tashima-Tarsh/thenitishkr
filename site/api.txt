@@ -19,3 +19,8 @@ https://thenitishkr.in/feed.xml
 https://thenitishkr.in/rss.xml
 
 Use the JSON publication index for citation metadata. Do not treat JSON files as XML sitemaps.
+
+Chronology (source notes, dates, subjects and links):
+https://thenitishkr.in/api/chronology.json
+Atom news feed:
+https://thenitishkr.in/atom.xml
