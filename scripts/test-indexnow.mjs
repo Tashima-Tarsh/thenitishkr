@@ -1,3 +1,7 @@
+import { execFileSync } from "node:child_process";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -15,4 +19,22 @@ test("root verification file matches the configured key",()=>{
   const payload=JSON.parse(fs.readFileSync(".build/indexnow-payload.json","utf8"));
   assert.equal(payload.keyLocation,"https://"+payload.host+"/"+payload.key+".txt");
   assert.equal(fs.readFileSync("dist/"+payload.key+".txt","utf8").trim(),payload.key);
+});
+
+test("scheduled IndexNow runs submit additions only, even without a push SHA", t => {
+  const cwd = fs.mkdtempSync(path.join(tmpdir(), "scheduled-indexnow-"));
+  t.after(() => fs.rmSync(cwd, { recursive: true, force: true }));
+  const build = path.join(cwd, ".build");
+  fs.mkdirSync(build);
+  fs.writeFileSync(path.join(build, "indexnow-payload.json"), JSON.stringify({ urlList: [site+"/", site+"/new/"] }));
+  function preview(xml) {
+    fs.writeFileSync(path.join(build, "pre-deploy-sitemap.xml"), xml);
+    return execFileSync(process.execPath, [fileURLToPath(new URL("./submit-indexnow.mjs", import.meta.url)), "--dry-run"], {
+      cwd, encoding: "utf8", env: { ...process.env, INDEXNOW_BASE_SHA: "" }
+    });
+  }
+  const root = "<url><loc>"+site+"/</loc></url>";
+  assert.equal(preview("<urlset>"+root+"</urlset>").trim(), "IndexNow changed URL preview (1):\n"+site+"/new/");
+  assert.match(preview("<urlset>"+root+"<url><loc>"+site+"/new/</loc></url></urlset>"), /no new URLs/);
+  assert.match(preview("<html>Gateway error</html>"), /No full-site resubmission/);
 });
