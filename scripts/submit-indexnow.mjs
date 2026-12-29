@@ -65,6 +65,13 @@ if (!base || /^0+$/.test(base)) {
   const oldBlobs = sourceBlobs(base),
     newBlobs = sourceBlobs("HEAD");
   const files = [...new Set([...oldBlobs.keys(), ...newBlobs.keys()])].filter((name) => oldBlobs.get(name) !== newBlobs.get(name));
+  // Build-time templates change canonical HTML even when site/ files stay unchanged.
+  const generated = git(["diff", "--name-only", base, "HEAD", "--", "scripts/reader-release.mjs", "scripts/chronology.tsv"]);
+  if (generated.trim()) {
+    files.push("index.html", "news/index.html", "privacy-policy/index.html");
+    for (const {url} of JSON.parse(fs.readFileSync("dist/api/news.json","utf8")).items)
+      files.push(new URL(url).pathname.slice(1) + "index.html");
+  }
   payload.urlList = changedUrls(previous, payload.urlList, files);
 }
 

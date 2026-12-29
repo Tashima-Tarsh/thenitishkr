@@ -38,6 +38,7 @@ for (const script of ["apply-translations.mjs", "apply-schema-harness.mjs", "gen
     stdio: "inherit"
   });
 }
+execFileSync(process.execPath, [path.join(root, "scripts", "reader-release.mjs")], { stdio: "inherit" });
 const payload = JSON.parse(fs.readFileSync(path.join(build, "indexnow-payload.json"), "utf8"));
 if (!/^[a-zA-Z0-9-]{8,128}$/.test(payload.key) ||
     payload.keyLocation !== `https://${payload.host}/${payload.key}.txt` ||
