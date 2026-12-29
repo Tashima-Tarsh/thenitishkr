@@ -76,8 +76,24 @@
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+    gtag('set', 'ads_data_redaction', true);
     gtag('js', new Date());
-    gtag('config', 'G-YJ314E1YHG');
+    gtag('config', 'G-YJ314E1YHG', { allow_google_signals: false, allow_ad_personalization_signals: false });
+    (function loadAnalyticsAfterFirstPaint(){
+      const load = () => {
+        if (document.querySelector('script[data-analytics-loader="ga4"]')) return;
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-YJ314E1YHG';
+        script.setAttribute('data-analytics-loader', 'ga4');
+        document.head.appendChild(script);
+      };
+      ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach((eventName) => {
+        window.addEventListener(eventName, load, { once: true, passive: true });
+      });
+      load();
+    })();
   </script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://thenitishkr.in/"},{"@type":"ListItem","position":2,"name":"Newsroom","item":"https://thenitishkr.in/news/"},{"@type":"ListItem","position":3,"name":"India Found the Taxpayer, Lost the Citizen: DISHA 6.6 Exposes Money Misuse and Adtech Surveillance","item":"https://thenitishkr.in/news/disha-6-6-taxpayer-money-misuse-adtech-sdk-loan-app-surveillance/"}]}</script>
   <link rel="stylesheet" href="/styles/chrome.css?v=20261224-eseye">

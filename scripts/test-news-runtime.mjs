@@ -12,3 +12,19 @@ test("news sitemap expires old and future entries without redeployment", async (
   assert.equal(response.headers.get("cache-control"), "no-store");
   assert.equal(response.headers.get("etag"), null);
 });
+
+test("legacy 404 URLs 301-redirect and retired /assets/records/ return 410 Gone", async () => {
+  for (const [legacy, expected] of [
+    ["/what-is-disha.html", "/disha/"],
+    ["/authors/", "/authors/nitish-kumar/"],
+    ["/record/medium-test-post", "/news/"],
+    ["/research/gis-capacity-government-sector", "/research-datasets/"],
+    ["/intelligence/documents/intelligence-report-visual/disha", "/disha/"],
+  ]) {
+    const res = await onRequest({ request: new Request("https://thenitishkr.in" + legacy), next: async () => new Response("miss", { status: 404 }) });
+    assert.equal(res.status, 301, legacy);
+    assert.equal(new URL(res.headers.get("location")).pathname, expected, legacy);
+  }
+  const gone = await onRequest({ request: new Request("https://thenitishkr.in/assets/records/intelligence/old.pdf"), next: async () => new Response("miss", { status: 404 }) });
+  assert.equal(gone.status, 410);
+});

@@ -36,9 +36,55 @@ const GONE_PATHS = new Set([
 
 const REDIRECTS = new Map([
   ["/connect.html", "/about/#contact"],
+  ["/connect", "/contact/"],
   ["/record.html", "/intelligence/"],
+  ["/record", "/intelligence/"],
+  ["/record/", "/intelligence/"],
+  ["/record/intelligence", "/intelligence/"],
+  ["/record/disha", "/disha/"],
+  ["/record/public-records.html", "/research-datasets/"],
+  ["/record/pmo-cpgrams", "/intelligence/pmo-grievance/"],
+  ["/record/pmo-cpgrams.html", "/intelligence/pmo-grievance/"],
+  ["/record/wp-crl-163-2026", "/intelligence/meity-digital-governance/"],
+  ["/record/supreme-court", "/intelligence/meity-digital-governance/"],
   ["/chronicle.html", "/intelligence/"],
+  ["/chronicle", "/intelligence/"],
+  ["/what-is-disha.html", "/disha/"],
+  ["/disha-intelligence-architecture", "/disha/"],
+  ["/authors/", "/authors/nitish-kumar/"],
+  ["/authors", "/authors/nitish-kumar/"],
+  ["/what-is-cyber-evidence", "/digital-arrest-data-harm/evidence-checklist/"],
+  ["/what-is-cyber-evidence.html", "/digital-arrest-data-harm/evidence-checklist/"],
+  ["/cyber-evidence-record", "/digital-arrest-data-harm/evidence-checklist/"],
+  ["/what-is-sleeping-guardians", "/books/"],
+  ["/what-is-sleeping-guardians.html", "/books/"],
+  ["/era-of-stupidity-citizen-not-found", "/books/"],
+  ["/citizen-not-found", "/intelligence/citizen-not-found/"],
+  ["/article-12-infected", "/article-12/"],
+  ["/supreme-court-meity-dpdp-act", "/intelligence/meity-digital-governance/"],
+  ["/wp-crl-163-2026", "/intelligence/meity-digital-governance/"],
+  ["/digital-arrest-data-recovery-india", "/digital-arrest-data-harm/data-recovery/"],
+  ["/nitish-kumar-thenitishkr-not-bihar-politician", "/about/"],
+  ["/intelligence-ndma-disaster-governance", "/intelligence/ndma-disaster-governance/"],
+  ["/intelligence-niti-aayog-certification-funds", "/intelligence/niti-aayog-certification-funds/"],
+  ["/intelligence-odf-false-justification", "/intelligence/odf-false-justification/"],
+  ["/intelligence-cpgrams-closure-without-relief", "/intelligence/cpgrams-closure-without-relief/"],
+  ["/intelligence-letters-emails", "/intelligence/letters-emails/"],
+  ["/intelligence-district-jamui-bihar", "/intelligence/district-jamui-bihar/"],
+  ["/crime-annexures", "/intelligence/documents/"],
+  ["/intelligence/documents/intelligence-report-visual/disha", "/disha/"],
+  ["/intelligence/documents/intelligence-report-visual/article-12", "/article-12/"],
+  ["/intelligence/documents/intelligence-report-visual/intelligence", "/intelligence/"],
+  ["/intelligence-sir-constitutional-scam/article-12", "/article-12/"],
+  ["/intelligence-sir-constitutional-scam/digital-constitutional-personhood", "/digital-constitutional-personhood/"],
 ]);
+
+const PREFIX_REDIRECTS = [
+  ["/record/medium-", "/news/"],
+  ["/research/", "/research-datasets/"],
+  ["/books.html/", "/books/"],
+  ["/hi/", "/"],
+];
 
 function responseHeaders(extra = {}) {
   return {
@@ -62,7 +108,7 @@ export async function onRequest(context) {
   catch { return new Response("Bad request", {status: 400}); }
   if (/^\/newsroom-admin(?:\/|$)/.test(decodedPath.replace(/\/+/g, "/"))) return newsroomPage(context);
 
-  if (GONE_PATHS.has(path)) {
+  if (GONE_PATHS.has(path) || path.startsWith("/assets/records/")) {
     return new Response(GONE_HTML, {
       status: 410,
       headers: responseHeaders({
@@ -72,7 +118,7 @@ export async function onRequest(context) {
     });
   }
 
-  const redirectTarget = REDIRECTS.get(path);
+  const redirectTarget = REDIRECTS.get(path) || PREFIX_REDIRECTS.find(([prefix]) => path.startsWith(prefix))?.[1];
   if (redirectTarget) {
     return Response.redirect(new URL(redirectTarget, url.origin).toString(), 301);
   }

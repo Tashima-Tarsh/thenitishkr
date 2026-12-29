@@ -10,8 +10,11 @@ const newsRoot = path.join(targetRoot, "news");
 const recordsDir = fileURLToPath(new URL("./substack-records/", import.meta.url));
 const editorial = {
   "the-silent-citizen-price-tag-patronage": {
-    title: "BJP Rule, Campaign Cash and India’s Citizen Data Crisis",
-    description: "Nitish Kumar examines 49 data and cybersecurity incidents from 2016 to 2026 and asks how political patronage affects privacy under BJP rule.",
+    title: "India Data Leaks, Loan Apps, Pegasus, BJP Rule (2016–26)",
+    description: "49 India data breaches (2016–2026): Aadhaar, CoWIN, ICMR, Chinese loan apps, Pegasus & digital arrest scams — primary sources and analysis by Nitish Kumar.",
+    keywords: "India data breach chronology, Aadhaar data leak, CoWIN data leak, ICMR breach, Chinese loan apps India, Pegasus surveillance, digital arrest scam, CERT-In, DPDP Act, MeitY, political patronage, Nitish Kumar thenitishkr",
+    coverSize: [1344, 721],
+    coverAlt: "Editorial illustration referencing patronage, political accountability, and citizen data exposure in India",
     questions: [
       ["What does the 2016–2026 chronology cover?", "The article lists 49 entries across banking, telecom, healthcare, government, advertising technology, insurance and digital infrastructure in India."],
       ["How can readers check the chronology?", "The numbered links at the end of the article lead to the reports cited for individual entries. The political analysis is Nitish Kumar’s interpretation."]
@@ -85,8 +88,8 @@ function sanitizeSubstackBody(rawHtml, title) {
     .replace(/<form[\s\S]*?<\/form>/gi, "")
     .replace(/\son[a-z]+\s*=\s*["'][^"']*["']/gi, "");
 
-  // Strip Substack editor data-attrs JSON bloat
-  html = html.replace(/\sdata-attrs=["'][^"']*["']/gi, "");
+  // Strip Substack editor data-attrs JSON bloat and fix truncated ORCID link text
+  html = html.replace(/\sdata-attrs=["'][^"']*["']/gi, "").replace(/0009-0004-6840-446(?!3)/g, "0009-0004-6840-4463");
   // Ensure every <img> is high-res, crisp, and has width/height/alt/decoding
   html = html.replace(/<img\b([^>]*)>/gi, (full, attrs) => {
     let next = attrs.replace(/\ssrc=(["'])([^"']+)\1/i, (m, q, u) => ` src=${q}${upgradeSubstackImageUrl(u)}${q}`);
@@ -237,6 +240,7 @@ function renderArticlePage({ slug, title, seoTitle, description, keywords, pubIs
   <meta property="og:title" content="${escHtml(seoTitle)}">
   <meta property="og:description" content="${escHtml(description)}">
   <meta property="og:image" content="${escHtml(coverImg)}">
+${editorial[slug]?.coverSize ? `  <meta property="og:image:width" content="${editorial[slug].coverSize[0]}">\r\n  <meta property="og:image:height" content="${editorial[slug].coverSize[1]}">\r\n  <meta property="og:image:alt" content="${escHtml(editorial[slug].coverAlt || title)}">\r\n` : ""}
   <meta property="article:author" content="https://thenitishkr.in/about/">
   <meta property="article:published_time" content="${escHtml(pubIso)}">
   <meta property="article:modified_time" content="${escHtml(pubIso)}">
@@ -246,6 +250,7 @@ function renderArticlePage({ slug, title, seoTitle, description, keywords, pubIs
   <meta name="twitter:title" content="${escHtml(seoTitle)}">
   <meta name="twitter:description" content="${escHtml(description)}">
   <meta name="twitter:image" content="${escHtml(coverImg)}">
+${editorial[slug]?.coverAlt ? `  <meta name="twitter:image:alt" content="${escHtml(editorial[slug].coverAlt)}">\r\n` : ""}
   <link rel="stylesheet" href="/styles/site.css?v=20260614nda">
   <link rel="stylesheet" href="/styles/editorial.css?v=20260614nda">
   <link rel="stylesheet" href="/styles/chrome.css?v=20261224-eseye">
@@ -516,7 +521,7 @@ async function run() {
       || `${SITE_ORIGIN}/assets/images/og/index.png`
     );
 
-    const keywords = `thenitishkr, Nitish Kumar thenitishkr, DISHA 6.6, ${title.toLowerCase().replace(/[^a-z0-9\s]+/g, " ").split(/\s+/).filter(w => w.length > 3).slice(0, 8).join(", ")}, India digital governance, Article 12`;
+    const keywords = editorial[slug]?.keywords || `thenitishkr, Nitish Kumar thenitishkr, DISHA 6.6, ${title.toLowerCase().replace(/[^a-z0-9\s]+/g, " ").split(/\s+/).filter(w => w.length > 3).slice(0, 8).join(", ")}, India digital governance, Article 12`;
 
     const destDir = path.join(newsRoot, slug);
     const destFile = path.join(destDir, "index.html");

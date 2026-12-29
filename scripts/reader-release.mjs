@@ -62,10 +62,10 @@ function chronology(html) {
   <details><summary>Read the 49 source notes as text</summary><p>Numbers follow the original image. Dates follow the cited event or disclosure and can differ from the notes. A denial or a report of a claim does not establish a breach.</p>
   <div class="reader-grid" role="region" tabindex="0" aria-label="Scrollable source notes"><table><caption>India’s data and cybersecurity records, 2016–2026</caption><thead><tr><th>Entry</th><th>Date</th><th>Sector</th><th>What the source describes</th></tr></thead><tbody>${rows}</tbody></table></div>
   <a href="/api/chronology.json" download>Download source notes (JSON)</a></details>
-  ${subscribe('chronology','the-silent-citizen-price-tag-patronage','Get updates on this research')}</section>`;
+  <div>${subscribe('chronology','the-silent-citizen-price-tag-patronage','Get updates on this research')} · Share chronology: <a data-network="x" rel="noopener noreferrer" target="_blank" href="${esc('https://x.com/intent/tweet?url='+encodeURIComponent(tag(origin+feature+'#source-index','x','social','chronology','table'))+'&text='+encodeURIComponent('49 India data breaches & cybersecurity records (2016–2026) with primary source links:'))}">X</a> <a data-network="linkedin" rel="noopener noreferrer" target="_blank" href="${esc('https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(tag(origin+feature+'#source-index','linkedin','social','chronology','table')))}">LinkedIn</a> <a data-network="whatsapp" rel="noopener noreferrer" target="_blank" href="${esc('https://wa.me/?text='+encodeURIComponent('49 India data breaches & cybersecurity records (2016–2026): '+tag(origin+feature+'#source-index','whatsapp','social','chronology','table')))}">WhatsApp</a></div></section>`;
   const marker=/<\/figure>\s*(?=<h[23][^>]*>The (?:&#8377;|₹)3,000)/i;
   if(!marker.test(html)) throw Error('Missing chronology insertion point');
-  const schema={'@context':'https://schema.org','@type':'Dataset',name:'India’s data and cybersecurity records, 2016–2026',description:'49 numbered source notes on reported data exposures, financial fraud, service disruptions and government responses in India.',url:origin+feature+'#source-index',creator:{'@type':'Person','@id':origin+'/about/#person',name:'Nitish Kumar'},distribution:{'@type':'DataDownload',contentUrl:origin+'/api/chronology.json',encodingFormat:'application/json'}};
+  const schema={'@context':'https://schema.org','@type':'Dataset',name:'India’s data and cybersecurity records, 2016–2026',description:'49 numbered source notes on reported data exposures (Aadhaar, CoWIN, ICMR, telecom, banks), Chinese loan apps, Pegasus surveillance, digital arrest fraud and government responses in India.',url:origin+feature+'#source-index',license:origin+'/terms/',temporalCoverage:'2016-03/2026-12',spatialCoverage:{'@type':'Place',name:'India'},keywords:['India data breaches','Aadhaar data leak','CoWIN','ICMR','Chinese loan apps','Pegasus','digital arrest','CERT-In','cybersecurity'],creator:{'@type':'Person','@id':origin+'/about/#person',name:'Nitish Kumar'},distribution:{'@type':'DataDownload',contentUrl:origin+'/api/chronology.json',encodingFormat:'application/json'}};
   return html.replace(marker,()=>'</figure>'+block).replace('</head>',()=>`<script type="application/ld+json">${JSON.stringify(schema)}</script></head>`);
 }
 const library=[];
@@ -88,10 +88,17 @@ save('api/distribution.json',JSON.stringify(library,null,2));
 save('atom.xml',`<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom"><title>THENITISHKR investigations</title><id>${origin}/news/</id><link rel="self" href="${origin}/atom.xml"/><link href="${origin}/news/"/><updated>${latest.pubDate}</updated><author><name>Nitish Kumar</name></author>${items.map(a=>`<entry><title>${esc(a.title)}</title><id>${esc(a.url)}</id><link href="${esc(a.url)}"/><updated>${a.pubDate}</updated><summary>${esc(a.description)}</summary></entry>`).join('')}</feed>`);
 save('index.html',read('index.html').replace(/(<div class="hero__actions">[^]*?<\/div>)/,m=>m+`<p class="reader-lead">Latest investigation · <a href="${esc(latest.url)}">${esc(latest.title)}</a></p>`));
 save('news/index.html',read('news/index.html').replace('<section class="section" id="current-records">',m=>`<nav class="reader-tools" aria-label="Explore by topic"><strong>Explore investigations in India</strong><div>${topicLinks('/news/')}</div>${subscribe('news','news')} · <a href="/atom.xml">Atom feed</a></nav>`+m));
+for(const [hub,slot] of [['intelligence/meity-digital-governance/index.html','hub_meity'],['disha/index.html','hub_disha'],['digital-arrest-data-harm/index.html','hub_digital_arrest'],['books/index.html','hub_books']]) {
+  const html=read(hub);
+  if(html.includes(feature)) continue;
+  const box=`<aside class="reader-tools" aria-label="Related investigation and updates"><strong>Explore the 2016–2026 Data Breach Chronology</strong><p>Connect this record to 49 cited incidents across Aadhaar, CoWIN, ICMR, Chinese loan apps, Pegasus and digital arrest fraud. <a href="${feature}#source-index">Open the 49-entry chronology →</a> · ${subscribe(slot,'the-silent-citizen-price-tag-patronage')}</p></aside>`;
+  save(hub,html.replace('</main>',()=>box+'</main>'));
+}
 for(const file of fs.readdirSync(out,{recursive:true}).filter(f=>f.endsWith('index.html')&&!f.startsWith('newsroom-admin'))) {
   let page=read(file);
   if(/<meta[^>]*noindex/i.test(page)) continue;
-  page=page.replace('</head>','<link rel="alternate" type="application/atom+xml" title="Investigations" href="/atom.xml"><link rel="stylesheet" href="/styles/readers.css"><script defer src="/assets/js/readers.js"></script></head>');
+  const aiTag = page.includes('/assets/js/ai-referral.js') ? '' : '<script defer src="/assets/js/ai-referral.js"></script>';
+  page=page.replace('</head>','<link rel="alternate" type="application/atom+xml" title="Investigations" href="/atom.xml"><link rel="stylesheet" href="/styles/readers.css"><script defer src="/assets/js/readers.js"></script>'+aiTag+'</head>');
   // Apply exclusions before the existing Google tag, including its initial page_view.
   page=page.replace(/<head(\s[^>]*)?>/i,m=>m+`<script>
   (()=>{let internal=false;try{internal=localStorage.getItem('tnk-internal')==='1'}catch{}

@@ -50,4 +50,20 @@ test("release includes canonical distribution links and reader attribution", () 
   assert.equal(records.length,49);
   assert.equal(records.flatMap(r=>r.sources).length,54);
   for(const r of records) assert.ok(r.sources.every(link=>link.startsWith("https://")));
+  for(const page of files("dist").filter(n=>n.endsWith(".html")&&!n.startsWith("newsroom-admin"))) {
+    const html=fs.readFileSync(path.join("dist",page),"utf8");
+    if(/<meta[^>]*noindex/i.test(html)) continue;
+    if(html.includes("G-YJ314E1YHG")) assert.ok(html.includes("googletagmanager.com/gtag/js"),"GA4 loader missing on "+page);
+    assert.ok(!/0009-0004-6840-446(?!3)/.test(html),"Truncated ORCID on "+page);
+    assert.ok(html.includes("/assets/js/ai-referral.js"),"ai-referral.js missing on "+page);
+  }
+  const featureHtml=fs.readFileSync("dist/news/the-silent-citizen-price-tag-patronage/index.html","utf8");
+  assert.ok(featureHtml.includes('"license":"https://thenitishkr.in/terms/"'),"Dataset license missing");
+  assert.ok(featureHtml.includes('"temporalCoverage":"2016-03/2026-12"'),"Dataset temporalCoverage missing");
+  assert.ok(featureHtml.includes('property="og:image:width" content="1344"'),"Feature og:image:width missing");
+  for(const hub of ["intelligence/meity-digital-governance/index.html","disha/index.html","digital-arrest-data-harm/index.html","books/index.html"]) {
+    const h=fs.readFileSync(path.join("dist",hub),"utf8");
+    assert.ok(h.includes("/news/the-silent-citizen-price-tag-patronage/#source-index"),"Chronology link missing on "+hub);
+    assert.ok(h.includes("data-subscribe="),"Subscribe CTA missing on "+hub);
+  }
 });
