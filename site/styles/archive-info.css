@@ -53,3 +53,7 @@
   .profile-body ul { columns:1 }
   .info-actions a { flex:auto }
 }
+@media(max-width:350px) {
+  body .site-header .nav { gap:8px !important; padding-inline:12px !important }
+  body .site-header .brand__text span { font-size:8px !important; letter-spacing:.06em !important }
+}
