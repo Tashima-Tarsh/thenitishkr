@@ -36,7 +36,19 @@
 #main-content.rights-record :is(.rights-intro,.bill-hero,.definition-hero) .eyebrow { color: #c7ff11 !important; }
 #main-content.rights-record :is(.rights-intro,.bill-hero,.definition-hero) .lead { max-width: 73ch; color: #dbe3ee; font-size: 18px; margin-top: 16px; }
 #main-content.rights-record .hero-line { font-size: 22px; font-weight: 650; color: white; }
-#main-content.rights-record .bill-meta { color: #dbe3ee; }
+#main-content.rights-record .bill-hero-copy {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+#main-content.rights-record .bill-meta {
+  color: var(--night);
+  padding: 20px;
+  background: #f2f3f4;
+}
+#main-content.rights-record .bill-meta div strong { color: var(--night); }
+#main-content.rights-record .bill-meta div span { color: #475569; }
 #main-content.rights-record :is(.bill-status-card,.definition-status,.dcp-promise) { padding: 26px; border: none; border-top: 4px solid #c7ff11; border-radius: 0; background: white; color: var(--night); }
 #main-content.rights-record :is(.bill-status-card,.definition-status) :is(p,strong,li,h2) { color: var(--night); }
 #main-content.rights-record :is(.dcp-promise,.bill-status-card,.definition-status) h2 { font-size: 28px; margin: 10px 0; }
