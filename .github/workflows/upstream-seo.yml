@@ -12,12 +12,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           repository: AgriciDaniel/claude-seo
           ref: b209a0976b2bf5b1363c537c2505a53c2680316f
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Install upstream crawler dependencies
@@ -40,7 +40,7 @@ jobs:
         run: python scripts/keyword_discover.py --crawl reports/crawl-summary.json --output reports/keyword-discovery.json
       - name: Upload upstream baseline
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: claude-seo-production-baseline
           path: reports/
