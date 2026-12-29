@@ -17,9 +17,9 @@ jobs:
     runs-on: ubuntu-latest
     environment: preview
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: 22
 
@@ -48,34 +48,45 @@ jobs:
             echo "available=false" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Install Wrangler
+        if: steps.credentials.outputs.available == 'true' && !github.event.pull_request.draft
+        run: npm install --prefix "$RUNNER_TEMP/pages" --no-audit --no-fund wrangler@4.177.0
+
       - name: Deploy isolated Cloudflare preview
-        if: '!github.event.pull_request.draft && steps.credentials.outputs.available == ''true'''
+        if: steps.credentials.outputs.available == 'true' && !github.event.pull_request.draft
         id: deploy
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
-          wranglerVersion: "4"
-          command: pages deploy dist --project-name=${{ vars.CLOUDFLARE_PAGES_PROJECT }} --branch=pr-${{ github.event.pull_request.number }} --commit-hash=${{ github.event.pull_request.head.sha }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          PROJECT: ${{ vars.CLOUDFLARE_PAGES_PROJECT }}
+          PR: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          log="$RUNNER_TEMP/preview.log"
+          "$RUNNER_TEMP/pages/node_modules/.bin/wrangler" pages deploy dist \
+            --project-name="$PROJECT" --branch="pr-$PR" --commit-hash="$HEAD_SHA" | tee "$log"
+          url=$(grep -Eo 'https://[a-z0-9-]+\.[a-z0-9-]+\.pages\.dev' "$log" | head -1 || true)
+          echo "url=${url:-https://pr-$PR.$PROJECT.pages.dev}" >> "$GITHUB_OUTPUT"
 
-      - name: Add preview link to pull request
-        if: steps.deploy.outputs.deployment-url != ''
-        uses: marocchino/sticky-pull-request-comment@v2
-        with:
-          header: cloudflare-preview
-          message: |
-            **Cloudflare preview is ready**
-
-            ${{ steps.deploy.outputs.deployment-url }}
-
-            This URL is isolated from production. Review desktop, mobile, navigation and source links here before merging.
-
-      - name: Explain missing preview credential
-        if: steps.credentials.outputs.available != 'true'
-        uses: marocchino/sticky-pull-request-comment@v2
-        with:
-          header: cloudflare-preview
-          message: |
-            **Preview deployment is waiting for one repository secret**
-
-            Add `CLOUDFLARE_API_TOKEN` in GitHub repository settings. The validation checks still run, but Cloudflare cannot create the isolated preview until that secret exists.
+      - name: Update the preview comment
+        if: steps.deploy.outputs.url != '' || steps.credentials.outputs.available == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          URL: ${{ steps.deploy.outputs.url }}
+        run: |
+          set -euo pipefail
+          endpoint="repos/$GITHUB_REPOSITORY/issues"
+          marker='<!-- Sticky Pull Request Commentcloudflare-preview -->'
+          body="Cloudflare preview requires CLOUDFLARE_API_TOKEN. The validation checks still run."
+          if [ -n "$URL" ]; then
+            body="**Cloudflare preview is ready**"$'\n\n'"$URL"$'\n\n'"This preview is isolated from production."
+          fi
+          body="$body"$'\n\n'"$marker"
+          id=$(gh api "$endpoint/$PR/comments" --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | contains("<!-- Sticky Pull Request Commentcloudflare-preview -->"))) | .id' | head -1)
+          if [ -n "$id" ]; then
+            gh api -X PATCH "$endpoint/comments/$id" -f body="$body" --silent
+          else
+            gh api -X POST "$endpoint/$PR/comments" -f body="$body" --silent
+          fi

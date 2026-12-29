@@ -11,7 +11,11 @@ const preDeploySitemapPath = ".build/pre-deploy-sitemap.xml";
 
 if (!base || /^0+$/.test(base)) {
   if (fs.existsSync(preDeploySitemapPath)) {
-    const prevUrls = sitemapUrls(fs.readFileSync(preDeploySitemapPath, "utf8"));
+    const prevUrls = new Set(sitemapUrls(fs.readFileSync(preDeploySitemapPath, "utf8")));
+    if (!prevUrls.has("https://thenitishkr.in/")) {
+      console.log("IndexNow skipped: invalid pre-deploy sitemap. No full-site resubmission.");
+      process.exit(0);
+    }
     const added = payload.urlList.filter((u) => !prevUrls.has(u));
     if (!added.length) {
       console.log("IndexNow: no new URLs compared to pre-deploy live sitemap.");
