@@ -19,6 +19,9 @@ const editorial = {
       ["What does the 2016–2026 chronology cover?", "The article lists 49 entries across banking, telecom, healthcare, government, advertising technology, insurance and digital infrastructure in India."],
       ["How can readers check the chronology?", "The numbered links at the end of the article lead to the reports cited for individual entries. The political analysis is Nitish Kumar’s interpretation."]
     ]
+  },
+  "who-is-pappu-a-question-still-finding": {
+    description: "An essay by Nitish Kumar (thenitishkr) examining political polarisation, public accountability, digital sovereignty and citizen dignity in India (2016–2026)."
   }
 };
 

@@ -97,10 +97,26 @@ export async function onRequest(context) {
   const url = new URL(context.request.url);
   const path = url.pathname;
 
+  const redirectTarget = REDIRECTS.get(path) || PREFIX_REDIRECTS.find(([prefix]) => path.startsWith(prefix))?.[1];
+
   if (url.hostname === "www.thenitishkr.in") {
-    url.hostname = "thenitishkr.in";
-    url.protocol = "https:";
-    return Response.redirect(url.toString(), 301);
+    const dest = new URL(redirectTarget || `${path}${url.search}`, "https://thenitishkr.in");
+    if (
+      !redirectTarget &&
+      !dest.pathname.endsWith("/") &&
+      !/\.[a-z0-9]{1,8}$/i.test(dest.pathname) &&
+      !dest.pathname.startsWith("/api/") &&
+      !dest.pathname.startsWith("/newsroom-admin")
+    ) {
+      dest.pathname += "/";
+    }
+    return new Response(null, {
+      status: 301,
+      headers: {
+        Location: dest.toString(),
+        "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+      },
+    });
   }
 
   let decodedPath;
@@ -118,7 +134,6 @@ export async function onRequest(context) {
     });
   }
 
-  const redirectTarget = REDIRECTS.get(path) || PREFIX_REDIRECTS.find(([prefix]) => path.startsWith(prefix))?.[1];
   if (redirectTarget) {
     return Response.redirect(new URL(redirectTarget, url.origin).toString(), 301);
   }
