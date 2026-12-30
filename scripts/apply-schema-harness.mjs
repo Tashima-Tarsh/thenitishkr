@@ -39,7 +39,7 @@ const person = {
     "https://x.com/thenitishkr",
     "https://www.linkedin.com/in/thenitishkr",
     "https://in.linkedin.com/in/thenitishkr",
-    "https://thenitishkr.substack.com",
+
     "https://medium.com/@thenitishkr",
     "https://github.com/Tashima-Tarsh",
     "https://www.instagram.com/thenitishkr",

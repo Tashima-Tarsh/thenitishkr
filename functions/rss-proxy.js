@@ -1,10 +1,9 @@
 // Cloudflare Pages Function — server-side RSS proxy
-// Route: /rss-proxy?feed=site|substack|policy|legal
+// Route: /rss-proxy?feed=site|policy|legal
 // site feed: no cache (always fresh). External feeds: 15-min edge cache.
 
 const FEEDS = {
   site:   'https://thenitishkr.in/feed.xml',                          // own archive — always fresh
-  substack: 'https://thenitishkr.substack.com/feed',                  // official author feed
   policy: 'https://www.thehindu.com/news/national/feeder/default.rss', // The Hindu national
   legal:  'https://feeds.feedburner.com/livelaw/llsc',                 // Live Law Supreme Court
 };
@@ -48,8 +47,9 @@ export async function onRequest(context) {
   const url  = new URL(request.url);
   const key  = url.searchParams.get('feed');
 
-  if (!key || !FEEDS[key]) {
-    return new Response(JSON.stringify({ error: 'Invalid feed key. Use: site, substack, policy, legal' }), {
+  if (key === 'substack') return new Response(JSON.stringify({ error: 'External publication ingestion retired; use the native site feed.' }), {status: 410, headers: {'Content-Type': 'application/json', 'X-Robots-Tag': 'noindex'}});
+  if (!key || !Object.hasOwn(FEEDS,key)) {
+    return new Response(JSON.stringify({ error: 'Invalid feed key. Use: site, policy, legal' }), {
       status: 400, headers: { 'Content-Type': 'application/json' },
     });
   }
@@ -70,7 +70,7 @@ export async function onRequest(context) {
       });
       if (!res.ok) throw new Error(`Upstream HTTP ${res.status}`);
       const xml   = await res.text();
-      const items = parseItems(xml, key === 'substack' ? 20 : 8);
+      const items = parseItems(xml, 8);
       const body  = JSON.stringify({ ok: true, feed: key, items });
       const response = new Response(body, {
         headers: {

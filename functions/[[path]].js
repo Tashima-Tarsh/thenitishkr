@@ -22,6 +22,14 @@ const GONE_HTML = `<!doctype html>
 </html>`;
 
 const GONE_PATHS = new Set([
+  "/record/medium-india-s-unfinished-cyber-governance-investigation",
+  "/record/medium-india-followed-the-money-he-followed-the-data",
+  "/record/medium-supreme-court-seeks-examination-of-pil-on-india-s-digital-security-risks-additional-techni",
+  "/security.txt",
+  "/hi/future-lab",
+  "/media/social-visibility",
+  "/media",
+
   "/EVIDENCE-INVENTORY.md",
   "/media/",
   "/media/index.html",
@@ -35,6 +43,17 @@ const GONE_PATHS = new Set([
 ]);
 
 const REDIRECTS = new Map([
+  ["/research/gis-capacity-government-sector", "/bibliography/"],
+  ["/research/physics-era-structure-interface", "/bibliography/"],
+  ["/books.html/era-of-stupidity-citizen-not-found.html", "/books/"],
+  ["/record/sitemap.xml", "/sitemap.xml"],
+  ["/record/feed.xml", "/feed.xml"],
+  ["/books/feed.xml", "/feed.xml"],
+  ["/hi/supreme-court", "/intelligence/meity-digital-governance/"],
+  ["/hi/about", "/about/"],
+  ["/hi/governance-record/cmgrams", "/intelligence/cpgrams-closure-without-relief/"],
+  ["/hi/research", "/research-datasets/"],
+
   ["/connect.html", "/about/#contact"],
   ["/connect", "/contact/"],
   ["/record.html", "/intelligence/"],
@@ -80,10 +99,7 @@ const REDIRECTS = new Map([
 ]);
 
 const PREFIX_REDIRECTS = [
-  ["/record/medium-", "/news/"],
-  ["/research/", "/research-datasets/"],
   ["/books.html/", "/books/"],
-  ["/hi/", "/"],
 ];
 
 function responseHeaders(extra = {}) {
@@ -124,7 +140,7 @@ export async function onRequest(context) {
   catch { return new Response("Bad request", {status: 400}); }
   if (/^\/newsroom-admin(?:\/|$)/.test(decodedPath.replace(/\/+/g, "/"))) return newsroomPage(context);
 
-  if (GONE_PATHS.has(path) || path.startsWith("/assets/records/")) {
+  if (GONE_PATHS.has(path) || decodedPath.startsWith("/assets/records/") || (!redirectTarget && (decodedPath.startsWith("/hi/") || decodedPath.startsWith("/record/medium-") || decodedPath.startsWith("/research/")))) {
     return new Response(GONE_HTML, {
       status: 410,
       headers: responseHeaders({

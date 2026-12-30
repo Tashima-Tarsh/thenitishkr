@@ -2,7 +2,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { changedUrls, sitemapUrls, archiveChangedFiles, sitemapRevisedArticles } from "./indexnow-changes.mjs";
+import { changedUrls, sitemapUrls, sitemapRevisedArticles } from "./indexnow-changes.mjs";
 
 const payload = JSON.parse(fs.readFileSync(".build/indexnow-payload.json", "utf8"));
 const base = process.env.INDEXNOW_BASE_SHA || "";
@@ -72,9 +72,6 @@ if (!base || /^0+$/.test(base)) {
   const oldBlobs = sourceBlobs(base),
     newBlobs = sourceBlobs("HEAD");
   const files = [...new Set([...oldBlobs.keys(), ...newBlobs.keys()])].filter((name) => oldBlobs.get(name) !== newBlobs.get(name));
-  const archiveChanges = archiveChangedFiles(git(["diff","--name-only",base,"HEAD","--","scripts/substack-archive","scripts/substack-records"]).trim().split("\n"));
-  files.push(...archiveChanges);
-  if (archiveChanges.length) files.push("news/index.html","index.html");
   // Build-time templates change canonical HTML even when site/ files stay unchanged.
   const generated = git(["diff", "--name-only", base, "HEAD", "--", "scripts/reader-release.mjs", "scripts/chronology.tsv"]);
   if (generated.trim()) {

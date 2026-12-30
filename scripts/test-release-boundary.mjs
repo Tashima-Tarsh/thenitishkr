@@ -17,9 +17,7 @@ test("release preserves every public source route and asset", () => {
       assert.deepEqual(fs.readFileSync(path.join("dist", name)), fs.readFileSync(path.join("site", name)), "Unexpected asset change: " + name);
     }
   }
-  const distNonSynced = files("dist").filter(name => name.endsWith(".html") && !fs.readFileSync(path.join("dist", name), "utf8").includes("substack-sync")).length;
-  const siteNonSynced = source.filter(name => name.endsWith(".html") && !fs.readFileSync(path.join("site", name), "utf8").includes("substack-sync")).length;
-  assert.equal(distNonSynced, siteNonSynced);
+  assert.equal(files("dist").filter(name => name.endsWith(".html")).length, source.filter(name => name.endsWith(".html")).length);
 });
 test("generated artifacts exist only in the build output", () => {
   for (const name of ["sitemap.xml", "news-sitemap.xml", "image-sitemap.xml", "feed.xml", "api/news.json"]) {
@@ -40,7 +38,7 @@ test("release includes canonical distribution links and reader attribution", () 
   assert.equal(fs.readFileSync("dist/atom.xml","utf8").split("<entry>").length-1,list.length);
   for (const {canonical,drafts} of list) {
     const page = fs.readFileSync(path.join("dist",new URL(canonical).pathname,"index.html"),"utf8");
-    for (const token of ['data-subscribe="intro"', 'data-subscribe="end"', 'data-reader-copy=', '/assets/js/readers.js']) assert.ok(page.includes(token),canonical+" "+token);
+    for (const token of ['data-feed-link="intro"', 'data-feed-link="end"', 'data-reader-copy=', '/assets/js/readers.js']) assert.ok(page.includes(token),canonical+" "+token);
     for(const [network,{url}] of Object.entries(drafts)) {
       assert.equal(url.split("?")[0],canonical);
       assert.equal(new URL(url).searchParams.get("utm_source"),network);
@@ -65,7 +63,7 @@ test("release includes canonical distribution links and reader attribution", () 
   for(const hub of ["intelligence/meity-digital-governance/index.html","disha/index.html","digital-arrest-data-harm/index.html","books/index.html"]) {
     const h=fs.readFileSync(path.join("dist",hub),"utf8");
     assert.ok(h.includes("/news/the-silent-citizen-price-tag-patronage/#source-index"),"Chronology link missing on "+hub);
-    assert.ok(h.includes("data-subscribe="),"Subscribe CTA missing on "+hub);
+    assert.ok(h.includes("data-feed-link="),"RSS CTA missing on "+hub);
   }
 });
 
@@ -87,7 +85,7 @@ test("release uses the native newsroom without a separate CMS application", () =
   assert.doesNotMatch(release, /sync-payload-articles|PAYLOAD_CMS_URL|cms\.thenitishkr\.in/);
   assert.doesNotMatch(compose, /payload-cms|PAYLOAD_SECRET|\.\.\/cms/);
   assert.doesNotMatch(proxy, /payload-cms/);
-  for (const file of ["functions/api/newsroom.js", "site/newsroom-admin/index.html", "scripts/newsroom.mjs", "migrations/0001_initial.sql", "scripts/sync-substack.mjs"]) {
+  for (const file of ["functions/api/newsroom.js", "site/newsroom-admin/index.html", "scripts/newsroom.mjs", "migrations/0001_initial.sql"]) {
     assert.ok(fs.existsSync(file), "Native publishing dependency missing: " + file);
   }
 });
