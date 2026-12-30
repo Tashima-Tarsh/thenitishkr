@@ -25,20 +25,10 @@ Corrections and clarifications are welcome. Personal information and sensitive r
 
 This repository maintains the website and its published material. Technical and contribution guidance is available in [the project documentation](docs/) and [contribution guidance](.github/CONTRIBUTING.md).
 
-### Substack publishing
+### Website-first publishing (Git only)
 
-Substack is the source of public article content only. Scheduled production runs
-check the official RSS feed, validate incoming XML, and commit changed records
-under `scripts/substack-archive/` before deploying. Releases render the existing
-durable cache, archived items, and reviewed editorial records into native
-`/news/<slug>/` pages, without contacting Substack during a build.
-A 403, malformed feed, missing date or incomplete article fails the refresh;
-the last deployed website and Git history remain available. A manual production
-run can retry the feed or deploy verified archive content without it.
+The canonical source is the static article under `site/news/<slug>/index.html`. Edit existing HTML directly through a Git branch and reviewed pull request; no CMS, admin UI, publishing API, Payload, or Substack feed ingestion is required. New eligible NewsArticle pages are discovered through their canonical metadata during the build. Copy the published canonical article link to Substack manually when desired.
 
-Previously reviewed editorial snapshots and curated native pages are not
-overwritten automatically. The public feed may omit paid content, embedded
-media, or old posts/revisions; the importer does not scrape around access
-controls. Revision timestamps for changed records describe observed changes,
-not an unverified upstream edit time. The Actions run records ingestion and
-release results; the public repository means Actions logs are not private.
+Run `npm run release`, `npm run test:seo`, `npm run audit`, `npm run audit:content`, `npm run validate:sitemap` and `npm run crawl:seo` before publishing. Production deployment verifies current and historical URLs before submitting changed eligible URLs to IndexNow. Google indexing is an independent outcome; see the read-only verification instructions in [deployment guidance](docs/DEPLOYMENT-AND-ENV.md).
+
+The retired `/newsroom-admin` and `/api/newsroom` routes return 410. Existing public articles, author records, dates, references and historical URL dispositions are preserved. Existing private drafts/media in external storage are not deleted by this repository change.

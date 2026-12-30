@@ -1,0 +1,22 @@
+name: Search Console verification (read-only)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: npm run release
+      - name: Inspect canonical URLs and collect query metrics
+        env:
+          GSC_SITE_URL: ${{ vars.GSC_SITE_URL }}
+          GSC_ACCESS_TOKEN: ${{ secrets.GSC_ACCESS_TOKEN }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+        run: npm run verify:search
+      # Query analytics may contain sensitive user-specific data. Do not publish
+      # raw reports as public-repository artifacts; only log aggregate counts.

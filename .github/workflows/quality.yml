@@ -34,6 +34,9 @@ jobs:
       - name: Test publication date rules
         run: npm run test:seo
 
+      - name: Verify visible FAQ parity and static editorial structure
+        run: npm run audit:content
+
       - name: Validate final discovery artifacts
         run: npm run validate:sitemap
 

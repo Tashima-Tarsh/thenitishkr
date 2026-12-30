@@ -193,6 +193,22 @@ const feedPages = pages
 const allNewsPages = pages
   .filter(p => p.indexable && !p.placeholder && p.newsEligible && Number.isFinite(Date.parse(p.published)) && Date.parse(p.published) <= discoveryTime.getTime())
   .sort((a, b) => new Date(b.published) - new Date(a.published));
+// New static articles are discoverable on the public news hub without any write API.
+const newsHubFile = "news/index.html";
+if (fs.existsSync(newsHubFile)) {
+  const hub = read(newsHubFile);
+  const marker = "<!-- newsroom-native-articles -->";
+  const missing = allNewsPages.filter(p => !hub.includes('href="' + new URL(p.url).pathname + '"'));
+  if (missing.length) {
+    if (!hub.includes(marker)) throw new Error("Missing static news listing insertion point");
+    const cards = missing.map(p => {
+      const url = escapeXml(new URL(p.url).pathname);
+      const absolute = absoluteImageUrl(p.image);
+      return `<article class="news-record-card"><a class="news-record-image" href="${url}"><img src="${escapeXml(absolute)}" alt="${escapeXml(p.newsTitle)}" loading="lazy" decoding="async"></a><div class="news-record-body"><div class="news-record-meta"><span>Dispatch</span><time datetime="${escapeXml(p.published)}">${escapeXml(new Date(p.published).toISOString().slice(0,10))}</time></div><h2><a href="${url}">${escapeXml(p.newsTitle)}</a></h2><p>${escapeXml(p.description)}</p><a class="record-link" href="${url}">Read the article</a></div></article>`;
+    }).join("\n");
+    fs.writeFileSync(newsHubFile, hub.replace(marker, marker + "\n" + cards));
+  }
+}
 const freshNewsPages = allNewsPages
   .filter(p => isRecentPublication(p.published, discoveryTime.getTime()))
   .slice(0, 1000);

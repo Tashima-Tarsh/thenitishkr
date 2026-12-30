@@ -76,16 +76,10 @@ test("visibility release includes llms-full.txt and contextual internal links on
   assert.ok(sampleNews.includes('data-related-links="true"'), "Related links missing on /news/ dispatch");
 });
 
-test("release uses the native newsroom without a separate CMS application", () => {
-  assert.ok(!fs.existsSync("cms"), "Obsolete CMS application must be absent");
-  assert.ok(!fs.existsSync("scripts/sync-payload-articles.mjs"), "Obsolete external importer must be absent");
-  const release = fs.readFileSync("scripts/prepare-release.mjs", "utf8");
-  const compose = fs.readFileSync("aws-stack/docker-compose.yml", "utf8");
-  const proxy = fs.readFileSync("aws-stack/Caddyfile", "utf8");
-  assert.doesNotMatch(release, /sync-payload-articles|PAYLOAD_CMS_URL|cms\.thenitishkr\.in/);
-  assert.doesNotMatch(compose, /payload-cms|PAYLOAD_SECRET|\.\.\/cms/);
-  assert.doesNotMatch(proxy, /payload-cms/);
-  for (const file of ["functions/api/newsroom.js", "site/newsroom-admin/index.html", "scripts/newsroom.mjs", "migrations/0001_initial.sql"]) {
-    assert.ok(fs.existsSync(file), "Native publishing dependency missing: " + file);
+test("the release is Git-authored and has no CMS or editorial write API", () => {
+  for (const file of ["cms","site/newsroom-admin","dist/newsroom-admin","functions/api/newsroom.js","functions/api/newsroom","scripts/newsroom-auth.mjs","scripts/sync-payload-articles.mjs"]) {
+    assert.ok(!fs.existsSync(file) || (fs.statSync(file).isDirectory() && fs.readdirSync(file).length === 0), "Retired CMS dependency: " + file);
   }
+  const release=fs.readFileSync("scripts/prepare-release.mjs","utf8");
+  assert.doesNotMatch(release,/build-newsroom-index|sync-payload-articles|PAYLOAD_CMS_URL/);
 });

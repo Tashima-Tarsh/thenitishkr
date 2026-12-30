@@ -1,5 +1,3 @@
-import { onRequest as newsroomPage } from '../scripts/newsroom-page.mjs';
-
 const GONE_HTML = `<!doctype html>
 <html lang="en-IN">
 <head>
@@ -138,7 +136,11 @@ export async function onRequest(context) {
   let decodedPath;
   try { decodedPath = decodeURIComponent(path).toLowerCase(); }
   catch { return new Response("Bad request", {status: 400}); }
-  if (/^\/newsroom-admin(?:\/|$)/.test(decodedPath.replace(/\/+/g, "/"))) return newsroomPage(context);
+  if (/^\/(?:newsroom-admin|api\/newsroom)(?:\/|$)/.test(decodedPath.replace(/\/+/g, "/"))) {
+    return new Response("Editorial interface permanently retired. Articles remain available at /news/.", {
+      status: 410, headers: responseHeaders({ "content-type": "text/plain; charset=UTF-8", "cache-control": "no-store" }),
+    });
+  }
 
   if (GONE_PATHS.has(path) || decodedPath.startsWith("/assets/records/") || (!redirectTarget && (decodedPath.startsWith("/hi/") || decodedPath.startsWith("/record/medium-") || decodedPath.startsWith("/research/")))) {
     return new Response(GONE_HTML, {
