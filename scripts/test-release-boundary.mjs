@@ -68,3 +68,12 @@ test("release includes canonical distribution links and reader attribution", () 
     assert.ok(h.includes("data-subscribe="),"Subscribe CTA missing on "+hub);
   }
 });
+
+test("visibility release includes llms-full.txt and contextual internal links on /news/ dispatches", () => {
+  const llmsFull = fs.readFileSync("dist/llms-full.txt", "utf8");
+  assert.ok(llmsFull.includes("Complete Approved Publications Index"), "llms-full.txt index missing");
+  const modelBillHub = fs.readFileSync("dist/article-12/index.html", "utf8");
+  assert.ok(modelBillHub.includes("/digital-constitutional-personhood/model-bill-2026/"), "Model Bill link missing on Article 12 hub");
+  const sampleNews = fs.readFileSync("dist/news/cyber-pandemic-has-it-entered-india/index.html", "utf8");
+  assert.ok(sampleNews.includes('data-related-links="true"'), "Related links missing on /news/ dispatch");
+});
