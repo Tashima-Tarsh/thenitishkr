@@ -28,7 +28,7 @@ Optional: configure `NEWSROOM_AI_URL` as the complete HTTPS OpenAI-compatible ch
 
 ## Editorial integration and third-party software
 
-The free implementation deliberately does not host Payload, the full BlogPilot studio or a second CMS database. It incorporates selected editorial checks and an AI brief informed by the following projects, without installing their entire stacks or promising rankings:
+The free implementation uses the native Git-backed newsroom exclusively; it does not host the full BlogPilot studio or a second CMS database. It incorporates selected editorial checks and an AI brief informed by the following projects, without installing their entire stacks or promising rankings:
 
 - [BlogPilot AI (MIT)](https://github.com/IamRamgarhia/BlogPilot-Open-Source-AI-SEO-Content-Studio): metadata guidance, section structure, evidence, search intent, optional AI review. Its full app has a separate database and local-trust authentication model. If used on a trusted local machine, run it separately and import reviewed text through the editor.
 - [Publishing Skills (MIT-0)](https://github.com/AutomateLab-tech/publishing-skills): topic research, drafting and editorial workflow. Its static adapter produces files but is not automatically authorized to commit to main. Agent instructions: prepare a draft; never fabricate citations, dates, allegations or translations; require human review before public release.

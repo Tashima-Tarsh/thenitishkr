@@ -1,11 +1,3 @@
-aws-cms.{$BASE_DOMAIN} {
-  reverse_proxy payload-cms:3000
-}
-
-cms.{$BASE_DOMAIN} {
-  reverse_proxy payload-cms:3000
-}
-
 mail.{$BASE_DOMAIN} {
   reverse_proxy listmonk:9000
 }

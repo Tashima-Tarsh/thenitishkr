@@ -21,34 +21,6 @@ services:
     volumes:
       - redis_data:/data
 
-  payload-cms:
-    build:
-      context: ../cms
-      dockerfile: Dockerfile
-    restart: unless-stopped
-    depends_on:
-      postgres:
-        condition: service_healthy
-    environment:
-      NODE_ENV: production
-      PAYLOAD_SECRET: ${PAYLOAD_SECRET}
-      DATABASE_URI: postgresql://${POSTGRES_USER:-thenitishkr}:${POSTGRES_PASSWORD}@postgres:5432/payload
-      CLERK_PUBLISHABLE_KEY: ${CLERK_PUBLISHABLE_KEY}
-      CLERK_FRONTEND_API: ${CLERK_FRONTEND_API}
-      NEWSROOM_ALLOWED_EMAIL: ${NEWSROOM_ALLOWED_EMAIL:-nitish@thenitishkr.in}
-      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID}
-      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY}
-      BEDROCK_REGION: ${BEDROCK_REGION:-us-east-1}
-      BEDROCK_MODEL_ID: ${BEDROCK_MODEL_ID:-us.amazon.nova-pro-v1:0}
-      SEO_ENGINE_URL: http://seo-engine:8000
-      S3_BUCKET: thenitishkr-cms-media-051372063641
-      S3_REGION: ap-south-1
-      LISTMONK_URL: http://listmonk:9000
-      UMAMI_URL: http://umami:3000
-      POSTIZ_URL: http://postiz:5000
-    ports:
-      - "3000:3000"
-
   listmonk:
     image: listmonk/listmonk:latest
     restart: unless-stopped
