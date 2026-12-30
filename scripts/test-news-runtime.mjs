@@ -28,3 +28,20 @@ test("legacy 404 URLs 301-redirect and retired /assets/records/ return 410 Gone"
   const gone = await onRequest({ request: new Request("https://thenitishkr.in/assets/records/intelligence/old.pdf"), next: async () => new Response("miss", { status: 404 }) });
   assert.equal(gone.status, 410);
 });
+
+test("www.thenitishkr.in collapses redirect target and trailing slash in 1 hop with HSTS", async () => {
+  const cases = [
+    ["https://www.thenitishkr.in/", "https://thenitishkr.in/"],
+    ["https://www.thenitishkr.in/about", "https://thenitishkr.in/about/"],
+    ["https://www.thenitishkr.in/disha/?utm_source=test", "https://thenitishkr.in/disha/?utm_source=test"],
+    ["https://www.thenitishkr.in/what-is-disha.html", "https://thenitishkr.in/disha/"],
+    ["https://www.thenitishkr.in/robots.txt", "https://thenitishkr.in/robots.txt"],
+    ["https://www.thenitishkr.in/api/publications.json", "https://thenitishkr.in/api/publications.json"],
+  ];
+  for (const [input, expected] of cases) {
+    const res = await onRequest({ request: new Request(input), next: async () => new Response("unexpected", { status: 200 }) });
+    assert.equal(res.status, 301, input);
+    assert.equal(res.headers.get("location"), expected, input);
+    assert.equal(res.headers.get("strict-transport-security"), "max-age=31536000; includeSubDomains", input);
+  }
+});
