@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: production
@@ -26,24 +27,22 @@ jobs:
         with:
           node-version: 22
 
-      - name: Compare deployed commit
+      - name: Compare last verified production release
         id: plan
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
-          PROJECT: ${{ vars.CLOUDFLARE_PAGES_PROJECT }}
+          GH_TOKEN: ${{ github.token }}
           PUSH_BASE: ${{ github.event.before }}
         run: |
           set -euo pipefail
-          previous=$(curl --fail --silent --show-error --max-time 20 \
-            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
-            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PROJECT" |
-            jq -er 'select(.success) | .result.canonical_deployment.deployment_trigger.metadata.commit_hash // ""')
-          if ! [[ "$previous" =~ ^[0-9a-f]{40}$ ]] || ! git cat-file -e "$previous^{commit}" 2>/dev/null; then
+          # A deployment may succeed before live verification or IndexNow fails.
+          # Use a completed successful release, not merely the deployed commit.
+          previous=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/production.yml/runs?branch=main&status=success&per_page=10" \
+            --jq '.workflow_runs[0].head_sha // ""')
+          if ! [[ "$previous" =~ ^[0-9a-f]{40}$ ]] || ! git merge-base --is-ancestor "$previous" HEAD; then
             previous="$PUSH_BASE"
           fi
           echo "base=$previous" >> "$GITHUB_OUTPUT"
-
+          echo "IndexNow baseline: ${previous:-unavailable}"
 
       - name: Prepare production artifact
         run: npm run release
@@ -141,4 +140,4 @@ jobs:
       - name: Record failed publishing attempt
         if: failure()
         run: |
-          echo "Publishing attempt failed. Inspect the failing step; the previous verified production remains live." >> "$GITHUB_STEP_SUMMARY"
+          echo "Publishing attempt failed. Inspect the failing step: deployment may already be live, but post-deployment verification or notification has not completed." >> "$GITHUB_STEP_SUMMARY"
