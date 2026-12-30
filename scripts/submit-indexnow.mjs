@@ -2,7 +2,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { changedUrls, sitemapUrls } from "./indexnow-changes.mjs";
+import { changedUrls, sitemapUrls, archiveChangedFiles, sitemapRevisedArticles } from "./indexnow-changes.mjs";
 
 const payload = JSON.parse(fs.readFileSync(".build/indexnow-payload.json", "utf8"));
 const base = process.env.INDEXNOW_BASE_SHA || "";
@@ -11,18 +11,21 @@ const preDeploySitemapPath = ".build/pre-deploy-sitemap.xml";
 
 if (!base || /^0+$/.test(base)) {
   if (fs.existsSync(preDeploySitemapPath)) {
-    const prevUrls = new Set(sitemapUrls(fs.readFileSync(preDeploySitemapPath, "utf8")));
+    const previousXml = fs.readFileSync(preDeploySitemapPath, "utf8");
+    const prevUrls = new Set(sitemapUrls(previousXml));
     if (!prevUrls.has("https://thenitishkr.in/")) {
       console.log("IndexNow skipped: invalid pre-deploy sitemap. No full-site resubmission.");
       process.exit(0);
     }
     const added = payload.urlList.filter((u) => !prevUrls.has(u));
-    if (!added.length) {
+    const revised = fs.existsSync("dist/sitemap.xml") ? sitemapRevisedArticles(previousXml, fs.readFileSync("dist/sitemap.xml","utf8")) : [];
+    const changed = [...new Set([...added,...revised])];
+    if (!changed.length) {
       console.log("IndexNow: no new URLs compared to pre-deploy live sitemap.");
       process.exit(0);
     }
-    payload.urlList = added;
-    console.log("IndexNow: detected " + added.length + " new URL(s) vs pre-deploy live sitemap.");
+    payload.urlList = changed;
+    console.log("IndexNow: detected " + added.length + " new and " + revised.length + " revised URL(s) vs pre-deploy live sitemap.");
   } else {
     console.log("IndexNow skipped: no previous release commit or pre-deploy sitemap was supplied. No full-site resubmission.");
     process.exit(0);
@@ -31,6 +34,10 @@ if (!base || /^0+$/.test(base)) {
   if (!/^[0-9a-f]{40}$/i.test(base)) throw new Error("Invalid IndexNow comparison commit");
   const git = (args) => execFileSync("git", args, { encoding: "utf8" });
   function previousSitemap() {
+    if (!dryRun && fs.existsSync(preDeploySitemapPath)) {
+      const live = fs.readFileSync(preDeploySitemapPath,"utf8");
+      if (sitemapUrls(live).includes("https://thenitishkr.in/")) return live;
+    }
     try {
       return git(["show", base + ":sitemap.xml"]);
     } catch {}
@@ -65,6 +72,9 @@ if (!base || /^0+$/.test(base)) {
   const oldBlobs = sourceBlobs(base),
     newBlobs = sourceBlobs("HEAD");
   const files = [...new Set([...oldBlobs.keys(), ...newBlobs.keys()])].filter((name) => oldBlobs.get(name) !== newBlobs.get(name));
+  const archiveChanges = archiveChangedFiles(git(["diff","--name-only",base,"HEAD","--","scripts/substack-archive","scripts/substack-records"]).trim().split("\n"));
+  files.push(...archiveChanges);
+  if (archiveChanges.length) files.push("news/index.html","index.html");
   // Build-time templates change canonical HTML even when site/ files stay unchanged.
   const generated = git(["diff", "--name-only", base, "HEAD", "--", "scripts/reader-release.mjs", "scripts/chronology.tsv"]);
   if (generated.trim()) {

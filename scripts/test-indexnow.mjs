@@ -38,3 +38,16 @@ test("scheduled IndexNow runs submit additions only, even without a push SHA", t
   assert.match(preview("<urlset>"+root+"<url><loc>"+site+"/new/</loc></url></urlset>"), /no new URLs/);
   assert.match(preview("<html>Gateway error</html>"), /No full-site resubmission/);
 });
+
+test("archived article revisions map to existing canonical news URLs", async () => {
+  const {archiveChangedFiles}=await import("./indexnow-changes.mjs");
+  const result=archiveChangedFiles(["scripts/substack-archive/new-post.xml","scripts/substack-records/reviewed-post.xml","scripts/substack-archive/../unexpected.xml","scripts/other.mjs"]);
+  assert.deepEqual(result,["news/new-post/index.html","news/reviewed-post/index.html"]);
+  assert.deepEqual(changedUrls([site+"/news/new-post/"],[site+"/news/new-post/"],result),[site+"/news/new-post/"]);
+});
+
+test("fallback sitemap detects a revised article even without the previous Git SHA", async () => {
+  const {sitemapRevisedArticles}=await import("./indexnow-changes.mjs");
+  const row=(slug,date)=>`<url><loc>${site}/news/${slug}/</loc><lastmod>${date}</lastmod></url>`;
+  assert.deepEqual(sitemapRevisedArticles(row("same","2026-12-29T00:00:00.000Z")+row("updated","2026-12-29T00:00:00.000Z"),row("same","2026-12-29T00:00:00.000Z")+row("updated","2026-12-30T11:00:00.000Z")),[site+"/news/updated/"]);
+});

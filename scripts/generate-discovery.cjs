@@ -98,6 +98,8 @@ function modifiedFor(file) {
 const pages = findHtmlPages().map(file => {
   const html = read(file);
   const modified = modifiedFor(file);
+  const observed = dateModifiedOf(html);
+  const archiveDate = html.includes('name="article-source-sha256"') && Number.isFinite(Date.parse(observed)) ? new Date(observed).toISOString() : null;
   return {
     file,
     url: canonicalFor(file),
@@ -111,7 +113,7 @@ const pages = findHtmlPages().map(file => {
     modifiedArticle: dateModifiedOf(html),
     indexable: isIndexable(file, html),
     modified,
-    modifiedDate: modified.slice(0, 10),
+    modifiedDate: archiveDate || modified.slice(0, 10),
     newsEligible: (() => {
       const pathName = file.replace(/\\/g, "/").replace(/(?:index)?\.html$/, "").replace(/\/$/, "");
       return pathName.startsWith("news/") && /"@type"\s*:\s*(?:"(?:Analysis|Opinion)?NewsArticle"|\[[^\]]*"(?:Analysis|Opinion)?NewsArticle")/i.test(html);
