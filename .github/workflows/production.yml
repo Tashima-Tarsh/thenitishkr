@@ -4,13 +4,6 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-    inputs:
-      refresh_feed:
-        description: 'Check Substack before deploying'
-        type: boolean
-        default: true
-  schedule:
-    - cron: '7,22,37,52 * * * *'
 
 permissions:
   contents: read
@@ -23,8 +16,6 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     environment: production
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v6
         with:
@@ -35,14 +26,7 @@ jobs:
         with:
           node-version: 22
 
-      - name: Refresh authoritative Substack feed
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_feed)
-        run: |
-          set -euo pipefail
-          npm run refresh:substack | tee "$RUNNER_TEMP/substack-sync.log"
-          tail -1 "$RUNNER_TEMP/substack-sync.log" >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Compare archive and deployed commit
+      - name: Compare deployed commit
         id: plan
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -59,55 +43,29 @@ jobs:
             previous="$PUSH_BASE"
           fi
           echo "base=$previous" >> "$GITHUB_OUTPUT"
-          archive_changed=false
-          if [[ -n "$(git status --porcelain -- scripts/substack-archive)" ]]; then
-            archive_changed=true
-          fi
-          echo "archive_changed=$archive_changed" >> "$GITHUB_OUTPUT"
-          if [[ "$GITHUB_EVENT_NAME" == "schedule" && "$archive_changed" == false && "$previous" == "$(git rev-parse HEAD)" ]]; then
-            echo "needed=false" >> "$GITHUB_OUTPUT"
-            echo "Feed validated; no changes and production commit matches." >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo "needed=true" >> "$GITHUB_OUTPUT"
-          fi
+
 
       - name: Prepare production artifact
-        if: steps.plan.outputs.needed == 'true'
         run: npm run release
 
       - name: Validate release
-        if: steps.plan.outputs.needed == 'true'
         run: npm run audit
 
       - name: Validate final discovery artifacts
-        if: steps.plan.outputs.needed == 'true'
         run: |
           npm run test:seo
           npm run validate:sitemap
 
       - name: Independent release crawl
-        if: steps.plan.outputs.needed == 'true'
         run: npm run crawl:seo
 
-      - name: Persist verified article archive
-        if: steps.plan.outputs.needed == 'true' && steps.plan.outputs.archive_changed == 'true'
-        run: |
-          set -euo pipefail
-          git add -- scripts/substack-archive
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Archive validated Substack dispatches"
-          # A concurrent human push causes a safe failure; never force push.
-          git push origin HEAD:main
-
       - name: Snapshot pre-deploy live sitemap for IndexNow diff
-        if: steps.plan.outputs.needed == 'true'
         run: curl -fsSL --max-time 15 "https://thenitishkr.in/sitemap.xml" > .build/pre-deploy-sitemap.xml || rm -f .build/pre-deploy-sitemap.xml
 
       - name: Install Wrangler
-        if: steps.plan.outputs.needed == 'true'
         run: npm install --prefix "$RUNNER_TEMP/pages" --no-audit --no-fund wrangler@4.177.0
 
       - name: Deploy exact main commit
-        if: steps.plan.outputs.needed == 'true'
         id: deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -124,7 +82,6 @@ jobs:
           echo "deployment-url=${url:-https://$PROJECT.pages.dev}" >> "$GITHUB_OUTPUT"
 
       - name: Ensure www is attached to the Pages project
-        if: steps.plan.outputs.needed == 'true'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
@@ -148,21 +105,20 @@ jobs:
           fi
 
       - name: Wait for custom domain propagation
-        if: steps.plan.outputs.needed == 'true'
         run: sleep 20
 
       - name: Verify every live canonical URL
-        if: steps.plan.outputs.needed == 'true'
         run: npm run verify:live
 
+      - name: Verify historical URL disposition and retired proxy
+        run: node scripts/verify-historical-live.mjs
+
       - name: Submit changed URLs to IndexNow
-        if: steps.plan.outputs.needed == 'true'
         env:
           INDEXNOW_BASE_SHA: ${{ steps.plan.outputs.base }}
         run: npm run indexnow
 
       - name: Publish release summary
-        if: steps.plan.outputs.needed == 'true'
         run: |
           {
             echo "## Production release"
@@ -179,4 +135,4 @@ jobs:
       - name: Record failed publishing attempt
         if: failure()
         run: |
-          echo "Publishing attempt failed. Inspect the failing step; the previous verified archive remains in Git." >> "$GITHUB_STEP_SUMMARY"
+          echo "Publishing attempt failed. Inspect the failing step; the previous verified production remains live." >> "$GITHUB_STEP_SUMMARY"

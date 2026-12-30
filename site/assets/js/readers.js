@@ -30,17 +30,17 @@
   document.addEventListener('click',event=>{
     const a=event.target.closest('a[href]');
     if(!a) return;
-    if(a.dataset.subscribe) emit('subscribe_click',{placement:a.dataset.subscribe});
+    if(a.dataset.feedLink || a.pathname==='/feed.xml') emit('rss_click',{placement:a.dataset.feedLink || 'link'});
     else if(a.dataset.network || a.matches('[data-share-x],[data-share-linkedin]'))
       emit('share_click',{method:a.dataset.network || (a.hasAttribute('data-share-x')?'x':'linkedin')});
     else if(a.origin===location.origin && a.pathname==='/disha/') emit('disha_visit');
     else if(a.closest('.reader-lead')) emit('lead_click');
     else if(a.closest('#source-index') || a.pathname.endsWith('.pdf') ||
-      a.pathname.startsWith('/intelligence/') || (a.closest('.substack-body') && a.origin!==location.origin))
+      a.pathname.startsWith('/intelligence/') || (a.closest('.archive-body') && a.origin!==location.origin))
       emit('evidence_open',{placement:a.closest('#source-index')?'chronology':'body'});
   });
   if(!article) return;
-  const end=document.querySelector('.substack-body') || article.closest('article') || main;
+  const end=document.querySelector('.archive-body') || article.closest('article') || main;
   const seen=new Set();
   function once(name){if(!seen.has(name)){seen.add(name);emit(name);}}
   function depth(){

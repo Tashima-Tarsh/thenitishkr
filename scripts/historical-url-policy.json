@@ -1,0 +1,932 @@
+[
+  {
+    "path": "/intelligence/documents/intelligence-report-visual/disha",
+    "status": 301,
+    "target": "/disha/"
+  },
+  {
+    "path": "/intelligence/documents/intelligence-report-visual/article-12",
+    "status": 301,
+    "target": "/article-12/"
+  },
+  {
+    "path": "/record/medium-india-s-unfinished-cyber-governance-investigation",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/research/gis-capacity-government-sector",
+    "status": 301,
+    "target": "/bibliography/"
+  },
+  {
+    "path": "/record/medium-india-followed-the-money-he-followed-the-data",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/forensic-investigation-report.docx",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/record/public-records.html",
+    "status": 301,
+    "target": "/research-datasets/"
+  },
+  {
+    "path": "/what-is-disha.html",
+    "status": 301,
+    "target": "/disha/"
+  },
+  {
+    "path": "/authors/",
+    "status": 301,
+    "target": "/authors/nitish-kumar/"
+  },
+  {
+    "path": "/assets/records/intelligence/cyber-crime-investigation-evidence-record.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/feed.xml",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/record/medium-supreme-court-seeks-examination-of-pil-on-india-s-digital-security-risks-additional-techni",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/security.txt",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/books.html/era-of-stupidity-citizen-not-found.html",
+    "status": 301,
+    "target": "/books/"
+  },
+  {
+    "path": "/record",
+    "status": 301,
+    "target": "/intelligence/"
+  },
+  {
+    "path": "/assets/records/intelligence/sitemap.xml",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/intelligence/documents/intelligence-report-visual/intelligence",
+    "status": 301,
+    "target": "/intelligence/"
+  },
+  {
+    "path": "/what-is-cyber-evidence",
+    "status": 301,
+    "target": "/digital-arrest-data-harm/evidence-checklist/"
+  },
+  {
+    "path": "/hi/future-lab",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/what-is-sleeping-guardians",
+    "status": 301,
+    "target": "/books/"
+  },
+  {
+    "path": "/assets/records/intelligence/supreme-court-application-digital-identity-hijacking-investigation-and-constitutional-breach-evidence.docx",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/record/intelligence",
+    "status": 301,
+    "target": "/intelligence/"
+  },
+  {
+    "path": "/assets/records/intelligence/pil-digital-dacoity-scindia-final-format.docx",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/research/physics-era-structure-interface",
+    "status": 301,
+    "target": "/bibliography/"
+  },
+  {
+    "path": "/nitish-kumar-thenitishkr-not-bihar-politician",
+    "status": 301,
+    "target": "/about/"
+  },
+  {
+    "path": "/record/sitemap.xml",
+    "status": 301,
+    "target": "/sitemap.xml"
+  },
+  {
+    "path": "/assets/records/intelligence/evidence-appendix-india-cybercrime-2018-2026.docx",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/prosecution-strategy-analysis-digital-identity-hijacking-case-multi-jurisdictional-approaches.docx",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/record/feed.xml",
+    "status": 301,
+    "target": "/feed.xml"
+  },
+  {
+    "path": "/record/pmo-cpgrams.html",
+    "status": 301,
+    "target": "/intelligence/pmo-grievance/"
+  },
+  {
+    "path": "/hi/supreme-court",
+    "status": 301,
+    "target": "/intelligence/meity-digital-governance/"
+  },
+  {
+    "path": "/media/social-visibility",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/sc-evidence-submission-sample-2026.docx",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/digital-constitutional-personhood",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/media",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/index",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/disha",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/pil-digital-dacoity-v2-complete.docx",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/pil-digital-dacoity-supreme-court-india.docx",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/privacy-policy",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/what-is-cyber-evidence.html",
+    "status": 301,
+    "target": "/digital-arrest-data-harm/evidence-checklist/"
+  },
+  {
+    "path": "/chronicle",
+    "status": 301,
+    "target": "/intelligence/"
+  },
+  {
+    "path": "/what-is-sleeping-guardians.html",
+    "status": 301,
+    "target": "/books/"
+  },
+  {
+    "path": "/assets/records/intelligence/pmo.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/meity-record-1.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/Letter%20to%20Home%20Minstry.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/jamui-rti-pending-status-public-record.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/intelligence-sir-constitutional-scam/article-12",
+    "status": 301,
+    "target": "/article-12/"
+  },
+  {
+    "path": "/assets/records/intelligence/home-ministry-digital-identity-national-security-representation.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/books/feed.xml",
+    "status": 301,
+    "target": "/feed.xml"
+  },
+  {
+    "path": "/assets/records/intelligence/MEITY%20GRIVENCE%20PMO.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/crime%20mapping.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/record/pmo-cpgrams",
+    "status": 301,
+    "target": "/intelligence/pmo-grievance/"
+  },
+  {
+    "path": "/hi/about",
+    "status": 301,
+    "target": "/about/"
+  },
+  {
+    "path": "/record/disha",
+    "status": 301,
+    "target": "/disha/"
+  },
+  {
+    "path": "/intelligence-sir-constitutional-scam/digital-constitutional-personhood",
+    "status": 301,
+    "target": "/digital-constitutional-personhood/"
+  },
+  {
+    "path": "/assets/records/intelligence/wp-crl-163-2026-evidence-pack-cag-police-records.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/cybercrime-mapping-evidence-record.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/cyber%20crime.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/intelligence-meity-digital-governance",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/inmobi-mkhoj-complete-investigation-dossier.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/cyber-evidence-record",
+    "status": 301,
+    "target": "/digital-arrest-data-harm/evidence-checklist/"
+  },
+  {
+    "path": "/supreme-court-meity-dpdp-act",
+    "status": 301,
+    "target": "/intelligence/meity-digital-governance/"
+  },
+  {
+    "path": "/assets/records/intelligence/jamui-rti-application-public-information-record.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/india-cybercrime-governance-failure-white-paper.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/niti-aayog-grievance-record.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/silverpush-inmobi-investigation-dossier.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/jamui-rti-first-appeal-2026.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/digital-arrest-data-recovery-india",
+    "status": 301,
+    "target": "/digital-arrest-data-harm/data-recovery/"
+  },
+  {
+    "path": "/assets/records/intelligence/india-cyber-scam-forensic-report-2017-2026.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/india-cybercrime-government-record-threat-model-sop-analysis-2026.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/india-research-notes.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/wiseassist-wisetouch-investigation-dossier.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/PMO%20GRIVENCE%20ROUTE%20MEITY.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/case-study-digital-dacoit-india-2018-2026.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/the-weaponization-of-identity-part-1-chapters-1-11.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/police-investigation-report-digital-identity-hijacking-and-cross-border-surveillance-networks-in-india-2012-2026.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/wp-crl-163-2026",
+    "status": 301,
+    "target": "/intelligence/meity-digital-governance/"
+  },
+  {
+    "path": "/assets/records/intelligence/Systematic%20Digital%20Identity%20Hijacking%20and%20Cross-Border%20Surveillance%20Networks%20in%20India%20(2012-2026).pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/mobile-surveillance-architecture-report-2017-2026.docx",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/wp-crl-163-2026-evidence-presentation-record.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/article-12-infected",
+    "status": 301,
+    "target": "/article-12/"
+  },
+  {
+    "path": "/era-of-stupidity-citizen-not-found",
+    "status": 301,
+    "target": "/books/"
+  },
+  {
+    "path": "/assets/records/intelligence/pil-annexure-book-evidence-traced-final.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/citizen-not-found",
+    "status": 301,
+    "target": "/intelligence/citizen-not-found/"
+  },
+  {
+    "path": "/assets/records/intelligence/foreign-adtech-surveillance-networks-in-india-silverpush-audio-beacons-and-cross-border-data-exploitation-analysis.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/wp-crl-163-2026-pil-draft-record.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/indias-cybercrime-governance-failure.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/media/",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/annexures/silverpush-forensic-audit-report-2026.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/india-cybercrime-case-study-2018-2026-data-pipeline-thesis-part-1.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/india-cybercrime-ecosystem-report-2014-2026.docx",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/annexures/cag-145-paras-articles-141-142.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/dangerous-apps-intelligence-report-2017-2026.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/AJIT%20DOVAL%20NSA.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/three-nbfc-forensic-investigation-2012-2026.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/forensic-investigation-report.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/digital-hacker-evidence-notes.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/india-cybercrime-case-study-2018-2026-data-pipeline-thesis.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/crime-annexures",
+    "status": 301,
+    "target": "/intelligence/documents/"
+  },
+  {
+    "path": "/assets/records/intelligence/india-cybercrime-ecosystem-report-2014-2026.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/disha-intelligence-architecture",
+    "status": 301,
+    "target": "/disha/"
+  },
+  {
+    "path": "/assets/records/intelligence/evidence-pack.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/intelligence-ndma-disaster-governance",
+    "status": 301,
+    "target": "/intelligence/ndma-disaster-governance/"
+  },
+  {
+    "path": "/assets/records/intelligence/union-home-ministry-record.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/annexures/adtech-sdk-report-meity-nitish-kumar-20may2026.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/pmo-letter.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/aadhaar-digital-dacoity-evidence-dossier.docx",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/jamui-rti-public-information-application.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/intelligence-report.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/chinese-loan-app-legal-dossier.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/CHINESE%20CYBER%20THREAT%20INDIA%202015%20TO%202026.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/aadhaar-digital-dacoity-evidence-dossier.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/pil-digital-dacoity-supreme-court-india-final-format.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/final-research-paper-draft-1.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/InMobi%20Group%20Pte.%20Ltd.%20INVESTIGATION.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/MOBILE%20SURVEILLANCE%20ARCHITECTURE.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/annexures/annexure-p20-inmobi-architecture.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/cyber-crime.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/pil-digital-dacoity-version-2-complete.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/wpr-163-2026-dispatch.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/pil-digital-dacoity-national-emergency-final.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/crime-architecture-daigrams.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/annexures/annexure-p21-silverpush.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/mobile-surveillance-architecture-report-2017-2026.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/disha-sovereign-intelligence-architecture.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/annexures/evidence-pack-nitish-kumar-v-uoi-2026-detailed.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/annexures/chronological-crime-intelligence-knowledge-map-writ-record.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/annexures/annexure-p18a-ftc-inmobi-silverpush.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/annexures/digital-dacoity-investigative-dossier-2012-2026.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/intelligence-letters-emails",
+    "status": 301,
+    "target": "/intelligence/letters-emails/"
+  },
+  {
+    "path": "/assets/records/intelligence/three-nbfc-forensic-investigation-2012-2026.docx",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/certin.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/crime-architecture-diagrams.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/wp-crl-163-2026-presentation-record.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/police-investigation-report-systematic-digital-identity-hijacking-and-cross-border-surveillance-networks-in-india.docx",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/record/wp-crl-163-2026",
+    "status": 301,
+    "target": "/intelligence/meity-digital-governance/"
+  },
+  {
+    "path": "/assets/records/intelligence/wrt-crl-pil-1632026.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/pil-digital-dacoity-supreme-court-india.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/the-digital-dacoity-complex.docx",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/master-forensic-jamtara-digital-arrest-record-2012-2026.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/record/supreme-court",
+    "status": 301,
+    "target": "/intelligence/meity-digital-governance/"
+  },
+  {
+    "path": "/assets/records/intelligence/indias-digital-dacoity-investigation-report-2012-2026.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/eascin01041492026-file-additional-documentsfactsannexures.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/India's%20Cybercrime%20Governance%20Failure.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/sleeping-guardian-india-lost-justice-review-copy.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/pil-annexure-book-evidence-traced-final.docx",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/meity-record-4.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/THREAT%20MODEL%20GAPS%20%26%20SOP.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/forensic-investigation-report-systematic-digital-identity-hijacking-and-state-negligence-in-india-2012-2026-1.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/india-cyber-scam-forensic-report-2017-2026.docx",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/connect",
+    "status": 301,
+    "target": "/contact/"
+  },
+  {
+    "path": "/assets/records/intelligence/Digital%20Dacoit%20How%20India%20Was%20Looted.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/the-digital-dacoity-complex.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/international-legal-precedents-state-negligence-in-digital-identity-protection-comparative-analysis-for-india-s-multi-ju.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/THE%20WEAPONIZATION%20OF%20IDENTITY.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/annexures/cambodia-case-file-dossier-pil-2026.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/official-source-chinese-linked-cyber-fraud-cases.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/ajit-doval-national-security-letter.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/media",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/pmo-final-warning-systemic-rectification-record.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/India's%20Cybercrime%20Governance%20Failure.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/PMO%20GRIVENCE.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/wrt-crl-pil-1632026-2.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/EVIDENCE%20DOSSIER%20AADHAR%20BIOMETRIC%20BREACH%20%26%20DIGITAL%20ARREST.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/SILVERPUSH%20(SilverEdge%20Technologies%20Pvt.%20Ltd.)%20%26%20InMobi%20Pte.%20Ltd.%20INVESTIGATION.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/digital-crime-architecture-presentation.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/crime-mapping.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/intelligence-district-jamui-bihar",
+    "status": 301,
+    "target": "/intelligence/district-jamui-bihar/"
+  },
+  {
+    "path": "/assets/records/intelligence/formatted-research-paper.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/White-Collar%20Cyber%20Fraud%20and.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/supreme-court-evidence-submission-sample-2026.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/china-cyber-year-by-year-investigator-dossier.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/annexures/cybercrime-court-dossier-2026.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/silverpush-audio-beacons-research-report-2026.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/intelligence/evdidence%20pack.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/hi/governance-record/cmgrams",
+    "status": 301,
+    "target": "/intelligence/cpgrams-closure-without-relief/"
+  },
+  {
+    "path": "/assets/records/intelligence/Intillgence%20report.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/assets/records/annexures/silverpush-forensic-audit-report-2026-copy-3.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/intelligence-niti-aayog-certification-funds",
+    "status": 301,
+    "target": "/intelligence/niti-aayog-certification-funds/"
+  },
+  {
+    "path": "/assets/records/intelligence/PMOPGD20250229147%20PMO.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  },
+  {
+    "path": "/intelligence-odf-false-justification",
+    "status": 301,
+    "target": "/intelligence/odf-false-justification/"
+  },
+  {
+    "path": "/intelligence-cpgrams-closure-without-relief",
+    "status": 301,
+    "target": "/intelligence/cpgrams-closure-without-relief/"
+  },
+  {
+    "path": "/hi/research",
+    "status": 301,
+    "target": "/research-datasets/"
+  },
+  {
+    "path": "/assets/records/intelligence/merty-1.pdf",
+    "status": 410,
+    "reason": "retired archive path; do not republish old or potentially sensitive document"
+  }
+]

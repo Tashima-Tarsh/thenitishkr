@@ -469,7 +469,7 @@ export function renderArticle(input, now, previous = null, { preview = false } =
         </div>
       </section>
       <!-- newsroom-related -->
-      <p><a href="https://thenitishkr.substack.com/" target="_blank" rel="noopener noreferrer">${isHindi ? 'Substack पर जुड़ें' : 'Get new reports on Substack'}</a> · <a href="/news/">${isHindi ? 'और रिपोर्ट पढ़ें' : 'More reporting'}</a></p>
+      <p><a href="/feed.xml">${isHindi ? 'RSS पर रिपोर्ट पढ़ें' : 'Follow website RSS'}</a> · <a href="/news/">${isHindi ? 'और रिपोर्ट पढ़ें' : 'More reporting'}</a></p>
     </article>
   </main>
   <footer class="site-footer">

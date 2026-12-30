@@ -65,7 +65,7 @@ for (const authorityUrl of [
   "https://orcid.org/0009-0004-6840-4463",
   "https://www.wikidata.org/wiki/Q140001166",
   "https://www.linkedin.com/in/thenitishkr",
-  "https://thenitishkr.substack.com",
+
   "https://medium.com/@thenitishkr",
   "https://www.amazon.com/author/nikukr",
 ]) {

@@ -17,8 +17,7 @@ test("legacy 404 URLs 301-redirect and retired /assets/records/ return 410 Gone"
   for (const [legacy, expected] of [
     ["/what-is-disha.html", "/disha/"],
     ["/authors/", "/authors/nitish-kumar/"],
-    ["/record/medium-test-post", "/news/"],
-    ["/research/gis-capacity-government-sector", "/research-datasets/"],
+    ["/research/gis-capacity-government-sector", "/bibliography/"],
     ["/intelligence/documents/intelligence-report-visual/disha", "/disha/"],
   ]) {
     const res = await onRequest({ request: new Request("https://thenitishkr.in" + legacy), next: async () => new Response("miss", { status: 404 }) });

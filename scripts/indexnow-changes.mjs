@@ -16,13 +16,6 @@ export function changedUrls(previous, current, files) {
   return [...urls].filter(url=>url.startsWith(SITE + "/")).sort();
 }
 
-export function archiveChangedFiles(paths) {
-  return paths.flatMap(file => {
-    const match = file.match(/^scripts\/substack-(?:archive|records)\/([a-z0-9]+(?:-[a-z0-9]+)*)\.xml$/);
-    return match ? ["news/"+match[1]+"/index.html"] : [];
-  });
-}
-
 export function sitemapRevisedArticles(previous,current) {
   const dates=xml=>new Map([...xml.matchAll(/<url>\s*<loc>(https:\/\/thenitishkr\.in\/news\/[a-z0-9-]+\/)\s*<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)].map(m=>[m[1],Date.parse(m[2])]));
   const old=dates(previous);

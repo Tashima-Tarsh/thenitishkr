@@ -19,50 +19,7 @@ const observer = new IntersectionObserver((entries) => {
 
 document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
 
-const publicationGrid = document.querySelector("[data-publication-grid]");
 const mediaGrid = document.querySelector("[data-media-grid]");
-const ALLOWED_PUBLICATION_URLS = new Set([
-  "https://thenitishkr.substack.com/p/we-record-everything-we-remember",
-  "https://thenitishkr.substack.com/p/india-arrested-the-operators-but",
-  "https://thenitishkr.substack.com/p/india-followed-the-money-i-followed",
-  "https://thenitishkr.medium.com/india-followed-the-money-he-followed-the-data-106c0fa40190",
-  "https://medium.com/@thenitishkr/india-followed-the-money-he-followed-the-data-106c0fa40190"
-]);
-const TRUSTED_PUBLICATIONS = [
-  {
-    source: "Substack",
-    title: "We Record Everything. We Remember Almost Nothing.",
-    link: "https://thenitishkr.substack.com/p/we-record-everything-we-remember",
-    date: new Date("2026-06-03T06:09:01+05:30"),
-    summary: "A cybersecurity researcher took the question to the Supreme Court. On 19 May 2026, the Court handed it to the government. The question is bigger than either of them.",
-    image: "https://substackcdn.com/image/fetch/$s_!1nrT!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F15cbdc89-e59d-420b-9738-0248865e73b7_1536x1024.png"
-  },
-  {
-    source: "Substack",
-    title: "India Arrested the Operators. But Did It Miss the Architecture?",
-    link: "https://thenitishkr.substack.com/p/india-arrested-the-operators-but",
-    date: new Date("2026-05-24T05:21:28+05:30"),
-    summary: "Supreme Court asked MeitY to examine a PIL raising questions about Chinese-linked cyber networks, data extraction, and India's unfinished cyber investigation.",
-    image: "https://substackcdn.com/image/fetch/$s_!TAZa!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F7349c51f-1210-405a-9be7-7c5e8e586296_1536x1024.png"
-  },
-  {
-    source: "Substack",
-    title: "India Followed the Money. I Followed the Data.",
-    link: "https://thenitishkr.substack.com/p/india-followed-the-money-i-followed",
-    date: new Date("2026-05-23T05:29:41+05:30"),
-    summary: "Supreme Court sent the cyber-security petition to MeitY. The next submission raises a bigger question about India's data-layer national security risk.",
-    image: "https://substackcdn.com/image/fetch/$s_!mWru!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fbe7e4f54-8ce8-46f2-affd-45410e5b3cd2_1536x1024.png"
-  },
-  {
-    source: "Medium",
-    title: "India Followed the Money. He Followed the Data.",
-    link: "https://thenitishkr.medium.com/india-followed-the-money-he-followed-the-data-106c0fa40190",
-    date: new Date("2026-06-03T00:00:00+05:30"),
-    summary: "A public-interest record on money trails, data trails, and the evidence architecture behind constitutional accountability.",
-    image: "https://cdn-images-1.medium.com/max/1024/1*IIE11lc9f6FumGfDKroiIQ.png"
-  }
-];
-
 function escapeHtml(value) {
   return String(value || "").replace(/[&<>"']/g, (char) => ({
     "&": "&amp;",
@@ -71,17 +28,6 @@ function escapeHtml(value) {
     '"': "&quot;",
     "'": "&#39;"
   })[char]);
-}
-
-function textFromHtml(value) {
-  const template = document.createElement("template");
-  template.innerHTML = value || "";
-  return (template.content.textContent || "").replace(/\s+/g, " ").trim();
-}
-
-function firstImageFromHtml(value) {
-  const match = String(value || "").match(/<img[^>]+src=["']([^"']+)["']/i);
-  return match ? match[1] : "";
 }
 
 function metaImageFromHtml(value, baseUrl) {
@@ -111,41 +57,6 @@ function optimizeImageUrl(url) {
     .replace(/w=1200/g, "w=640");
 }
 
-function normalizeItem(item, source) {
-  const content = item.content || item.description || "";
-  const remoteImage = item.thumbnail || item.enclosure?.link || firstImageFromHtml(content);
-  return {
-    source,
-    title: textFromHtml(item.title || "Untitled"),
-    link: item.link || item.guid || "#",
-    date: item.pubDate ? new Date(item.pubDate) : null,
-    summary: textFromHtml(content).slice(0, 180),
-    image: remoteImage ? optimizeImageUrl(remoteImage) : "/assets/record.webp"
-  };
-}
-
-function canonicalPublicationUrl(url) {
-  try {
-    const parsed = new URL(url);
-    parsed.search = "";
-    parsed.hash = "";
-    return parsed.href.replace(/\/$/, "");
-  } catch (_) {
-    return String(url || "").replace(/[?#].*$/, "").replace(/\/$/, "");
-  }
-}
-
-function isApprovedPublicationUrl(url) {
-  try {
-    const parsed = new URL(url);
-    const hostname = parsed.hostname.toLowerCase();
-    if (hostname === "thenitishkr.substack.com") return parsed.pathname.startsWith("/p/");
-    return ALLOWED_PUBLICATION_URLS.has(canonicalPublicationUrl(url));
-  } catch (_) {
-    return false;
-  }
-}
-
 function updateItemListSchema(id, name, items, mapper) {
   const element = document.getElementById(id);
   if (!element) return;
@@ -161,27 +72,6 @@ function updateItemListSchema(id, name, items, mapper) {
   });
 }
 
-function readXmlText(node, selector) {
-  return node.querySelector(selector)?.textContent?.trim() || "";
-}
-
-function parseRss(xmlText, source) {
-  const xml = new DOMParser().parseFromString(xmlText, "application/xml");
-  return [...xml.querySelectorAll("item")].map((item) => {
-    const content = readXmlText(item, "encoded") || readXmlText(item, "description");
-    const enclosure = item.querySelector("enclosure[url]")?.getAttribute("url") || "";
-    const media = item.querySelector("thumbnail, content[url]")?.getAttribute("url") || "";
-    return normalizeItem({
-      title: readXmlText(item, "title"),
-      link: readXmlText(item, "link"),
-      guid: readXmlText(item, "guid"),
-      pubDate: readXmlText(item, "pubDate") || readXmlText(item, "date"),
-      description: content,
-      thumbnail: media || enclosure || firstImageFromHtml(content)
-    }, source);
-  });
-}
-
 async function fetchWithTimeout(url, timeout = 9000) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeout);
@@ -190,43 +80,6 @@ async function fetchWithTimeout(url, timeout = 9000) {
   } finally {
     clearTimeout(timer);
   }
-}
-
-async function loadFeed(feed) {
-  if (feed.source === "Substack") {
-    const response = await fetchWithTimeout("/rss-proxy?feed=substack", 12000);
-    if (!response.ok) throw new Error(`Substack feed HTTP ${response.status}`);
-    const data = await response.json();
-    if (!data.ok) throw new Error(data.error || "Substack feed unavailable");
-    return (data.items || []).map((item) => normalizeItem(item, feed.source));
-  }
-
-  const freshFeedUrl = feed.url + (feed.url.includes("?") ? "&" : "?") + "t=" + Date.now();
-  let bestItems = [];
-  try {
-    const jsonResponse = await fetchWithTimeout("https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(freshFeedUrl), 12000);
-    if (jsonResponse.ok) {
-      const data = await jsonResponse.json();
-      const items = (data.items || []).map((item) => normalizeItem(item, feed.source));
-      if (items.length) bestItems = items;
-    }
-  } catch (_) {}
-
-  const rawUrls = [
-    "https://api.allorigins.win/raw?url=" + encodeURIComponent(freshFeedUrl),
-    "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(freshFeedUrl)
-  ];
-
-  for (const url of rawUrls) {
-    try {
-      const response = await fetchWithTimeout(url, 9000);
-      if (!response.ok) continue;
-      const items = parseRss(await response.text(), feed.source);
-      if (items.length > bestItems.length) bestItems = items;
-    } catch (_) {}
-  }
-
-  return bestItems;
 }
 
 function renderPagedArchive(container, items, renderCard, options = {}) {
@@ -276,57 +129,6 @@ function renderPagedArchive(container, items, renderCard, options = {}) {
   }
 
   renderPage(1);
-}
-
-function renderPublications(items) {
-  if (!publicationGrid) return;
-  if (!items.length) {
-    publicationGrid.innerHTML = '<div class="publication-status">Unable to load live publications right now. Substack and Medium feeds remain linked from the footer.</div>';
-    publicationGrid.classList.add("is-loaded");
-    return;
-  }
-
-  const renderCard = (item, index) => {
-    const date = item.date && !Number.isNaN(item.date.valueOf())
-      ? item.date.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })
-      : "Latest";
-    return `
-      <article class="publication-card reveal is-visible">
-        <a href="${escapeHtml(item.link)}" target="_blank" rel="noopener">
-          <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async" width="640" height="360" sizes="(max-width: 760px) 92vw, (max-width: 1100px) 45vw, 320px" fetchpriority="low">
-        </a>
-        <div class="publication-body">
-          <span class="publication-meta">${escapeHtml(item.source)} | ${escapeHtml(date)}</span>
-          <h3><a href="${escapeHtml(item.link)}" target="_blank" rel="noopener">${escapeHtml(item.title)}</a></h3>
-          <p>${escapeHtml(item.summary)}</p>
-        </div>
-      </article>
-    `;
-  };
-
-  renderPagedArchive(publicationGrid, items, renderCard, {
-    label: "Substack and Medium archive pages",
-    perPage: 4
-  });
-  publicationGrid.classList.add("is-loaded");
-
-  const status = document.querySelector("[data-publication-sync-status]");
-  if (status) {
-    const substackCount = items.filter((item) => item.source === "Substack").length;
-    const newest = items.find((item) => item.date && !Number.isNaN(item.date.valueOf()));
-    const newestLabel = newest ? newest.date.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }) : "latest available date";
-    status.textContent = `${substackCount} Substack post${substackCount === 1 ? "" : "s"} synced · newest publication ${newestLabel}`;
-  }
-
-  updateItemListSchema("publication-schema", "thenitishkr Substack and Medium publications", items, (item) => ({
-    "@type": "Article",
-    headline: item.title,
-    url: item.link,
-    image: item.image,
-    datePublished: item.date && !Number.isNaN(item.date.valueOf()) ? item.date.toISOString() : undefined,
-    author: { "@type": "Person", name: "Nitish Kumar", alternateName: "thenitishkr" },
-    publisher: { "@type": "Organization", name: item.source }
-  }));
 }
 
 function renderMediaCoverage(items) {
@@ -418,19 +220,6 @@ async function loadMediaCoverage() {
   }
 }
 
-async function loadPublications() {
-  if (!publicationGrid) return;
-  if (publicationGrid.dataset.staticPublications === "true") return;
-  try {
-    const items = (await loadFeed({ source: "Substack", url: "https://thenitishkr.substack.com/feed" }))
-      .filter((item) => isApprovedPublicationUrl(item.link))
-      .sort((a, b) => (b.date || 0) - (a.date || 0));
-    renderPublications(items);
-  } catch (_) {
-    renderPublications(TRUSTED_PUBLICATIONS.map((item) => ({ ...item, image: optimizeImageUrl(item.image) })));
-  }
-}
-
 function loadWhenNearViewport(element, callback) {
   if (!element) return;
   let started = false;
@@ -451,8 +240,6 @@ function loadWhenNearViewport(element, callback) {
   loader.observe(element);
 }
 
-loadPublications();
-if (publicationGrid) window.setInterval(loadPublications, 30 * 60 * 1000);
 loadWhenNearViewport(mediaGrid, loadMediaCoverage);
 
 const RELATED_RECORDS = {
