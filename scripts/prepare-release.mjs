@@ -30,6 +30,7 @@ if (fs.existsSync(pandemicPage)) {
     fs.writeFileSync(pandemicPage, source.replace("</article>", followUp + "\n    </article>"));
   }
 }
+execFileSync(process.execPath, [path.join(root, "scripts", "build-internal-links.mjs"), output], { stdio: "inherit" });
 execFileSync(process.execPath, [path.join(root, "scripts", "build-newsroom-index.mjs"), output], { stdio: "inherit" });
 for (const script of ["apply-translations.mjs", "apply-schema-harness.mjs", "generate-discovery.cjs"]) {
   execFileSync(process.execPath, [path.join(root, "scripts", script)], {
@@ -39,13 +40,14 @@ for (const script of ["apply-translations.mjs", "apply-schema-harness.mjs", "gen
   });
 }
 execFileSync(process.execPath, [path.join(root, "scripts", "reader-release.mjs")], { stdio: "inherit" });
+execFileSync(process.execPath, [path.join(root, "scripts", "generate-llms-full.mjs"), output], { stdio: "inherit" });
 const payload = JSON.parse(fs.readFileSync(path.join(build, "indexnow-payload.json"), "utf8"));
 if (!/^[a-zA-Z0-9-]{8,128}$/.test(payload.key) ||
     payload.keyLocation !== `https://${payload.host}/${payload.key}.txt` ||
     fs.readFileSync(path.join(output, payload.key + ".txt"), "utf8").trim() !== payload.key) {
   throw new Error("IndexNow verification file missing or mismatched in release");
 }
-for (const file of ["index.html", "CITATION.cff", "_headers", "_redirects", "robots.txt", "sitemap.xml", "news-sitemap.xml", "image-sitemap.xml", "feed.xml", "api/news.json", "api/publications.json"]) {
+for (const file of ["index.html", "CITATION.cff", "_headers", "_redirects", "robots.txt", "sitemap.xml", "news-sitemap.xml", "image-sitemap.xml", "feed.xml", "api/news.json", "api/publications.json", "llms-full.txt"]) {
   if (!fs.existsSync(path.join(output, file))) throw new Error("Missing release file: " + file);
 }
 for (const file of [".github", ".build", "scripts", "audit", "docs", "indexnow-payload.json", "package.json"]) {
