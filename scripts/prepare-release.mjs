@@ -17,7 +17,6 @@ fs.cpSync(source, output, {
 });
 // Publish the same citation metadata GitHub uses for its citation feature.
 fs.copyFileSync(path.join(root, "CITATION.cff"), path.join(output, "CITATION.cff"));
-execFileSync(process.execPath, [path.join(root, "scripts", "sync-payload-articles.mjs"), output], { stdio: "inherit" });
 execFileSync(process.execPath, [path.join(root, "scripts", "sync-substack.mjs"), output], { stdio: "inherit" });
 // Add the follow-up after Substack sync so new imports keep the editorial link.
 const pandemicPage = path.join(output, "news/cyber-pandemic-has-it-entered-india/index.html");
