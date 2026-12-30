@@ -29,7 +29,6 @@ if (fs.existsSync(pandemicPage)) {
   }
 }
 execFileSync(process.execPath, [path.join(root, "scripts", "build-internal-links.mjs"), output], { stdio: "inherit" });
-execFileSync(process.execPath, [path.join(root, "scripts", "build-newsroom-index.mjs"), output], { stdio: "inherit" });
 for (const script of ["apply-translations.mjs", "apply-schema-harness.mjs", "generate-discovery.cjs"]) {
   execFileSync(process.execPath, [path.join(root, "scripts", script)], {
     cwd: output,

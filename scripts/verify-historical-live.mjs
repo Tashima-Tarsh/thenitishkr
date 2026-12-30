@@ -23,5 +23,12 @@ await Promise.all(Array.from({length:6},async()=>{
 const proxy=await fetch(origin+'/rss-proxy?feed=substack',{redirect:'manual',signal:AbortSignal.timeout(15000)});
 if(proxy.status!==410) failures.push('Retired newsletter proxy returned '+proxy.status);
 await proxy.body?.cancel();
+for(const path of ['/newsroom-admin/','/newsroom-admin/app.js','/api/newsroom','/api/newsroom/seo','/api/newsroom/drafts']){
+  try {
+    const res=await fetch(origin+path,{redirect:'manual',signal:AbortSignal.timeout(15000)});
+    if(res.status!==410||!/noindex/i.test(res.headers.get('x-robots-tag')||''))failures.push(path+' did not return retired noindex response');
+    await res.body?.cancel();
+  } catch(e){failures.push(path+' '+e.message)}
+}
 if(failures.length){console.error(failures.join('\n'));process.exitCode=1}
-else console.log('Verified '+unique.length+' distinct historical URLs ('+records.length+' report entries): '+counts[301]+' canonical redirects and '+counts[410]+' retired responses; obsolete proxy returns 410.');
+else console.log('Verified '+unique.length+' distinct historical URLs ('+records.length+' report entries): '+counts[301]+' canonical redirects and '+counts[410]+' retired responses; obsolete proxy and five retired CMS routes return 410.');

@@ -1009,3 +1009,10 @@ figure figcaption,
   border-color: var(--line);
   background: #ffffff;
 }
+
+/* Static article orientation; text is the existing published description. */
+.archive-article .dispatch-summary { color: #334155; font-size: 1.1rem; line-height: 1.65; border-left: 3px solid #ce1c59; padding-left: 1rem; margin: 1.5rem 0; }
+.archive-article .article-contents { border: 1px solid #dbe1e8; border-radius: .5rem; padding: 1rem 1.25rem; margin: 1.5rem 0; }
+.archive-article .article-contents h2 { font-size: 1rem; margin: 0 0 .5rem; }
+.archive-article .article-contents ul { padding-left: 1.25rem; margin: 0; }
+.archive-article .article-contents li { margin: .3rem 0; }

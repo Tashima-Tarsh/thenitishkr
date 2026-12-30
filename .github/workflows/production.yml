@@ -51,6 +51,9 @@ jobs:
       - name: Validate release
         run: npm run audit
 
+      - name: Verify visible FAQ parity and static editorial structure
+        run: npm run audit:content
+
       - name: Validate final discovery artifacts
         run: |
           npm run test:seo
@@ -112,6 +115,9 @@ jobs:
 
       - name: Verify historical URL disposition and retired proxy
         run: node scripts/verify-historical-live.mjs
+
+      - name: Verify first-party archived media
+        run: node scripts/verify-archive-media.mjs
 
       - name: Submit changed URLs to IndexNow
         env:

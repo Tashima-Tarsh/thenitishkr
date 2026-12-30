@@ -1,0 +1,836 @@
+{
+  "version": 1,
+  "policy": "Existing published images mirrored as full-dimension optimized display copies; original URLs retained as private-to-build provenance, not fetched during deployment.",
+  "images": [
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/0584d938-7dce-4f5d-ac6a-1201d891f507_1672x941.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/994e2ae0f50b2a18bfe3506a.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 620174,
+      "sha256": "7b3d1051a3a333fa93afd8dd3e4b2d468c815837c6f6042fbdfecc56534b1b50",
+      "source_pages": [
+        "site/news/index.html",
+        "site/news/when-a-nation-begins-to-worship-stupidity/index.html"
+      ],
+      "original_sha256": "994e2ae0f50b2a18bfe3506ae1d7e299075657c6eb4d01eab1957790cd3371a2",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/0c24b3bc-d579-42f3-ab8e-06ad73dbf8b0_1679x937.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/86c5a8d54b28bca57605537a.webp",
+      "width": 1679,
+      "height": 937,
+      "bytes": 277344,
+      "sha256": "9259a7e45d52c7501c49d78e8cf332f5cb037425e962da4033f7e01db5ffa3b4",
+      "source_pages": [
+        "site/news/index.html",
+        "site/news/who-must-answer-for-treason-against/index.html"
+      ],
+      "original_sha256": "86c5a8d54b28bca57605537abb3779d321fc00f02a82e13fac7a2a6d9de80aea",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/15f2f56f-8546-4102-9c7c-9aa2e3e8ac20_1672x941.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/723cf60d132425a84ef372a4.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 464268,
+      "sha256": "d4755ee2f10c3cac4a05ee4f99ac0edb60cfe91d4ff7e6f128fa3b1538810562",
+      "source_pages": [
+        "site/news/the-data-trail-reached-the-supreme/index.html"
+      ],
+      "original_sha256": "723cf60d132425a84ef372a4761ff6479bb955806166347b5c9013ac4300dc34",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/16be7cd1-8adb-494e-81b5-53d70a64fbbd_1672x941.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/79a3c99628f0f86ce1e24d7c.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 432838,
+      "sha256": "501a22b0c7c1e7a3da2057343aab9a28bd8818975bd455289b7daa5698d50686",
+      "source_pages": [
+        "site/news/index.html",
+        "site/news/indias-digital-trust-crisis/index.html"
+      ],
+      "original_sha256": "79a3c99628f0f86ce1e24d7cc344690a550d0b27bc07921426b0e3cfead9b0f4",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/1bfb4a95-4d6f-48d0-973e-86c01a56f2ed_1241x1576.jpeg",
+      "local": "https://thenitishkr.in/assets/images/native-archive/3dd1b5cf4fb554fd27222162.webp",
+      "width": 1241,
+      "height": 1576,
+      "bytes": 100734,
+      "sha256": "6a711cb495968f28b8a976350cdec0a052ccbd85f25cae054bec702bb3fc5eb5",
+      "source_pages": [
+        "site/news/indias-hidden-puppet-cpgrams-cyber-warning/index.html"
+      ],
+      "original_sha256": "3dd1b5cf4fb554fd2722216270f8020301a6fa7b07e4f17f033994b1cca5d432",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/237b1038-b2a1-4f23-864d-dc1027551b44_5700x5597.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/8a5dcd2eab9c77c60f7f9b21.webp",
+      "width": 5700,
+      "height": 5597,
+      "bytes": 889256,
+      "sha256": "c1acf9ea5ccea27959652f2db4fcebee0e57b8e5a34b0d3544c8a632c12ac2a6",
+      "source_pages": [
+        "site/news/the-silent-citizen-price-tag-patronage/index.html"
+      ],
+      "original_sha256": "8a5dcd2eab9c77c60f7f9b21ca4788d4ee8dc37416899c5a8e579e5a29d3f695",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/251cf288-d2e4-4af0-8c42-58e3233d1020_1672x941.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/1be25aa7ed6aece425556366.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 388680,
+      "sha256": "b94888790e6ca90c61b266f138f3e2406f0f7237f3a7c1cc6023c89d958fb573",
+      "source_pages": [
+        "site/news/actors-on-the-throne-institutions/index.html"
+      ],
+      "original_sha256": "1be25aa7ed6aece425556366dbba26d86308223e1a0c06ddef54d634346138d6",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/26ee3074-4691-4d85-ac3a-cd05d3b84d35_1074x1464.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/5ffb2cb257c74ff025f10eb4.webp",
+      "width": 1074,
+      "height": 1464,
+      "bytes": 236798,
+      "sha256": "4b5e2503d5eb1b504607ff1240c33add244d2b0c3138d5ed17132e8a4cfb1ff7",
+      "source_pages": [
+        "site/news/the-country-that-cant-see-itself/index.html"
+      ],
+      "original_sha256": "5ffb2cb257c74ff025f10eb4b45450ca0af9b67bfd82c608617d4df89c15f91f",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/29273d24-15d9-4eae-b566-fbba291e2355_5760x3240.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/1478b185599a7a8506a70393.webp",
+      "width": 5760,
+      "height": 3240,
+      "bytes": 1239780,
+      "sha256": "48ad33dc09f168b30bf28c23f960e73e1ee19a923d558368fac606ff0d5d5302",
+      "source_pages": [
+        "site/news/actors-on-the-throne-institutions/index.html"
+      ],
+      "original_sha256": "1478b185599a7a8506a70393ae6473a29941bae315f299da97a24c687271b935",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/3779ca21-e3f3-42e9-8675-eaccc43c2b36_1241x324.jpeg",
+      "local": "https://thenitishkr.in/assets/images/native-archive/eaf7bfe992d88de78cc0347b.webp",
+      "width": 1241,
+      "height": 324,
+      "bytes": 19358,
+      "sha256": "a4139d752d1f2d2a05fa3225e358064f76c7c140b4cbec719632d44cabd24e57",
+      "source_pages": [
+        "site/news/indias-hidden-puppet-cpgrams-cyber-warning/index.html"
+      ],
+      "original_sha256": "eaf7bfe992d88de78cc0347b5ea54baeb6fadf8e7b935398ce63726620dfa68a",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/38608552-830d-4e8b-bc22-7627736b9e11_738x619.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/60efc3a101dbcdcf6cd22990.webp",
+      "width": 738,
+      "height": 619,
+      "bytes": 97630,
+      "sha256": "8f51f7fac85a79f106ee4d7052e25f2227620ec53ef07ec41b45e5cd4c19ca26",
+      "source_pages": [
+        "site/news/indias-modern-kurukshetra-the-illusion/index.html"
+      ],
+      "original_sha256": "60efc3a101dbcdcf6cd2299014eeec130efc0e3984fb35e1b5bfc19b43deb263",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/38b025eb-7e56-4541-ab49-0c520768fbe7_1672x941.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/68a5bd4128dbcd1e0290d53e.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 462352,
+      "sha256": "175e8ea7ba1709fe29e43f9af2f3982420891d1e311da8ccdc7d5ef01e5d541b",
+      "source_pages": [
+        "site/news/actors-on-the-throne-institutions/index.html"
+      ],
+      "original_sha256": "68a5bd4128dbcd1e0290d53e5544d0b95e397aae630d2eaa03fd2fedea8b7d1f",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/3d887dfb-8862-4b2e-96b2-729f0a1aa693_1679x937.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/86c5a8d54b28bca57605537a.webp",
+      "width": 1679,
+      "height": 937,
+      "bytes": 277344,
+      "sha256": "9259a7e45d52c7501c49d78e8cf332f5cb037425e962da4033f7e01db5ffa3b4",
+      "source_pages": [
+        "site/news/who-must-answer-for-treason-against/index.html"
+      ],
+      "original_sha256": "86c5a8d54b28bca57605537abb3779d321fc00f02a82e13fac7a2a6d9de80aea",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/4a12561e-f4a6-4701-b955-5ea73f1d7f13_1448x1086.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/1476708eb5a2dbe41c63d0cf.webp",
+      "width": 1448,
+      "height": 1086,
+      "bytes": 587088,
+      "sha256": "078ec8999443b670ddb76e6afe7695d27eda5c8c5290f6dff42faa1c446a3dde",
+      "source_pages": [
+        "site/news/cyber-pandemic-has-it-entered-india/index.html"
+      ],
+      "original_sha256": "1476708eb5a2dbe41c63d0cf83a0aaf1896d06e263866e140ecb65758d83030a",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/52047115-523b-466a-87c5-2aa58e0b34d5_1774x887.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/00ae1bea18b54ac985d9c326.webp",
+      "width": 1774,
+      "height": 887,
+      "bytes": 237730,
+      "sha256": "0ec685d4dd81fdfb25bcaf6c86548de3c344d45ee0a44027098d8e5ccb048229",
+      "source_pages": [
+        "site/news/india-treats-data-leaks-like-the/index.html"
+      ],
+      "original_sha256": "00ae1bea18b54ac985d9c32644c2861ffa60475167fdab0323ae0cf905232f9b",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/5393b6f7-0f88-4b3a-bdb2-576037751643_1734x907.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/fd0d512fe8f4555b7c3bdbc0.webp",
+      "width": 1734,
+      "height": 907,
+      "bytes": 640266,
+      "sha256": "98401b6c9909c11aa586be7e60777e74de2fa5cdd129962a029a4a1585a98192",
+      "source_pages": [
+        "site/news/cyber-pandemic-has-it-entered-india/index.html",
+        "site/news/index.html"
+      ],
+      "original_sha256": "fd0d512fe8f4555b7c3bdbc0f354d95f586f358021a4009efa15ca192e026274",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/5551765b-94c3-416d-a8e1-c7ceb75c1ff5_1672x941.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/252135f6222ae5803824753e.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 453768,
+      "sha256": "2f5640ccb1c0aab78ac1a59cdab988f1d9b3840d6fde078932b51939ad4a6ca7",
+      "source_pages": [
+        "site/news/constitutional-hostage-indias-constitutional/index.html"
+      ],
+      "original_sha256": "252135f6222ae5803824753e00ca2d62e8b0307fb49a964afc2acddaedb1bc32",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/55a85240-6849-4422-8f19-694e92770efe_1536x1024.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/73587b00e4ee0de6951c702c.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 570652,
+      "sha256": "d3993595f97af668beb32be2fc7d669b28546c8ccda483b8fe9038a9074f2f22",
+      "source_pages": [
+        "site/news/index.html",
+        "site/news/india-grew-78-but-which-india-republic/index.html"
+      ],
+      "original_sha256": "73587b00e4ee0de6951c702ca403421a5430ad7311fb773806161a74df2b9f86",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/699723d4-828b-4fc8-9db2-ddcf5891ac53_1672x941.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/416df97854fd963d3657a6f9.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 335398,
+      "sha256": "0f51766f258bcf6184f5ebb8630124445f1803c60f6a6e1b0674d31fde603bcc",
+      "source_pages": [
+        "site/news/index.html",
+        "site/news/when-the-state-penalizes-a-citizen/index.html"
+      ],
+      "original_sha256": "416df97854fd963d3657a6f9f5b834a46bc471e4efa1c6e7b93019dc6b8b6ca1",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/6c573c4e-5ee2-4c46-8674-2b9a0504e370_1672x941.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/98ce1af6f7da53e159211173.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 422662,
+      "sha256": "892fb6d5ca8cc97191b088fb461d9d09b0264743c028dcd912d4768515027ba5",
+      "source_pages": [
+        "site/news/constitutional-hostage-indias-constitutional/index.html"
+      ],
+      "original_sha256": "98ce1af6f7da53e159211173f8c264d25bda3167ecfb8e9980564f26fa18ec33",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/6c5a9a2f-521a-4bc4-bae7-99b1c6dbcefc_1093x1439.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/90421f4a2c8dacc760512a30.webp",
+      "width": 1093,
+      "height": 1439,
+      "bytes": 238866,
+      "sha256": "5b2bd7d0d0c15677084289779bd6dce54ec1fb04acb0051d6df02367e2fdc317",
+      "source_pages": [
+        "site/news/india-treats-data-leaks-like-the/index.html"
+      ],
+      "original_sha256": "90421f4a2c8dacc760512a3072008ddb55d0bc8f8358018d7dedc2d8e65596f8",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/716e2a75-c603-49ef-9122-f97c41a24e69_1404x379.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/79bf439f4d90d93d79ce1bda.webp",
+      "width": 1404,
+      "height": 379,
+      "bytes": 33088,
+      "sha256": "bfa04e545742e643dbbd4977ca7a6cc0823c8362b5f38563f3b3330b8e0b9740",
+      "source_pages": [
+        "site/news/the-era-of-stupidity-india-is-fighting/index.html"
+      ],
+      "original_sha256": "79bf439f4d90d93d79ce1bda5fc2fe2f3cd7477fc8e05b7aa8dfa0cb883ef925",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/7bbdc020-ccc4-4b5a-bebf-5f456abe3b83_1672x941.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/70fb78bdf12fa66f37caf260.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 488568,
+      "sha256": "f7c3fb5869de5c2faa73b0b9af7dd74b0f1fc1c380f302dc7ae009f689d3a6cd",
+      "source_pages": [
+        "site/news/if-this-is-what-they-know-about-the/index.html"
+      ],
+      "original_sha256": "70fb78bdf12fa66f37caf260d0958f493840cd18db1f8c96ac85edaec63aedb0",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/7d11cb5d-5a07-400e-9c7b-dab2c401d840_2172x724.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/f3816283dd7ba20852468d1d.webp",
+      "width": 2172,
+      "height": 724,
+      "bytes": 564762,
+      "sha256": "28b36e82af1db60b2b05e212b91e07027769309608cd0a6b2bc0935a6250107f",
+      "source_pages": [
+        "site/news/constitutional-hostage-indias-constitutional/index.html",
+        "site/news/index.html"
+      ],
+      "original_sha256": "f3816283dd7ba20852468d1d372a8178f772e08e8f8042aa651e7b51235017a5",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/865c01b1-40ff-47dc-96bd-c3ce11ef2cc9_1774x887.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/f373ad657d7669374aa89eda.webp",
+      "width": 1774,
+      "height": 887,
+      "bytes": 447180,
+      "sha256": "1db6677727f5b725ca94f47016413f8155e85c7ccd6444d7cc0721f50abe67e2",
+      "source_pages": [
+        "site/news/constitutional-hostage-indias-constitutional/index.html"
+      ],
+      "original_sha256": "f373ad657d7669374aa89eda0f01f024178765a2c744bf8ddedfe6becf21d6cd",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/875e8d82-e47f-4c47-9b99-d683fe93b181_1560x627.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/873424169ac4f77a32e15edf.webp",
+      "width": 1560,
+      "height": 627,
+      "bytes": 112184,
+      "sha256": "c3ed62d2281d78aad3def6eaefbc401de78384672b544d4a68801b5f26dab960",
+      "source_pages": [
+        "site/news/india-treats-data-leaks-like-the/index.html",
+        "site/news/indias-hidden-puppet-cpgrams-cyber-warning/index.html"
+      ],
+      "original_sha256": "873424169ac4f77a32e15edf47b3aa253cd36a085aca3ac308f8f5e4dfdf3f47",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/912bf8e9-04e0-4493-b79a-d6524f4e2e6f_1344x721.webp",
+      "local": "https://thenitishkr.in/assets/images/native-archive/f50652fdf222d77e8d710b22.webp",
+      "width": 1344,
+      "height": 721,
+      "bytes": 251346,
+      "sha256": "f50652fdf222d77e8d710b22e63ffb192444d57dfa4a38b3a461f49d040a1ab6",
+      "source_pages": [
+        "site/news/index.html",
+        "site/news/the-silent-citizen-price-tag-patronage/index.html"
+      ],
+      "original_sha256": "f50652fdf222d77e8d710b22e63ffb192444d57dfa4a38b3a461f49d040a1ab6",
+      "encoding": "original WebP"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/93baef75-c980-4f33-a992-1415bf2a3160_1516x705.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/550176724f0a6fc3539eb565.webp",
+      "width": 1516,
+      "height": 705,
+      "bytes": 93046,
+      "sha256": "39654f28a91b28c8f3033c11149a2d76e8fb0b9bfc906ddcdf847a82dc9e33f2",
+      "source_pages": [
+        "site/news/indias-digital-trust-crisis/index.html"
+      ],
+      "original_sha256": "550176724f0a6fc3539eb5650d01948547906bb93cb69d61da35e689511a5bf4",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/9422cdaf-5216-4b2f-9e0f-7405764ecbbf_1039x805.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/1800ff3cd6f6a56bf3e804c8.webp",
+      "width": 1039,
+      "height": 805,
+      "bytes": 161534,
+      "sha256": "58d588cd0a3959aa97692b086e78caac510937f9a300e88929e48498fa833459",
+      "source_pages": [
+        "site/news/indias-hidden-puppet-cpgrams-cyber-warning/index.html"
+      ],
+      "original_sha256": "1800ff3cd6f6a56bf3e804c8f9aa614368e1ce175e20ddcaa5fc0cf6a115d24b",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/97a0c00f-a3e6-4106-866b-20abe0d0f828_750x700.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/216f5212bd6f41d9a3a66cc0.webp",
+      "width": 750,
+      "height": 700,
+      "bytes": 94946,
+      "sha256": "acfda594da02380c08e671d158c69a0b93bf978f43a31da7d6c897ae94cb7736",
+      "source_pages": [
+        "site/news/indias-hidden-puppet-cpgrams-cyber-warning/index.html"
+      ],
+      "original_sha256": "216f5212bd6f41d9a3a66cc05435c89119900100f1b8a6eb41c10cb40600afd9",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/9ab781cf-3c5b-4fa8-96e2-0eeef3843820_1376x768.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/1dd2fb073d96d9d2417f3203.webp",
+      "width": 1376,
+      "height": 768,
+      "bytes": 122714,
+      "sha256": "4e3b728bcec8ddd03c8e6b659c229d1aa959ba93d78e2ce12934d5d0f53157e4",
+      "source_pages": [
+        "site/news/actors-on-the-throne-institutions/index.html",
+        "site/news/index.html"
+      ],
+      "original_sha256": "1dd2fb073d96d9d2417f3203351dc1dab5e51ecce5257f52ab6389175278e7e4",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/a54569d6-eb66-4d8b-a88f-0279950b7a70_1731x909.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/2ea1247e24cdc3a296b237f1.webp",
+      "width": 1731,
+      "height": 909,
+      "bytes": 238198,
+      "sha256": "2b14bcae58d7080f05693b1a78a45a9dec3387b8ba3ab604dded27f026cb0a7a",
+      "source_pages": [
+        "site/news/index.html",
+        "site/news/india-treats-data-leaks-like-the/index.html"
+      ],
+      "original_sha256": "2ea1247e24cdc3a296b237f1f3a01099c46052665ebda016ff5d6818c130ab61",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/a64a7c65-50a1-412a-896b-ba257195bd48_1672x941.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/2d91d3621d3d7ad6d0d75941.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 466592,
+      "sha256": "d220873caad6f82f7c1f2ea49eddff54fbd6d2717494311327f7e649f1f8142f",
+      "source_pages": [
+        "site/news/cyber-pandemic-has-it-entered-india/index.html"
+      ],
+      "original_sha256": "2d91d3621d3d7ad6d0d75941240c36f8e6beec95efa7191695727881eefb71db",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/a733900d-457a-495f-90cb-8d62f866f396_1032x1524.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/18437a3dfb24d37bc15f0416.webp",
+      "width": 1032,
+      "height": 1524,
+      "bytes": 289986,
+      "sha256": "01440f55ffbd70ae9cd3e2363187b32d41b2cdb9544159f0e26ad2b3cb4938e2",
+      "source_pages": [
+        "site/news/the-country-that-cant-see-itself/index.html"
+      ],
+      "original_sha256": "18437a3dfb24d37bc15f041671d89b2af9dfc438ffd2e87b20cfe232a14171df",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/aed07790-f09d-4cf9-b1e0-fb17e69111c3_1699x769.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/7ad9e4d2c58435e06cae4299.webp",
+      "width": 1699,
+      "height": 769,
+      "bytes": 79872,
+      "sha256": "d63f9e8aa6fc66b7248dc71236bed50bc1d5ec5099be642b5896aaefa05b1c67",
+      "source_pages": [
+        "site/news/indias-hidden-puppet-cpgrams-cyber-warning/index.html"
+      ],
+      "original_sha256": "7ad9e4d2c58435e06cae42990422e412e0c5ee9202d1e166e5ecf3f5be838ea6",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/af7ff907-5341-4a16-ac24-9f11cab3a9be_1731x909.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/2646ec8d505b2c7e460d1f87.webp",
+      "width": 1731,
+      "height": 909,
+      "bytes": 440480,
+      "sha256": "c0845bb53fd4f90f8f0065ff4bd75a8b6d30f1ac878911420771f38e63cb24a6",
+      "source_pages": [
+        "site/news/in-india-governance-arrives-after/index.html",
+        "site/news/index.html"
+      ],
+      "original_sha256": "2646ec8d505b2c7e460d1f871f6c8c1d319ec3ce73208b7b4b2ed4bf404a0339",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/b0cf1fc9-9b67-4a98-a090-98bd3903893c_1586x992.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/54a2fc7a3d4d282c6807954c.webp",
+      "width": 1586,
+      "height": 992,
+      "bytes": 538030,
+      "sha256": "0db4eceb6733ddebcf87558c537eb2da8a7fbf93a60b19737265cca3cac8e862",
+      "source_pages": [
+        "site/news/flash-flood-or-governance-failure/index.html"
+      ],
+      "original_sha256": "54a2fc7a3d4d282c6807954c707a6e63f236cf6ae2c5089104ddf8fc833fb041",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/b1b00ccb-0c70-495d-86c0-5dee26507c28_1677x938.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/836074731b0db539651c17b2.webp",
+      "width": 1677,
+      "height": 938,
+      "bytes": 527682,
+      "sha256": "0b40a2ec50fb5da2df2d062aa89e37028e47f7dd3b8cfb0e55bbca8971895794",
+      "source_pages": [
+        "site/news/index.html",
+        "site/news/india-calls-them-natural-disasters/index.html"
+      ],
+      "original_sha256": "836074731b0db539651c17b210434b9e0b8c095749e7f3ab28c0cdf3eb4cb36c",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/b76580c3-b142-4b23-b3d1-6c8767e4224c_1774x887.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/fe3f06607e77e47cc6fd8bbd.webp",
+      "width": 1774,
+      "height": 887,
+      "bytes": 463882,
+      "sha256": "578c3be06e96056b2a255940bd5656a8888fd903a883fa6b757ebc7b386a8862",
+      "source_pages": [
+        "site/news/index.html",
+        "site/news/when-power-begins-to-demand-obedience/index.html"
+      ],
+      "original_sha256": "fe3f06607e77e47cc6fd8bbda30c6dffb1724aa067de1e1b0d7e5c5cc0e25e25",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/b9f2ea52-8044-4e36-b7b0-f8e59c616912_1672x941.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/ce8beac17426ff416bbd6618.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 652958,
+      "sha256": "10acb4c719ac044b5967f7979b1084d4422ba15746d4b6253ce6b9e28aed8601",
+      "source_pages": [
+        "site/news/indias-hidden-puppet-cpgrams-cyber-warning/index.html"
+      ],
+      "original_sha256": "ce8beac17426ff416bbd66183c6c81204fae3737eac8c711187355b3ab1dd471",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/ba0c1dd2-43b5-4bdf-9e55-d2366ae0aecc_1082x1454.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/a8da7ba697c4fb853d47b6db.webp",
+      "width": 1082,
+      "height": 1454,
+      "bytes": 459636,
+      "sha256": "6927775a992d04e3866675166483ab28e1fc3f0991956f33a5d0ef886efc1494",
+      "source_pages": [
+        "site/news/india-treats-data-leaks-like-the/index.html",
+        "site/news/indias-hidden-puppet-cpgrams-cyber-warning/index.html",
+        "site/news/the-country-that-cant-see-itself/index.html"
+      ],
+      "original_sha256": "a8da7ba697c4fb853d47b6dba3727ec9f14deffb73fdb5e59a16573a4a68cdc6",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/bb82e591-f663-40bc-8ec2-62335d6f0dd0_1008x1560.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/c2ed6502f71f9119780c0fbc.webp",
+      "width": 1008,
+      "height": 1560,
+      "bytes": 267154,
+      "sha256": "97960273b5ab0f727d16a0e498f2a889d3193db78ed394d4802e391b1ca50137",
+      "source_pages": [
+        "site/news/the-country-that-cant-see-itself/index.html"
+      ],
+      "original_sha256": "c2ed6502f71f9119780c0fbc19db20d8ef476a13d58e6e91eb39fefa67b33e7b",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/bba7a8aa-b5ef-4026-9dae-2a73c96ec254_1536x1024.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/32d32be9ba30614e4f487ec4.webp",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 568648,
+      "sha256": "1e92b54f912eb2903b5e4d2480cb772d73ab8c70f31f15ca981617ba3810fc16",
+      "source_pages": [
+        "site/news/cyber-pandemic-has-it-entered-india/index.html"
+      ],
+      "original_sha256": "32d32be9ba30614e4f487ec4860b4909fe1fc2563bef54dcc03547019ce320fa",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/c33cdc74-db6f-4575-942b-0443e96b40b8_5760x3240.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/ec3064fcd3177c58b92b2b56.webp",
+      "width": 5760,
+      "height": 3240,
+      "bytes": 1163706,
+      "sha256": "9a592d6db59bc5b0209f5ecc10c003e0daff114aabc39ff844bbe5077700c326",
+      "source_pages": [
+        "site/news/actors-on-the-throne-institutions/index.html"
+      ],
+      "original_sha256": "ec3064fcd3177c58b92b2b563933381fac30165e19c8c608ae20c057cebee54d",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/ccba8b29-556b-4131-bb34-c7927a19d260_1672x941.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/f87e1d0c58963b549dd38654.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 428078,
+      "sha256": "b0ade18af95527e97a3ebe4da511424281633a3cc15c0c2d9b5b24b5929b3c79",
+      "source_pages": [
+        "site/news/dear-prime-minister-your-grievance/index.html",
+        "site/news/index.html"
+      ],
+      "original_sha256": "f87e1d0c58963b549dd3865401d1cabd4eedc507a9439a19e268811b2f8ee8fa",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/cd39a6c2-4915-4812-afae-9061adf02053_1672x941.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/1c90d2b6dc432e51a7f330ed.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 370800,
+      "sha256": "bb56fa9d4e06a4833e8edfb5660e7be2eca5d3ae99c7b89d91b8425bd920df95",
+      "source_pages": [
+        "site/news/actors-on-the-throne-institutions/index.html"
+      ],
+      "original_sha256": "1c90d2b6dc432e51a7f330edac28b00a99cdecb849fdab3b5b91dda5de3de8e9",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/cd7893e2-3173-407a-a1c9-c55aa242beae_1786x2526.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/0e240f86d022378a0a399b08.webp",
+      "width": 1786,
+      "height": 2526,
+      "bytes": 321582,
+      "sha256": "56674bf5c7e52a6831db9a3732b68e0b3a00c5d00bf8404dbb162065eb032fd6",
+      "source_pages": [
+        "site/news/when-the-state-penalizes-a-citizen/index.html"
+      ],
+      "original_sha256": "0e240f86d022378a0a399b081bd1ab26027c5bfca6edf2f661a0bf7459ed2f8b",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/cef34b20-0966-4716-b0a3-67fd07acae86_1376x768.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/6862c46f0544aae0d699222c.webp",
+      "width": 1376,
+      "height": 768,
+      "bytes": 381994,
+      "sha256": "620bdba86099ff7f9e21cc49b9c4d80d23c2cdb6b81ce93f5213c64d9db68baf",
+      "source_pages": [
+        "site/news/index.html",
+        "site/news/indias-modern-kurukshetra-the-illusion/index.html"
+      ],
+      "original_sha256": "6862c46f0544aae0d699222c7be4bde79106a0f248ce32ae9b0308873a0bac35",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/d752710d-c24d-470f-abec-ef18c6f1ba57_760x724.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/196abc4c8078f8ac6d62839b.webp",
+      "width": 760,
+      "height": 724,
+      "bytes": 71496,
+      "sha256": "11edaccd5e3f1d19cc3f22c5d5f62f51bf24e74d6d8999c2b8ce27aa5b20bb84",
+      "source_pages": [
+        "site/news/the-era-of-stupidity-india-is-fighting/index.html"
+      ],
+      "original_sha256": "196abc4c8078f8ac6d62839bf1e8e79696eb7a26f06f8880cf896c4407d45f95",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/d9d22ad8-d252-4aad-a085-fbb61bc9e2d8_1477x511.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/ee476f71df857fc9ccd00b74.webp",
+      "width": 1477,
+      "height": 511,
+      "bytes": 42182,
+      "sha256": "cd6c2ff3b6bffa83e2b0e142229f3b2634d6c7dec50b8397ca9776f2f182973d",
+      "source_pages": [
+        "site/news/indias-digital-trust-crisis/index.html"
+      ],
+      "original_sha256": "ee476f71df857fc9ccd00b74647db37d7d232c7f9bb80f95d594083a35d1bc97",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/def6ad76-dba0-489d-a352-23b221b8a5c1_1734x907.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/17cbc760fb8539289415ec2b.webp",
+      "width": 1734,
+      "height": 907,
+      "bytes": 576324,
+      "sha256": "a334004a4db8db4dce7f5b52160e42920563e70b5ebb58966f516cef7ef8f514",
+      "source_pages": [
+        "site/news/india-treats-data-leaks-like-the/index.html"
+      ],
+      "original_sha256": "17cbc760fb8539289415ec2b9b51f12c16ea6f858155ef80dccc6de9eed64921",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/e2f2cdd5-4368-4261-8cce-de16ff7c7607_1600x814.jpeg",
+      "local": "https://thenitishkr.in/assets/images/native-archive/43a9e8ce7bfd21d3a60abc9a.webp",
+      "width": 1600,
+      "height": 814,
+      "bytes": 182486,
+      "sha256": "c23a3c3064d15fb693ad3cc0445c67d7a7eed9634ffa391bb63f24ea38c5ebbe",
+      "source_pages": [
+        "site/news/index.html",
+        "site/news/who-is-pappu-a-question-still-finding/index.html"
+      ],
+      "original_sha256": "43a9e8ce7bfd21d3a60abc9a14d1496415ce45496234c18beb7a153db93b8c7b",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/e553fcf9-e8a9-46e1-95ff-49bbdf218055_1540x631.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/3268250d3aabfb0f66da60d2.webp",
+      "width": 1540,
+      "height": 631,
+      "bytes": 113636,
+      "sha256": "8d15a41be457a66538c30a7dec871bf2d4a157c92eb371659aac6fb20f8c4baa",
+      "source_pages": [
+        "site/news/india-treats-data-leaks-like-the/index.html",
+        "site/news/indias-hidden-puppet-cpgrams-cyber-warning/index.html"
+      ],
+      "original_sha256": "3268250d3aabfb0f66da60d25e6e0f32266fb520de5177c22f4eafaa24cc998c",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/e7176d6d-5510-4ce0-ac3e-a9404eb68a16_1731x909.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/a824ce28abfb57ab85bf8057.webp",
+      "width": 1731,
+      "height": 909,
+      "bytes": 501168,
+      "sha256": "c55fa0c183346203d9f80b49d3427334afd7e0096c2fabf615476bf35a2c5782",
+      "source_pages": [
+        "site/news/if-this-is-what-they-know-about-the/index.html",
+        "site/news/index.html"
+      ],
+      "original_sha256": "a824ce28abfb57ab85bf8057b8f03f7ca6a879d32d6ca92e26aea1ac877130ae",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/eaacb737-39df-4b7a-932e-042731734ebb_1668x892.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/1d865196416ca18905cf634d.webp",
+      "width": 1668,
+      "height": 892,
+      "bytes": 448356,
+      "sha256": "82fa782c3f10f7d760092a239cc8e621d5ba2adca7e7dbc90feec8a7e5576b56",
+      "source_pages": [
+        "site/news/index.html",
+        "site/news/the-data-trail-reached-the-supreme/index.html"
+      ],
+      "original_sha256": "1d865196416ca18905cf634dde84aedfbc3cbfd9c008f38fd51d62883e5506d8",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/eadd4a78-7480-4d9a-80aa-d3a511a202bd_2481x3508.jpeg",
+      "local": "https://thenitishkr.in/assets/images/native-archive/b101ba71de97b1a7145f189c.webp",
+      "width": 2481,
+      "height": 3508,
+      "bytes": 272428,
+      "sha256": "b45e207d6ec5843ae75e62f707d2a007e353307a25847450ea0e61383a5ccda1",
+      "source_pages": [
+        "site/news/the-era-of-stupidity-india-is-fighting/index.html"
+      ],
+      "original_sha256": "b101ba71de97b1a7145f189c427e1705b6d126e38326abdef0ce3add231edf97",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/efe8992e-4f5f-43b4-8f10-e348c9d24398_1241x1561.jpeg",
+      "local": "https://thenitishkr.in/assets/images/native-archive/75709b36bccf5cdddc8a8ea9.webp",
+      "width": 1241,
+      "height": 1561,
+      "bytes": 147390,
+      "sha256": "264812b3078b08188e7e9fa33d950f7b19029663c4c7a4ad51f29a3f164f92fa",
+      "source_pages": [
+        "site/news/indias-hidden-puppet-cpgrams-cyber-warning/index.html"
+      ],
+      "original_sha256": "75709b36bccf5cdddc8a8ea9a0a2674c5ca8eed3598e5ef3033445349004f433",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/f1203857-d4d9-40b3-8bb3-e31673470be0_1020x1541.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/e45e8a08a67ac18fa96b582d.webp",
+      "width": 1020,
+      "height": 1541,
+      "bytes": 195590,
+      "sha256": "d26ad5cdb3cab280f2fefb546ec72e38ea0df8b25dc29b5311fcda6c71e424f8",
+      "source_pages": [
+        "site/news/the-country-that-cant-see-itself/index.html"
+      ],
+      "original_sha256": "e45e8a08a67ac18fa96b582da82c3190a7a0e5d7ec7007db08eb0c6d958bf14f",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/f212765f-d863-4ea1-a233-794a39e8f428_1671x941.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/28332559e959bfb04ab7fc6a.webp",
+      "width": 1671,
+      "height": 941,
+      "bytes": 428012,
+      "sha256": "4b215b5994bf5761a1fbc9f76fa9f206d3d3c3b2f4e74bc0e16f841016606dad",
+      "source_pages": [
+        "site/news/constitutional-hostage-indias-constitutional/index.html"
+      ],
+      "original_sha256": "28332559e959bfb04ab7fc6ab4ff6a354b3e57fe19218e1a0332f2925a1b68ca",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/f3e2caff-90ab-4fde-845b-8fced7ef764a_1672x941.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/1bcf670164d40666da84b46d.webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 457828,
+      "sha256": "d011a94679f19e6b154df63b34d2b93eb9aca831338040aab362b84b79e72462",
+      "source_pages": [
+        "site/news/index.html",
+        "site/news/the-country-that-cant-see-itself/index.html"
+      ],
+      "original_sha256": "1bcf670164d40666da84b46d893e403ea1ca2dab6c99ff34760f0476321a742c",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/f97438ec-692c-492f-aa5c-44b7d68aee39_1495x859.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/c49c69dc4ab1d244ca93ca2e.webp",
+      "width": 1495,
+      "height": 859,
+      "bytes": 91286,
+      "sha256": "7dd2159eed94de1cdc571185543b895156ef74a95a964fda8c8788b1836bef80",
+      "source_pages": [
+        "site/news/indias-digital-trust-crisis/index.html"
+      ],
+      "original_sha256": "c49c69dc4ab1d244ca93ca2e5a6b0ed0cc8211782c06e4e642347d65b009bf1f",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    },
+    {
+      "origin": "https://substack-post-media.s3.amazonaws.com/public/images/fcc4f1b8-c4a1-4228-abaf-77c4b6d68e54_1677x938.png",
+      "local": "https://thenitishkr.in/assets/images/native-archive/de910d41b11285fa97d0d881.webp",
+      "width": 1677,
+      "height": 938,
+      "bytes": 406518,
+      "sha256": "d658fec167aea631bfb6d17cd3a43812437ac20fa7f88233c5d1f283075f2220",
+      "source_pages": [
+        "site/news/index.html",
+        "site/news/the-era-of-stupidity-india-is-fighting/index.html"
+      ],
+      "original_sha256": "de910d41b11285fa97d0d88159f04f59eb87f576251c8dbc95dfd261653ec565",
+      "encoding": "WebP quality 92, original pixel dimensions"
+    }
+  ]
+}

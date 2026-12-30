@@ -180,3 +180,6 @@ All 43 identified queries are mapped to either an existing page or a recommended
 | `/digital-constitutional-personhood/` | `/digital-constitutional-personhood/biometric-failure/` | Already linked — verify |
 | `/disha/` | `/disha/validation/` | Already linked — verify |
 | `/disha/` | `/disha/claim-to-source-system/` | Already linked — verify |
+## Website-first refresh — 31 December 2026
+
+This historical query architecture is not a measured current ranking report. The new read-only Search Console inspector (`npm run verify:search`) returns actual query/page pairs and index coverage when credentials and property permissions are available. Compare non-branded query impressions and clicks by canonical, identify queries shared by multiple pages, and prioritize high-impression/low-CTR opportunities. Keep published URLs and editorial claims unchanged unless reviewed. Do not invent volume, rank, or backlink metrics.
