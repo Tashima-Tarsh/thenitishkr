@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 const site = process.env.SITE_URL || "https://thenitishkr.in";
 
 async function request(url, options = {}) {
@@ -13,12 +15,23 @@ const urls = [...sitemap.matchAll(/<loc>(https:\/\/thenitishkr\.in\/[^<]*)<\/loc
 );
 
 const failures = [];
+if (fs.existsSync("dist/sitemap.xml")) {
+  const expected = [...fs.readFileSync("dist/sitemap.xml","utf8").matchAll(/<loc>(https:\/\/thenitishkr\.in\/[^<]*)<\/loc>/g)].map(m=>m[1]);
+  for (const url of expected) if (!urls.includes(url)) failures.push("Live release missing expected URL: "+url);
+}
 for (const url of urls) {
   const response = await request(url);
   if (response.status !== 200) { failures.push(`${response.status} ${url}`); continue; }
   if (/\bnoindex\b/i.test(response.headers.get("x-robots-tag") || "")) failures.push(`noindex header ${url}`);
   if (new URL(url).pathname.endsWith(".pdf")) continue;
   const html = await response.text();
+  if (fs.existsSync("dist/sitemap.xml")) {
+    const local = path.join("dist", new URL(url).pathname, "index.html");
+    if (fs.existsSync(local)) {
+      const fingerprint = fs.readFileSync(local,"utf8").match(/<meta name="article-source-sha256" content="([a-f0-9]{64})"/)?.[1];
+      if (fingerprint && !html.includes(`<meta name="article-source-sha256" content="${fingerprint}"`)) failures.push("Article revision mismatch: "+url);
+    }
+  }
   const canonical = html.match(/<link\s+[^>]*rel=["\']canonical["\'][^>]*href=["\']([^"\']+)["\']/i)?.[1];
   if (canonical !== url) failures.push(`canonical mismatch ${url}: ${canonical || "missing"}`);
   if (/<meta\s+[^>]*name=["\']robots["\'][^>]*content=["\'][^"\']*\bnoindex\b/i.test(html)) failures.push(`noindex meta ${url}`);

@@ -1,13 +1,11 @@
 import { fileURLToPath } from "node:url";
 import fs from "node:fs";
+import { execFileSync } from "node:child_process";
+import { readArchive } from "./substack-archive.mjs";
 import path from "node:path";
 
-const SUBSTACK_FEED = process.env.SUBSTACK_FEED_URL || "https://thenitishkr.substack.com/feed";
 const SITE_ORIGIN = "https://thenitishkr.in";
-const targetRoot = path.resolve(process.argv[2] || "dist");
-const newsRoot = path.join(targetRoot, "news");
-
-const recordsDir = fileURLToPath(new URL("./substack-records/", import.meta.url));
+const scriptsRoot = fileURLToPath(new URL("./", import.meta.url));
 const editorial = {
   "the-silent-citizen-price-tag-patronage": {
     title: "India Data Leaks, Loan Apps, Pegasus, BJP Rule (2016–26)",
@@ -66,13 +64,6 @@ function buildTitle(rawTitle) {
   return clampText(clean, 60);
 }
 
-function extractTag(block, tag) {
-  const m = block.match(
-    new RegExp(`<${tag}[^>]*><!\\[CDATA\\[([\\s\\S]*?)\\]\\]><\\/${tag}>|<${tag}[^>]*>([\\s\\S]*?)<\\/${tag}>`, "i")
-  );
-  return m ? (m[1] ?? m[2] ?? "").trim() : "";
-}
-
 function upgradeSubstackImageUrl(url) {
   const s = String(url || "").trim();
   if (!s) return s;
@@ -83,13 +74,9 @@ function upgradeSubstackImageUrl(url) {
 }
 
 function sanitizeSubstackBody(rawHtml, title) {
-  let html = String(rawHtml || "")
-    .replace(/<script[\s\S]*?<\/script>/gi, "")
-    .replace(/<style[\s\S]*?<\/style>/gi, "")
-    .replace(/<iframe[\s\S]*?<\/iframe>/gi, "")
-    .replace(/<div[^>]*class=["'][^"']*subscription-widget[^"']*["'][^>]*>[\s\S]*?<\/div>\s*<\/div>/gi, "")
-    .replace(/<form[\s\S]*?<\/form>/gi, "")
-    .replace(/\son[a-z]+\s*=\s*["'][^"']*["']/gi, "");
+  let html = execFileSync("python3", [path.join(scriptsRoot,"substack-content.py"), "html"], {
+    input: String(rawHtml || ""), encoding:"utf8", maxBuffer:16*1024*1024
+  });
 
   // Strip Substack editor data-attrs JSON bloat and fix truncated ORCID link text
   html = html.replace(/\sdata-attrs=["'][^"']*["']/gi, "").replace(/0009-0004-6840-446(?!3)/g, "0009-0004-6840-4463").replace(/\s*\+91-9082843142/g, "");
@@ -114,19 +101,7 @@ function sanitizeSubstackBody(rawHtml, title) {
   return html.replace(/<(\/?)h1\b/gi, "<$1h2").trim();
 }
 
-function slugFromLink(link, title) {
-  try {
-    const u = new URL(link);
-    const parts = u.pathname.split("/").filter(Boolean);
-    const idx = parts.indexOf("p");
-    const raw = idx >= 0 && parts[idx + 1] ? parts[idx + 1] : parts[parts.length - 1] || title;
-    return raw.toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80);
-  } catch {
-    return String(title || "article").toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80);
-  }
-}
-
-function renderArticlePage({ slug, title, seoTitle, description, keywords, pubIso, pubHuman, sourceUrl, coverImg, bodyHtml }) {
+function renderArticlePage({ slug, title, seoTitle, description, keywords, pubIso, modifiedIso, pubHuman, sourceUrl, coverImg, bodyHtml, fingerprint }) {
   const canonical = `${SITE_ORIGIN}/news/${slug}/`;
   const schema = {
     "@context": "https://schema.org",
@@ -170,7 +145,7 @@ function renderArticlePage({ slug, title, seoTitle, description, keywords, pubIs
         mainEntityOfPage: canonical,
         isBasedOn: sourceUrl,
         datePublished: pubIso,
-        dateModified: pubIso,
+        dateModified: modifiedIso,
         inLanguage: "en-IN",
         isAccessibleForFree: true,
         articleSection: "Dispatches & Analysis",
@@ -228,6 +203,7 @@ function renderArticlePage({ slug, title, seoTitle, description, keywords, pubIs
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="substack-sync" content="true">
+  <meta name="article-source-sha256" content="${fingerprint}">
   <link rel="icon" href="/favicon.ico?v=tnk-20261227" sizes="any">
   <link rel="icon" href="/assets/brand/favicon-64.png?v=tnk-20261227" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=tnk-20261227" sizes="180x180">
@@ -246,7 +222,7 @@ function renderArticlePage({ slug, title, seoTitle, description, keywords, pubIs
 ${editorial[slug]?.coverSize ? `  <meta property="og:image:width" content="${editorial[slug].coverSize[0]}">\r\n  <meta property="og:image:height" content="${editorial[slug].coverSize[1]}">\r\n  <meta property="og:image:alt" content="${escHtml(editorial[slug].coverAlt || title)}">\r\n` : ""}
   <meta property="article:author" content="https://thenitishkr.in/about/">
   <meta property="article:published_time" content="${escHtml(pubIso)}">
-  <meta property="article:modified_time" content="${escHtml(pubIso)}">
+  <meta property="article:modified_time" content="${escHtml(modifiedIso)}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@thenitishkr">
   <meta name="twitter:creator" content="@thenitishkr">
@@ -275,7 +251,7 @@ ${editorial[slug]?.coverAlt ? `  <meta name="twitter:image:alt" content="${escHt
     .substack-source-box details { margin-bottom: 16px; }
     .substack-source-box summary { cursor: pointer; font-weight: 700; }
   </style>
-  <script type="application/ld+json">${JSON.stringify(schema)}</script>
+  <script type="application/ld+json">${JSON.stringify(schema).replace(/</g,"\\u003c")}</script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -342,7 +318,7 @@ ${editorial[slug]?.coverAlt ? `  <meta name="twitter:image:alt" content="${escHt
       ${questions ? `<section class="substack-source-box" aria-label="About the investigation">
         ${questions.map(([q,a]) => `<details><summary>${escHtml(q)}</summary><p>${escHtml(a)}</p></details>`).join("")}
         <a href="${escHtml(sourceUrl)}">Read the original on Substack</a>
-      </section>` : ""}
+      </section>` : `<p class="substack-source-box"><a href="${escHtml(sourceUrl)}" rel="noopener noreferrer">Original publication</a></p>`}
     </article>
   </main>
   <footer class="site-footer">
@@ -438,71 +414,19 @@ ${editorial[slug]?.coverAlt ? `  <meta name="twitter:image:alt" content="${escHt
 </html>`;
 }
 
-async function run() {
-  let xml = "";
-  const headers = {
-    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-    "Accept": "application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.8",
-    "Accept-Language": "en-US,en;q=0.9",
-  };
-  try {
-    const res = await fetch(SUBSTACK_FEED, { headers, signal: AbortSignal.timeout(15000) });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    xml = await res.text();
-  } catch (err) {
-    try {
-      const { execFileSync } = await import("node:child_process");
-      xml = execFileSync("curl", ["-fsSL", "--max-time", "15", "-A", headers["User-Agent"], "-H", "Accept: application/rss+xml,application/xml,text/xml", SUBSTACK_FEED], { encoding: "utf8" });
-    } catch {
-      try {
-        const proxyRes = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(SUBSTACK_FEED)}`, { signal: AbortSignal.timeout(15000) });
-        if (!proxyRes.ok) throw new Error(`Proxy HTTP ${proxyRes.status}`);
-        xml = await proxyRes.text();
-      } catch {
-        const cachePath = path.join(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")), "substack-feed-cache.xml");
-        if (fs.existsSync(cachePath)) {
-          xml = fs.readFileSync(cachePath, "utf8");
-          console.log("Using cached Substack feed fallback (" + cachePath + ")");
-        } else {
-          console.warn(`Substack sync skipped (feed unreachable): ${err.message}`);
-          return;
-        }
-      }
-    }
-  }
-
-  // The live version wins. Keep reviewed entries available during feed outages
-  // and after they roll out of the provider's recent-items window.
-  if (fs.existsSync(recordsDir)) {
-    for (const name of fs.readdirSync(recordsDir).filter(name => name.endsWith(".xml"))) {
-      xml += "\n" + fs.readFileSync(path.join(recordsDir, name), "utf8");
-    }
-  }
-  const seen = new Set();
-  const itemMatches = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/gi)];
+export function renderArchive(targetRoot, root = scriptsRoot, {now=Date.now()}={}) {
+  const newsRoot = path.join(targetRoot, "news");
+  const records = readArchive(root,{now});
   let synced = 0;
   let skippedExisting = 0;
   const syncedCards = [];
 
-  for (const m of itemMatches) {
-    const block = m[1];
-    const title = stripTags(extractTag(block, "title"));
-    const link = extractTag(block, "link").trim();
-    if (!title || !link) continue;
-
-    const slug = slugFromLink(link, title);
-    if (!slug || seen.has(slug)) continue;
-    seen.add(slug);
-
-    const rawPub = extractTag(block, "pubDate");
-    const dt = rawPub ? new Date(rawPub) : new Date();
-    const pubIso = Number.isNaN(dt.getTime()) ? new Date().toISOString() : dt.toISOString();
-    const pubHuman = Number.isNaN(dt.getTime())
-      ? "2026"
-      : dt.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
-
-    const rawDesc = stripTags(extractTag(block, "description"));
-    const rawContent = extractTag(block, "content:encoded") || extractTag(block, "description");
+  for (const record of records) {
+    const {block,slug,link,pubIso,modifiedIso,body:rawContent,fingerprint} = record;
+    const title = stripTags(record.title);
+    if (!title) throw Error("Empty article title: "+slug);
+    const pubHuman = new Date(pubIso).toLocaleDateString("en-IN", {day:"numeric",month:"long",year:"numeric",timeZone:"Asia/Kolkata"});
+    const rawDesc = stripTags(record.description);
     let bodyHtml = sanitizeSubstackBody(rawContent, title);
     if (editorial[slug]) {
       // Use the original signed image URLs, without the Substack zoom controls.
@@ -517,13 +441,14 @@ async function run() {
     const description = editorial[slug]?.description || clampText((rawDesc || plainBody || `${title} — analysis by Nitish Kumar (thenitishkr).`).replace(/["<>]/g, ""), 145);
     const seoTitle = editorial[slug]?.title || buildTitle(title);
 
-    const enc = upgradeSubstackImageUrl(
+    let enc = upgradeSubstackImageUrl(
       block.match(/<enclosure[^>]+url=["']([^"']+)["']/i)?.[1]
       || block.match(/<media:(?:content|thumbnail)[^>]+url=["']([^"']+)["']/i)?.[1]
       || rawContent.match(/<img[^>]+src=["']([^"']+)["']/i)?.[1]
       || `${SITE_ORIGIN}/assets/images/og/index.png`
     );
 
+    if (!/^https:\/\//i.test(enc)) enc = `${SITE_ORIGIN}/assets/images/og/index.png`;
     const keywords = editorial[slug]?.keywords || `thenitishkr, Nitish Kumar thenitishkr, DISHA 6.6, ${title.toLowerCase().replace(/[^a-z0-9\s]+/g, " ").split(/\s+/).filter(w => w.length > 3).slice(0, 8).join(", ")}, India digital governance, Article 12`;
 
     const destDir = path.join(newsRoot, slug);
@@ -533,6 +458,7 @@ async function run() {
     if (fs.existsSync(destFile)) {
       const existing = fs.readFileSync(destFile, "utf8");
       if (!existing.includes('data-substack-sync="true"')) {
+        if (!existing.includes(link)) throw Error("Substack slug collides with native article: "+slug);
         isCurated = true;
         skippedExisting++;
       }
@@ -549,10 +475,12 @@ async function run() {
           description,
           keywords,
           pubIso,
+          modifiedIso,
           pubHuman,
           sourceUrl: link,
           coverImg: enc,
           bodyHtml: bodyHtml || `<p>${escHtml(description)}</p>`,
+          fingerprint,
         }),
         "utf8"
       );
@@ -600,4 +528,4 @@ async function run() {
   console.log(`Synced ${synced} Substack article(s) into ${newsRoot} (preserved ${skippedExisting} curated page(s)).`);
 }
 
-await run();
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) renderArchive(path.resolve(process.argv[2] || "dist"));

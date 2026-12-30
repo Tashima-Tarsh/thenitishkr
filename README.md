@@ -24,3 +24,21 @@ Corrections and clarifications are welcome. Personal information and sensitive r
 ## About this repository
 
 This repository maintains the website and its published material. Technical and contribution guidance is available in [the project documentation](docs/) and [contribution guidance](.github/CONTRIBUTING.md).
+
+### Substack publishing
+
+Substack is the source of public article content only. Scheduled production runs
+check the official RSS feed, validate incoming XML, and commit changed records
+under `scripts/substack-archive/` before deploying. Releases render the existing
+durable cache, archived items, and reviewed editorial records into native
+`/news/<slug>/` pages, without contacting Substack during a build.
+A 403, malformed feed, missing date or incomplete article fails the refresh;
+the last deployed website and Git history remain available. A manual production
+run can retry the feed or deploy verified archive content without it.
+
+Previously reviewed editorial snapshots and curated native pages are not
+overwritten automatically. The public feed may omit paid content, embedded
+media, or old posts/revisions; the importer does not scrape around access
+controls. Revision timestamps for changed records describe observed changes,
+not an unverified upstream edit time. The Actions run records ingestion and
+release results; the public repository means Actions logs are not private.
