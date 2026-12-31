@@ -17,16 +17,29 @@ Publication, author, citation, media and canonical references are retained. Publ
 
 ## Search Console (read-only, independent of deploy)
 
-Use an account with read access to the exact Search Console property. Run `npm run verify:search` from the repository with either a fresh `GSC_ACCESS_TOKEN` or a valid `GOOGLE_SERVICE_ACCOUNT_JSON` for a service account granted property access; `GSC_SITE_URL` defaults to `sc-domain:thenitishkr.in`. The inspector checks canonical sitemap URLs and recent query/page data, writes a private local report under `.build/`, and does not claim an index result when authentication or an API response fails. Credentials must never be committed or rendered into website files. A manually dispatched GitHub Actions report is optional and requires configured secrets. GA4, Bing, and AI referrals must be checked independently from their authenticated dashboards; do not infer traffic from crawlability.
+Use an account with read access to the exact Search Console property. Run `npm run verify:search` from the repository with either a fresh `GSC_ACCESS_TOKEN` or a valid `GOOGLE_SERVICE_ACCOUNT_JSON` for a service account granted property access; `GSC_SITE_URL` defaults to `sc-domain:thenitishkr.in`. The inspector checks canonical sitemap URLs and recent query/page data, writes a private local report under `.build/`, and does not claim an index result when authentication or an API response fails. Credentials must never be committed or rendered into website files. A manually dispatched GitHub Actions report uses short-lived keyless credentials as configured below. GA4, Bing, and AI referrals must be checked independently from their authenticated dashboards; do not infer traffic from crawlability.
 
 
 ### Search Console and feedback configuration
 
-The read-only Search Console workflow can be run manually. For a weekly run,
-configure the authorized Google service account or supported access token as a
-GitHub Actions secret, set `GSC_SITE_URL` to the verified property and set
-`GSC_MONITOR_ENABLED=true` as a repository variable. A required authenticated
-run exits nonzero when credentials are missing; it does not imply indexing.
+The read-only Search Console workflow runs only on main. Use a dedicated Google
+service account granted restricted access to the verified HTTPS URL-prefix property.
+Enable the Search Console API, IAM Service Account Credentials API, and Security
+Token Service API in the Google project. Configure a GitHub OIDC provider restricted
+to this repository's numeric ID, main ref, and this exact workflow. Grant only
+Workload Identity User on the dedicated service account to that repository principal.
+Set the repository Actions variables:
+
+- `GSC_SITE_URL`: `https://thenitishkr.in/`.
+- `GSC_WIF_PROVIDER`: full provider resource name.
+- `GSC_SERVICE_ACCOUNT`: dedicated service account email.
+
+The workflow obtains a short-lived token scoped to `webmasters.readonly`. It does
+not create a service-account key, save authentication files, submit indexing
+requests, or publish raw analytics. Run it manually first; set
+`GSC_MONITOR_ENABLED=true` only after successful authenticated verification.
+A failed authentication or inspection remains a failed check; even a verified
+read-only report does not imply every page is indexed.
 
 Feedback needs the production `FEEDBACK_KV` binding to persist reports.
 Configure the optional `FEEDBACK_RATE_LIMITER` binding for platform rate limits.

@@ -7,7 +7,10 @@ permissions:
   contents: read
 jobs:
   verify:
-    if: github.event_name == 'workflow_dispatch' || vars.GSC_MONITOR_ENABLED == 'true'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.GSC_MONITOR_ENABLED == 'true')
+    permissions:
+      contents: read
+      id-token: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -15,11 +18,21 @@ jobs:
         with:
           node-version: 22
       - run: npm run release
+      - name: Authenticate with short-lived read-only Google credentials
+        id: gsc-auth
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3
+        with:
+          workload_identity_provider: ${{ vars.GSC_WIF_PROVIDER }}
+          service_account: ${{ vars.GSC_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/webmasters.readonly
+          access_token_lifetime: 3600s
+          create_credentials_file: false
+          export_environment_variables: false
       - name: Inspect canonical URLs and collect query metrics
         env:
           GSC_SITE_URL: ${{ vars.GSC_SITE_URL }}
-          GSC_ACCESS_TOKEN: ${{ secrets.GSC_ACCESS_TOKEN }}
-          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GSC_ACCESS_TOKEN: ${{ steps.gsc-auth.outputs.access_token }}
         run: npm run verify:search -- --require-auth
       # Query analytics may contain sensitive user-specific data. Do not publish
       # raw reports as public-repository artifacts; only log aggregate counts.
