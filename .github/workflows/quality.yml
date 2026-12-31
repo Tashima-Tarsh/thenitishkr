@@ -75,6 +75,9 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
+      - name: Verify newsroom visibility and uncropped covers in desktop and mobile Chromium
+        run: node scripts/check-newsroom-browser.mjs
+
       - name: Lighthouse publication checks
         uses: treosh/lighthouse-ci-action@v12
         with:

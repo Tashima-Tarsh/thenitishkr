@@ -155,36 +155,59 @@
   box-shadow: none !important;
 }
 
-/* Featured Lead Investigation spans full width as a 2-col split */
-.news-record-card:first-child {
-  grid-column: 1 / -1 !important;
-  display: grid !important;
-  grid-template-columns: minmax(0, 1.3fr) minmax(320px, 0.7fr) !important;
-  border-color: var(--tnk-indigo) !important;
+/* Newest report is accented, but every report uses the same cover slot.
+   The complete image is visible; editorial text and evidence must never crop. */
+.news-record-card--lead {
   border-top: 3px solid var(--tnk-crimson) !important;
 }
 
-.news-record-image {
+.news-room .news-record-image {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
+  height: auto;
+  min-height: 0 !important;
+  flex: none;
   overflow: hidden;
-  background: var(--tnk-surface-alt);
+  background: var(--tnk-surface-alt, #f2f3f6);
   border-bottom: 1px solid var(--tnk-border);
 }
 
-.news-record-card:first-child .news-record-image {
-  height: 100%;
-  border-bottom: 0;
-  border-right: 1px solid var(--tnk-border);
-}
-
-.news-record-image img {
+.news-room .news-record-image img {
   display: block;
   width: 100% !important;
   height: 100% !important;
-  object-fit: cover !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  object-fit: contain !important;
   object-position: center center !important;
+}
+
+/* Every archive link is present in HTML and does not need JavaScript. */
+.news-archive-nav {
+  margin: 0 0 24px;
+  padding: 16px 18px;
+  border: 1px solid var(--tnk-border);
+  background: var(--tnk-surface-alt, #f2f3f6);
+}
+.news-archive-nav p { margin: 0 0 10px; font-weight: 700; }
+.news-archive-months { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; list-style: none; padding: 0; }
+.news-archive-months a { display: inline-flex; padding: 8px 12px; border: 1px solid var(--tnk-border); background: #fff; color: var(--tnk-indigo); text-decoration: none; }
+.news-archive-nav summary { cursor: pointer; font-weight: 700; color: var(--tnk-indigo); padding: 5px 0; }
+.news-archive-nav ol { columns: 2; column-gap: 28px; margin: 12px 0 0; padding-left: 24px; }
+.news-archive-nav ol li { break-inside: avoid; margin-bottom: 8px; overflow-wrap: anywhere; }
+.news-record-card[id] { scroll-margin-top: 110px; }
+@media (max-width: 680px) { .news-archive-nav ol { columns: 1; } }
+
+/* Fail open even if a cached global script applies a reveal class.
+   Tall archive sections may never cross an intersection-ratio threshold. */
+.news-room .tnk-reveal,
+.news-room .reveal {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
 }
 
 .news-record-body {
@@ -218,11 +241,8 @@
   line-height: 1.28 !important;
 }
 
-.news-record-card:first-child .news-record-body h2 {
-  font-size: clamp(22px, 2.2vw, 30px) !important;
-}
-
 .news-record-body h2 a {
+  overflow-wrap: anywhere;
   color: var(--tnk-indigo);
   text-decoration: none;
 }
@@ -309,7 +329,7 @@
 .media-card > a img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain !important;
   display: block;
 }
 
@@ -339,6 +359,7 @@
 }
 
 .media-body h3 {
+  overflow-wrap: anywhere;
   margin: 0 0 8px;
   font-size: 15px;
   line-height: 1.32;
@@ -411,7 +432,7 @@
 .publication-card > a img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain !important;
   display: block;
 }
 
@@ -554,13 +575,8 @@
 
 @media (max-width: 1024px) {
   .news-desk-hero,
-  .news-record-card:first-child,
   .news-room .section-head {
     grid-template-columns: 1fr !important;
-  }
-  .news-record-card:first-child .news-record-image {
-    border-right: 0;
-    border-bottom: 1px solid var(--tnk-border);
   }
   .news-record-grid,
   .news-room .media-coverage-grid,
