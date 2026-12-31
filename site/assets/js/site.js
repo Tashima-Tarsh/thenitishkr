@@ -41,11 +41,16 @@ function mediaSourceUrl(value) {
 }
 
 function mediaThumbnail(value) {
-  // Only checked first-party paths are loaded; no external proxy or remote image requests.
-  const path = String(value || "");
-  return /^\/assets\/[a-z0-9_./-]+\.(?:png|jpe?g|webp|gif|svg)$/i.test(path) &&
-      !path.includes("..") ? path : "/assets/images/supreme-court-meity-order.png";
+  // Only the recorded publisher preview; never replace a missing image with unrelated art.
+  return mediaSourceUrl(String(value || "").replace(/&amp;/g, "&"));
 }
+function hideUnavailablePreview(img) {
+  if (img?.matches?.(".publisher-preview img") && img.complete && !img.naturalWidth) {
+    img.closest(".publisher-preview").hidden = true;
+  }
+}
+document.addEventListener?.("error", event => hideUnavailablePreview(event.target), true);
+document.querySelectorAll(".publisher-preview img").forEach(hideUnavailablePreview);
 
 function mediaDate(value) {
   const date = String(value || "");
@@ -66,16 +71,14 @@ function renderMediaCoverage(items) {
     const url = mediaSourceUrl(item.url);
     if (!url || existing.has(url)) continue;
     existing.add(url);
-    const image = mediaThumbnail(item.thumbnail);
+    const image = item.outlet === "Free Press Journal / Magzter" ? "" : mediaThumbnail(item.remote_image);
     const published = mediaDate(item.published_date);
     const verified = mediaDate(item.last_verified);
     const archive = mediaSourceUrl(item.archive_url);
     const externalLink = `target="_blank" rel="noopener noreferrer"`;
     cards.push(`
       <article class="media-card reveal is-visible">
-        <a href="${escapeHtml(url)}" ${externalLink}>
-          <img src="${escapeHtml(image)}" alt="${escapeHtml(item.outlet + " coverage reference")}" loading="lazy" decoding="async" width="640" height="360" fetchpriority="low">
-        </a>
+        ${image ? `<a class="publisher-preview" href="${escapeHtml(url)}" ${externalLink}><img src="${escapeHtml(image)}" alt="${escapeHtml(item.outlet + " publisher article preview")}" loading="lazy" decoding="async" width="640" height="360" referrerpolicy="no-referrer"></a>` : ""}
         <div class="media-body">
           <span class="media-outlet">${escapeHtml(item.outlet)} | ${escapeHtml(item.source_type || "Coverage")}</span>
           ${published ? `<div class="media-meta-row"><span class="media-pub-date">${published}</span></div>` : ""}

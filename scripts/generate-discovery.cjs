@@ -4,6 +4,7 @@ const fs = require("fs");
 const path = require("path");
 const { execFileSync } = require("child_process");
 const { isRecentPublication } = require("./publication-dates.cjs");
+const { updateNewsroom, updateCoverage } = require("./newsroom-index.cjs");
 const SITE = "https://thenitishkr.in";
 const INDEXNOW_KEY = "e927842198f34a79921fdd3bf7239093";
 function releaseTime() {
@@ -110,6 +111,18 @@ const pages = findHtmlPages().map(file => {
     language: html.match(/<html\b[^>]*\blang=["']([a-z]{2,3})(?:-[^"']+)?["']/i)?.[1] || "en",
     placeholder: /<h1\b[^>]*>\s*Coming Soon\s*<\/h1>/i.test(html),
     image: metaContent(html, "property", "og:image"),
+    imageAlt: metaContent(html, "property", "og:image:alt"),
+    imageDimensions: (() => {
+      const image = metaContent(html, "property", "og:image");
+      const imagePath = image && new URL(image, SITE).pathname;
+      const matching = [...html.matchAll(/<img\b[^>]*>/gi)].map(m => m[0]).find(tag => {
+        const src = fromHtml(tag.match(/\bsrc=(["'])(.*?)\1/i)?.[2] || "");
+        try { return src && new URL(src, SITE).pathname === imagePath; } catch { return false; }
+      });
+      const width = metaContent(html, "property", "og:image:width") || matching?.match(/\bwidth=["'](\d+)["']/i)?.[1];
+      const height = metaContent(html, "property", "og:image:height") || matching?.match(/\bheight=["'](\d+)["']/i)?.[1];
+      return /^\d{1,5}$/.test(width) && /^\d{1,5}$/.test(height) && +width > 0 && +height > 0 ? ` width="${width}" height="${height}"` : "";
+    })(),
     modifiedArticle: dateModifiedOf(html),
     indexable: isIndexable(file, html),
     modified,
@@ -196,18 +209,9 @@ const allNewsPages = pages
 // New static articles are discoverable on the public news hub without any write API.
 const newsHubFile = "news/index.html";
 if (fs.existsSync(newsHubFile)) {
-  const hub = read(newsHubFile);
-  const marker = "<!-- newsroom-native-articles -->";
-  const missing = allNewsPages.filter(p => !hub.includes('href="' + new URL(p.url).pathname + '"'));
-  if (missing.length) {
-    if (!hub.includes(marker)) throw new Error("Missing static news listing insertion point");
-    const cards = missing.map(p => {
-      const url = escapeXml(new URL(p.url).pathname);
-      const absolute = absoluteImageUrl(p.image);
-      return `<article class="news-record-card"><a class="news-record-image" href="${url}"><img src="${escapeXml(absolute)}" alt="${escapeXml(p.newsTitle)}" loading="lazy" decoding="async"></a><div class="news-record-body"><div class="news-record-meta"><span>Dispatch</span><time datetime="${escapeXml(p.published)}">${escapeXml(new Date(p.published).toISOString().slice(0,10))}</time></div><h2><a href="${url}">${escapeXml(p.newsTitle)}</a></h2><p>${escapeXml(p.description)}</p><a class="record-link" href="${url}">Read the article</a></div></article>`;
-    }).join("\n");
-    fs.writeFileSync(newsHubFile, hub.replace(marker, marker + "\n" + cards));
-  }
+  const records = JSON.parse(read("api/media-coverage.json"));
+  const hub = updateCoverage(updateNewsroom(read(newsHubFile), allNewsPages, escapeXml, SITE), records, escapeXml);
+  fs.writeFileSync(newsHubFile, hub);
 }
 const freshNewsPages = allNewsPages
   .filter(p => isRecentPublication(p.published, discoveryTime.getTime()))
