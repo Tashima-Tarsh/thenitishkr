@@ -48,3 +48,15 @@ test('MeitY page build consolidates its duplicate primary article and uses docum
   assert.match(result,/<meta property="article:modified_time" content="2026-07-06T00:00:00\+05:30">/);
   assert.equal(result.slice(result.indexOf('<body')),original.slice(original.indexOf('<body')),'visible body stays byte-for-byte identical');
 });
+
+test('first-party article ImageObjects include license, acquireLicensePage, creditText, and copyrightNotice',t=>{
+  const f='news/indias-digital-arrest-root-cause-what-the-modi-government-has-still-not-answered-as-of-31-december-2026/index.html';
+  const read=fixture(t,[f]);
+  const nodes=scripts(read(f)).flatMap(nested);
+  const article=nodes.find(n=>n['@type']==='NewsArticle');
+  assert.ok(article&&article.image&&article.image['@type']==='ImageObject');
+  assert.equal(article.image.license,base+'/terms/');
+  assert.equal(article.image.acquireLicensePage,base+'/contact/');
+  assert.equal(article.image.creditText,'THENITISHKR / Nitish Kumar');
+  assert.equal(article.image.copyrightNotice,'© 2026 Nitish Kumar (thenitishkr)');
+});

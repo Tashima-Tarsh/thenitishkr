@@ -336,6 +336,44 @@ function normalizeMeityArticle(html, canonical) {
       (_, before, stale, after) => before + finalUpdate + after);
 }
 
+// Ensure first-party content ImageObjects carry licensing metadata for Google Image Rich Results.
+function enrichImageMetadata(html) {
+  const defaults = {
+    license: `${site}/terms/`,
+    acquireLicensePage: `${site}/contact/`,
+    creditText: "THENITISHKR / Nitish Kumar",
+    copyrightNotice: "© 2026 Nitish Kumar (thenitishkr)",
+  };
+  return html.replace(
+    /(<script\b[^>]*type=["']application\/ld\+json["'][^>]*>)([\s\S]*?)(<\/script>)/gi,
+    (full, open, body, close) => {
+      try {
+        const parsed = JSON.parse(body);
+        let changed = false;
+        function visit(node, key) {
+          if (Array.isArray(node)) return node.forEach(item => visit(item, key));
+          if (!node || typeof node !== "object") return;
+          const types = [].concat(node["@type"] || []);
+          const imgUrl = typeof node.contentUrl === "string" ? node.contentUrl : (typeof node.url === "string" ? node.url : "");
+          const isFirstParty = imgUrl.startsWith(`${site}/`) || (imgUrl.startsWith("/") && !imgUrl.startsWith("//"));
+          if (types.includes("ImageObject") && key !== "logo" && isFirstParty) {
+            for (const [field, value] of Object.entries(defaults)) {
+              if (!node[field]) {
+                node[field] = value;
+                changed = true;
+              }
+            }
+          }
+          for (const [k, v] of Object.entries(node)) visit(v, k);
+        }
+        visit(parsed, "");
+        return changed ? `${open}${JSON.stringify(parsed).replaceAll("<", "\\u003c")}${close}` : full;
+      } catch {
+        return full;
+      }
+    },
+  );
+}
 function updateFile(file) {
   let html = fs.readFileSync(file, "utf8");
   const previous = html;
@@ -348,7 +386,7 @@ function updateFile(file) {
     match(html, /<link\s+rel=["']canonical["']\s+href=["']([^"']+)["'][^>]*>/i) ||
     canonicalFor(file);
   if (isNoindex(html)) return { changed: false, skipped: true };
-  html = normalizeWebsiteSchemas(normalizeMeityArticle(html, canonical));
+  html = enrichImageMetadata(normalizeWebsiteSchemas(normalizeMeityArticle(html, canonical)));
 
   const hasHarness = /<script\s+id=["']entity-consolidation-schema["'][\s\S]*?<\/script>/i.test(html);
   const hasPageSpecificArticleSchema =
