@@ -1,3 +1,5 @@
+import { SOURCE_PDF, serveSourcePdf } from "../lib/source-pdf.mjs";
+
 const GONE_HTML = `<!doctype html>
 <html lang="en-IN">
 <head>
@@ -135,6 +137,11 @@ export async function onRequest(context) {
         "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
       },
     });
+  }
+
+  // Serve only the explicitly published primary-source PDF. No retired routes are reopened.
+  if (path === SOURCE_PDF.route) {
+    return serveSourcePdf(context.request, request => context.env.ASSETS.fetch(request));
   }
 
   let decodedPath;

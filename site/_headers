@@ -115,3 +115,9 @@
 /atom.xml
   Content-Type: application/atom+xml; charset=utf-8
   Cache-Control: public, max-age=300, must-revalidate
+
+# Internal storage parts of the immutable primary-source PDF; readers get one PDF response.
+/assets/pdf-parts/*
+  Content-Type: application/octet-stream
+  Cache-Control: public, max-age=31536000, immutable, no-transform
+  X-Robots-Tag: noindex, nofollow
