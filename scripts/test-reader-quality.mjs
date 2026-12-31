@@ -46,7 +46,7 @@ test('media API unavailable or empty leaves every static source card intact', as
     assert.equal(result.requests.length, 1);
   }
 });
-test('enrichment appends unique records without replacing existing source metadata or using remote images', async () => {
+test('enrichment appends unique records with their own publisher preview, never a shared fallback', async () => {
   const result = await runMedia([...records, records[3]]);
   assert.ok(result.html.startsWith(staticCards.join('')));
   const additional = result.html.slice(staticCards.join('').length);
@@ -54,7 +54,10 @@ test('enrichment appends unique records without replacing existing source metada
   assert.match(additional, /2026-05-19/);
   assert.match(additional, /2026-05-30/);
   assert.match(additional, /PTI syndication/);
-  assert.doesNotMatch(additional, /<img[^>]+src="https?:/i);
+  assert.match(additional, /<img[^>]+src="https:\/\//i);
+  assert.match(additional, /referrerpolicy="no-referrer"/);
+  assert.doesNotMatch(additional, /supreme-court-meity-order\.png/);
+  assert.doesNotMatch(additional, /MagzterGoldShare\.png/);
   assert.equal(result.requests.length, 1);
 });
 test('cache rules revalidate mutable script URLs and keep content-derived archive image URLs immutable', () => {

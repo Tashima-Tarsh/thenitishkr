@@ -16,7 +16,7 @@ test("discovery encodes HTML text once and reads multiline news headings", t => 
   for (const dir of ["scripts", ".build", "api", "news/sample"]) {
     fs.mkdirSync(path.join(root, dir), { recursive: true });
   }
-  for (const file of ["generate-discovery.cjs", "publication-dates.cjs"]) {
+  for (const file of ["generate-discovery.cjs", "publication-dates.cjs", "newsroom-index.cjs"]) {
     fs.copyFileSync(path.join(__dirname, file), path.join(root, "scripts", file));
   }
   fs.writeFileSync(path.join(root, "api/publications.json"), '{"publications":[]}');

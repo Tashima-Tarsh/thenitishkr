@@ -2772,3 +2772,7 @@ figcaption {
     padding: 20px 18px;
   }
 }
+
+/* A publisher's own preview may be unavailable; its headline and link remain. */
+.publisher-preview[hidden] { display: none; }
+.publisher-preview img[alt$="publisher logo"] { object-fit: contain; }
