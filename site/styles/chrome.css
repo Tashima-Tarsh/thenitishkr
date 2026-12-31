@@ -958,3 +958,9 @@ body:not(.disha-architecture-page):not(.home-page) main .hero .a12-visual figcap
     display: none !important;
   }
 }
+
+/* Keep the investigation's dark context card readable despite the shared
+   interior-page heading palette. Light cards retain the existing colors. */
+body.pil-article-page main .pil-rail .pil-rail-card--accent h3 {
+  color: #ffffff;
+}

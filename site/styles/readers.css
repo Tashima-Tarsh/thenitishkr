@@ -20,3 +20,18 @@
 .reader-grid td:nth-child(2){white-space:nowrap}
 .reader-tools :focus-visible,.reader-line :focus-visible{outline:3px solid #753ba5;outline-offset:3px}
 @media(max-width:650px){.reader-tools a,.reader-tools button{padding-block:.4rem}.reader-line a{display:inline-block;padding-block:.45rem}}
+
+/* The release inserts reader navigation after the headline. On the PIL dark
+   hero, use the light-on-dark palette instead of light-surface purple. */
+body.pil-article-page .pil-hero .reader-line {
+  color: #ffffff;
+}
+body.pil-article-page .pil-hero .reader-line a {
+  color: #c7ff11 !important;
+}
+body.pil-article-page .pil-hero .reader-line a:hover {
+  color: #ffffff !important;
+}
+body.pil-article-page .pil-hero .reader-line a:focus-visible {
+  outline-color: #ffffff;
+}
