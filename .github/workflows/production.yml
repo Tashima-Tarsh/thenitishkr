@@ -75,6 +75,9 @@ jobs:
       - name: Independent release crawl
         run: npm run crawl:seo
 
+      - name: Verify newsroom visibility and uncropped covers in desktop and mobile Chromium
+        run: node scripts/check-newsroom-browser.mjs
+
       - name: Mandatory Lighthouse publication checks
         uses: treosh/lighthouse-ci-action@v12
         with:

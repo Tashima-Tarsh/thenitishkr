@@ -25,11 +25,20 @@ function updateNewsroom(hub, pages, escape, site) {
       : "";
     return `<article class="news-record-card">${picture}<div class="news-record-body"><div class="news-record-meta"><span>Dispatch</span><time datetime="${escape(p.published)}">${escape(dateFormat.format(new Date(p.published)))}</time></div><h2><a href="${url}">${title}</a></h2><p>${escape(p.description)}</p><a class="record-link" href="${url}">Read the article</a></div></article>`;
   }
+  const articleId = url => "article-" + new URL(url, site).pathname.split("/").filter(Boolean).pop();
+  const months = new Map();
+  const monthFormat = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", month: "long", year: "numeric" });
+  for (const p of pages) {
+    const month = monthFormat.format(new Date(p.published));
+    if (!months.has(month)) months.set(month, { count: 0, id: articleId(p.url) });
+    months.get(month).count++;
+  }
+  const archiveNav = `<nav class="news-archive-nav" aria-label="Browse published news archive"><p>${pages.length} published articles · newest first</p><ul class="news-archive-months">${[...months].map(([month, group]) => `<li><a href="#${escape(group.id)}">${escape(month)} (${group.count})</a></li>`).join("")}</ul><details><summary>All ${pages.length} article titles</summary><ol>${pages.map(p => `<li><a href="${escape(new URL(p.url).pathname)}">${escape(p.newsTitle || p.title)}</a></li>`).join("")}</ol></details></nav>`;
   const cards = pages.map(p => {
     const url = new URL(p.url).pathname;
     const card = existing.get(url) || newCard(p);
     existing.delete(url);
-    return card;
+    return card.replace(/(<article\s+class="[^"]+")/, (_, start) => start + ` id="${escape(articleId(p.url))}"`);
   }).concat([...existing.values()]).map((card, index) => {
     const lead = index === 0 && pages.length > 0;
     return card.replace(/(<article\s+class=")([^"]+)"/, (_, start, classes) =>
@@ -37,12 +46,14 @@ function updateNewsroom(hub, pages, escape, site) {
       .replace(/<img\b[^>]*>/gi, img => img.replace(/\s+(?:loading|fetchpriority)\s*=\s*(?:"[^"]*"|'[^']*')/gi, "")
         .replace(/^<img/i, `<img loading="${lead ? "eager" : "lazy"}"${lead ? ' fetchpriority="high"' : ""}`));
   });
-  hub = hub.replace(grid[0], grid[1] + "\n        " + marker + "\n        " + cards.join("\n        ") + "\n      " + grid[3]);
+  hub = hub.replace(grid[0], archiveNav + "\n      " + grid[1] + "\n        " + marker + "\n        " + cards.join("\n        ") + "\n      " + grid[3]);
   function replaceMarked(name, html) {
     const pattern = new RegExp(`(<!-- ${name}_START -->)[\\s\\S]*?(<!-- ${name}_END -->)`);
     if (!pattern.test(hub)) throw new Error("Missing marker: " + name);
     hub = hub.replace(pattern, (_, start, end) => start + "\n        " + html + "\n        " + end);
   }
+  hub = hub.replace('href="#current-records">Read the latest investigation</a>', 'href="#current-records">Browse all published articles</a>')
+    .replace('<p class="eyebrow">Latest published records</p>', '<p class="eyebrow">Published news archive</p>');
   const latest = pages[0];
   if (latest) {
     replaceMarked("NEWSROOM_BRIEFING", pages.slice(0, 2).map((p, i) =>

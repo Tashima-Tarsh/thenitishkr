@@ -123,18 +123,20 @@ for (const name of fs.readdirSync(path.join(out, 'assets/js'))) {
 // Keep original names for old pages and relative references, but new HTML uses
 // immutable content-addressed copies. Author-owned source HTML is untouched.
 const styleRevisions = new Map();
-for (const name of fs.readdirSync(path.join(out, 'styles'))) {
-  if (!name.endsWith('.css')) continue;
-  const file=path.join(out,'styles',name);
-  const digest=createHash('sha256').update(fs.readFileSync(file)).digest('hex').slice(0,16);
-  const revised=name.slice(0,-4)+'.'+digest+'.css';
-  fs.copyFileSync(file,path.join(out,'styles',revised));
-  styleRevisions.set('/styles/'+name,'/styles/'+revised);
+for (const directory of ['styles', 'news']) {
+  for (const name of fs.readdirSync(path.join(out, directory))) {
+    if (!name.endsWith('.css')) continue;
+    const file = path.join(out,directory,name);
+    const digest = createHash('sha256').update(fs.readFileSync(file)).digest('hex').slice(0,16);
+    const revised = name.slice(0,-4)+'.'+digest+'.css';
+    fs.copyFileSync(file,path.join(out,directory,revised));
+    styleRevisions.set('/'+directory+'/'+name,'/'+directory+'/'+revised);
+  }
 }
 for (const file of fs.readdirSync(out, { recursive: true }).filter(f => f.endsWith('.html'))) {
   const page = read(file);
   let updated = normalizeAnalytics(page).replace(/(<script\b[^>]*\bsrc\s*=\s*["'])(\/assets\/js\/[a-zA-Z0-9_.-]+\.js)(?:\?[^"'#]*)?(["'])/gi,
-    (all, prefix, src, suffix) => scriptRevisions.has(src) ? prefix + src + '?v=' + scriptRevisions.get(src) + suffix : all).replace(/(<link\b[^>]*\bhref\s*=\s*["'])(\/styles\/[a-zA-Z0-9_.-]+\.css)(?:\?[^"'#]*)?(["'])/gi,
+    (all, prefix, src, suffix) => scriptRevisions.has(src) ? prefix + src + '?v=' + scriptRevisions.get(src) + suffix : all).replace(/(<link\b[^>]*\bhref\s*=\s*["'])(\/(?:styles|news)\/[a-zA-Z0-9_.-]+\.css)(?:\?[^"'#]*)?(["'])/gi,
     (all,prefix,href,suffix)=>styleRevisions.has(href)?prefix+styleRevisions.get(href)+suffix:all);
   // Only known below-fold homepage thumbnails, not hero/evidence originals,
   // logos or article content. Do not invent responsive image widths.

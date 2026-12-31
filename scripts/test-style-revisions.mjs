@@ -8,12 +8,12 @@ test('generated HTML uses content-addressed local stylesheet paths with identica
   let count=0;
   for(const page of pages){
     const html=fs.readFileSync('dist/'+page,'utf8');
-    for(const [,href] of html.matchAll(/<link\b[^>]*\bhref=["'](\/styles\/[a-zA-Z0-9_.-]+\.css(?:\?[^"']*)?)["']/gi)){
-      const match=href.match(/^\/styles\/([a-zA-Z0-9_.-]+)\.([a-f0-9]{16})\.css$/);
+    for(const [,href] of html.matchAll(/<link\b[^>]*\bhref=["'](\/(?:styles|news)\/[a-zA-Z0-9_.-]+\.css(?:\?[^"']*)?)["']/gi)){
+      const match=href.match(/^\/(styles|news)\/([a-zA-Z0-9_.-]+)\.([a-f0-9]{16})\.css$/);
       assert.ok(match,page+': '+href+' has no byte-derived path');
-      const original=fs.readFileSync('site/styles/'+match[1]+'.css');
+      const original=fs.readFileSync('site/'+match[1]+'/'+match[2]+'.css');
       const delivered=fs.readFileSync('dist'+href);
-      assert.equal(match[2],createHash('sha256').update(original).digest('hex').slice(0,16));
+      assert.equal(match[3],createHash('sha256').update(original).digest('hex').slice(0,16));
       assert.deepEqual(delivered,original);
       count++;
     }

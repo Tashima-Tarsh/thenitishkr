@@ -471,7 +471,9 @@ installDishaProductJourney();
   }, { passive: true });
   updateScroll();
 
-  if (prefersReduced) return;
+  // A news archive can be many viewport heights; never hide its content
+  // behind an intersection threshold, on either mobile or desktop.
+  if (prefersReduced || document.querySelector("main.news-room")) return;
 
   // 2. Staggered reveal on key sections and cards below the fold
   const targets = document.querySelectorAll(

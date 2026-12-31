@@ -52,3 +52,31 @@ test('every press record is in static HTML with only its own publisher preview',
     assert.doesNotMatch(card,/supreme-court-meity-order\.png/);
   }
 });
+
+test('all native archive articles have a static card and complete direct title index',()=>{
+  const archive=JSON.parse(read('scripts/native-archive-manifest.json'));
+  const index=rendered.match(/<nav class="news-archive-nav"[\s\S]*?<\/nav>/)?.[0];
+  assert.ok(index);
+  assert.match(index,new RegExp('All '+items.length+' article titles'));
+  for(const item of items){
+    const route=pathOf(item);
+    assert.ok(index.includes('href="'+route+'"'),route);
+    const id='article-'+route.split('/').filter(Boolean).at(-1);
+    assert.ok(rendered.includes('id="'+id+'"'),id);
+  }
+  for(const record of archive){
+    const path=new URL(record.canonical).pathname;
+    assert.ok(index.includes('href="'+path+'"'),path);
+  }
+  for(const [,id] of index.matchAll(/href="#([^"]+)"/g)) assert.ok(rendered.includes('id="'+id+'"'),id);
+});
+test('news content is fail-open and every thumbnail uses uncropped containment',()=>{
+  const css=read('site/news/news-room.css');
+  const js=read('site/assets/js/site.js');
+  assert.match(js,/if \(prefersReduced \|\| document.querySelector\("main.news-room"\)\) return;/);
+  assert.match(css,/\.news-room \.tnk-reveal,[\s\S]*?opacity: 1 !important;[\s\S]*?visibility: visible !important;/);
+  assert.match(css,/\.news-room \.news-record-image img\s*\{[^}]*object-fit: contain !important;/);
+  assert.match(css,/\.media-card > a img\s*\{[^}]*object-fit: contain !important;/);
+  assert.doesNotMatch(css,/object-fit:\s*cover/);
+  assert.doesNotMatch(css,/\.news-record-card:first-child/);
+});
