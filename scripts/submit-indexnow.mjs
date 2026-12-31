@@ -34,12 +34,11 @@ if (!base || /^0+$/.test(base)) {
   if (!/^[0-9a-f]{40}$/i.test(base)) throw new Error("Invalid IndexNow comparison commit");
   const git = (args) => execFileSync("git", args, { encoding: "utf8" });
   function previousSitemap() {
-    if (!dryRun && fs.existsSync(preDeploySitemapPath)) {
-      const live = fs.readFileSync(preDeploySitemapPath,"utf8");
-      if (sitemapUrls(live).includes("https://thenitishkr.in/")) return live;
-    }
+    // The live sitemap may already reflect a failed/unverified deployment. It cannot
+    // replace the last verified baseline: otherwise a removed URL disappears twice.
     try {
-      return git(["show", base + ":sitemap.xml"]);
+      const committed = git(["show", base + ":sitemap.xml"]);
+      if (sitemapUrls(committed).includes("https://thenitishkr.in/")) return committed;
     } catch {}
     const temp = fs.mkdtempSync(path.join(os.tmpdir(), "thenitishkr-baseline-"));
     const checkout = path.join(temp, "checkout");
@@ -69,6 +68,7 @@ if (!base || /^0+$/.test(base)) {
     );
   }
   const previous = sitemapUrls(previousSitemap());
+  if (!previous.includes("https://thenitishkr.in/")) throw new Error("Invalid IndexNow verified baseline sitemap");
   const oldBlobs = sourceBlobs(base),
     newBlobs = sourceBlobs("HEAD");
   const files = [...new Set([...oldBlobs.keys(), ...newBlobs.keys()])].filter((name) => oldBlobs.get(name) !== newBlobs.get(name));

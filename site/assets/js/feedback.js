@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const pageInput = feedbackForm.querySelector('input[name="page"]');
   const statusDiv = document.getElementById("feedback-status");
   const submitButton = feedbackForm.querySelector('button[type="submit"]');
-  const currentPage = window.location.href;
+  const currentPage = window.location.origin + window.location.pathname;
 
   if (pageInput) pageInput.value = currentPage;
 
@@ -41,7 +41,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
 
       const payload = await response.json().catch(() => null);
-      if (response.ok) {
+      if (response.ok && payload?.persisted === true && payload?.success === true) {
         setStatus(
           payload?.message || "Thank you for your feedback. Your submission has been received.",
           "success",
@@ -50,7 +50,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (pageInput) pageInput.value = currentPage;
       } else {
         setStatus(
-          payload?.error || `Unable to submit feedback (HTTP ${response.status}).`,
+          payload?.error || "Your report was not saved. Please try again.",
           "error",
         );
       }

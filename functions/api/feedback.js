@@ -40,20 +40,11 @@ function jsonResponse(request, data, status = 200) {
   });
 }
 
-async function sha256Hex(value) {
-  const digest = await crypto.subtle.digest(
-    "SHA-256",
-    new TextEncoder().encode(value),
-  );
-  return [...new Uint8Array(digest)]
-    .map((byte) => byte.toString(16).padStart(2, "0"))
-    .join("");
-}
-
-async function readJsonBody(request) {
+async function readFeedbackBody(request) {
   const contentType = request.headers.get("content-type") || "";
-  if (!contentType.toLowerCase().startsWith("application/json")) {
-    return { error: "Content-Type must be application/json.", status: 415 };
+  const mime = contentType.split(";")[0].trim().toLowerCase();
+  if (!["application/json", "application/x-www-form-urlencoded"].includes(mime)) {
+    return { error: "Unsupported feedback content type.", status: 415 };
   }
   const declaredLength = Number(request.headers.get("content-length") || 0);
   if (declaredLength > MAX_BODY_BYTES) {
@@ -76,20 +67,24 @@ async function readJsonBody(request) {
     chunks.push(value);
   }
   try {
-    return { body: JSON.parse(await new Blob(chunks).text()) };
+    const value = await new Blob(chunks).text();
+    return { body: mime === "application/json" ? JSON.parse(value) : Object.fromEntries(new URLSearchParams(value)) };
   } catch {
     return { error: "Invalid JSON payload.", status: 400 };
   }
 }
 
-function normalizePageUrl(rawPage) {
+function normalizePageUrl(rawPage, requestOrigin) {
   if (typeof rawPage !== "string") return null;
   const trimmed = rawPage.trim();
   if (!trimmed || trimmed.length > 2048) return null;
   try {
     const parsed = new URL(trimmed, PRODUCTION_ORIGIN);
-    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return null;
-    return parsed.toString();
+    if (parsed.protocol !== "https:" || parsed.username || parsed.password ||
+        ![PRODUCTION_ORIGIN, "https://www.thenitishkr.in", requestOrigin].includes(parsed.origin)) return null;
+    const canonical = new URL(PRODUCTION_ORIGIN);
+    canonical.pathname = parsed.pathname;
+    return canonical.toString();
   } catch {
     return null;
   }
@@ -106,17 +101,17 @@ export async function onRequest({ request, env }) {
 
   const origin = request.headers.get("origin");
   const requestOrigin = new URL(request.url).origin;
-  if (origin && origin !== PRODUCTION_ORIGIN && origin !== requestOrigin) {
+  if (!origin || (origin !== PRODUCTION_ORIGIN && origin !== requestOrigin)) {
     return jsonResponse(request, { error: "Invalid request origin." }, 403);
   }
 
-  const parsed = await readJsonBody(request);
+  const parsed = await readFeedbackBody(request);
   if (parsed.error) {
     return jsonResponse(request, { error: parsed.error }, parsed.status);
   }
 
   const body = parsed.body && typeof parsed.body === "object" ? parsed.body : {};
-  const page = normalizePageUrl(body.page);
+  const page = normalizePageUrl(body.page, requestOrigin);
   const type = typeof body.type === "string" ? body.type.trim() : "";
   const feedback = typeof body.feedback === "string" ? body.feedback.trim() : "";
   const contact = typeof body.contact === "string" ? body.contact.trim() : "";
@@ -136,8 +131,19 @@ export async function onRequest({ request, env }) {
     return jsonResponse(request, { error: "Please provide a valid email address." }, 400);
   }
 
+  if (!env || typeof env.FEEDBACK_KV?.put !== "function") {
+    return jsonResponse(request, { error: "Feedback storage is temporarily unavailable. Your report was not saved; please try again later." }, 503);
+  }
+
   try {
+    // Cloudflare's optional rate-limiting binding keeps abuse accounting outside feedback records.
     const clientIp = request.headers.get("CF-Connecting-IP");
+    if (env.FEEDBACK_RATE_LIMITER && clientIp) {
+      const result = await env.FEEDBACK_RATE_LIMITER.limit({ key: clientIp });
+      if (!result.success) {
+        return jsonResponse(request, { error: "Too many reports. Please try again later." }, 429);
+      }
+    }
     const feedbackData = {
       id: crypto.randomUUID(),
       timestamp: new Date().toISOString(),
@@ -146,42 +152,23 @@ export async function onRequest({ request, env }) {
       content: feedback,
       status: "pending-review",
       contact: contact || null,
-      ip_hash: clientIp ? await sha256Hex(clientIp) : null,
-      user_agent: (request.headers.get("User-Agent") || "").slice(0, 512) || null,
       verified: false,
     };
-
-    const persisted = Boolean(env && typeof env.FEEDBACK_KV?.put === "function");
-    if (persisted) {
-      await env.FEEDBACK_KV.put(
-        `feedback:${feedbackData.id}`,
-        JSON.stringify(feedbackData),
-      );
-    } else {
-      // Do not log contact email or message body when KV persistence is not bound.
-      console.log("Feedback received (FEEDBACK_KV not bound):", {
-        id: feedbackData.id,
-        timestamp: feedbackData.timestamp,
-        page: feedbackData.page,
-        type: feedbackData.type,
-        length: feedbackData.content.length,
-      });
-    }
-
-    return jsonResponse(
-      request,
-      {
-        success: true,
-        persisted,
-        feedbackId: feedbackData.id,
-        message: persisted
-          ? "Thank you for your feedback. Your submission has been received."
-          : "Thank you. Your report was validated and logged for review (persistent storage is not yet configured).",
-      },
-      persisted ? 201 : 202,
+    // Retain pending reports for 180 days, never store IP addresses or user agents.
+    await env.FEEDBACK_KV.put(
+      `feedback:${feedbackData.id}`,
+      JSON.stringify(feedbackData),
+      { expirationTtl: 180 * 24 * 60 * 60 },
     );
-  } catch (error) {
-    console.error("Error processing feedback:", error?.message || error);
-    return jsonResponse(request, { error: "Failed to process feedback." }, 500);
+    return jsonResponse(request, {
+      success: true,
+      persisted: true,
+      feedbackId: feedbackData.id,
+      message: "Thank you for your feedback. Your submission has been received.",
+    }, 201);
+  } catch {
+    // Never log feedback content, contact details or backend errors that could include them.
+    console.error("Feedback storage or rate-limit operation failed.");
+    return jsonResponse(request, { error: "Failed to save feedback. Your report was not saved; please try again." }, 503);
   }
 }

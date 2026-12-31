@@ -114,7 +114,11 @@ export async function onRequest(context) {
   const redirectTarget = REDIRECTS.get(path) || PREFIX_REDIRECTS.find(([prefix]) => path.startsWith(prefix))?.[1];
 
   if (url.hostname === "www.thenitishkr.in") {
-    const dest = new URL(redirectTarget || `${path}${url.search}`, "https://thenitishkr.in");
+    const dest = new URL(redirectTarget || "https://thenitishkr.in", "https://thenitishkr.in");
+    if (!redirectTarget) {
+      dest.pathname = path;
+      dest.search = url.search;
+    }
     if (
       !redirectTarget &&
       !dest.pathname.endsWith("/") &&

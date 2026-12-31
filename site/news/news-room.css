@@ -242,13 +242,15 @@
   text-decoration: none;
 }
 
-/* ---------- National Press Coverage Grid (site.js renders .archive-featured + .archive-sequence inside) ---------- */
+/* ---------- National Press Coverage Grid ---------- */
 .news-room #press-coverage {
   border-top: 1px solid var(--tnk-border);
 }
 
 .news-room .media-coverage-grid {
-  display: block !important;
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 16px !important;
 }
 
 .news-room .media-coverage-grid .archive-featured,
@@ -561,6 +563,7 @@
     border-bottom: 1px solid var(--tnk-border);
   }
   .news-record-grid,
+  .news-room .media-coverage-grid,
   .news-room .media-coverage-grid .archive-featured,
   .news-room .media-coverage-grid .archive-sequence,
   .news-room .publication-grid .archive-featured,
@@ -578,6 +581,7 @@
     width: min(100% - 32px, 1280px) !important;
   }
   .news-record-grid,
+  .news-room .media-coverage-grid,
   .news-room .media-coverage-grid .archive-featured,
   .news-room .media-coverage-grid .archive-sequence,
   .news-room .publication-grid .archive-featured,

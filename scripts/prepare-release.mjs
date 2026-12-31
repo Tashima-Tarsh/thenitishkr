@@ -8,6 +8,8 @@ const source = path.join(root, "site");
 const output = path.join(root, "dist");
 const build = path.join(root, ".build");
 
+execFileSync(process.execPath, [path.join(root, "scripts", "verify-article-integrity.mjs")], { cwd: root, stdio: "inherit" });
+
 fs.rmSync(output, { recursive: true, force: true });
 fs.rmSync(build, { recursive: true, force: true });
 fs.mkdirSync(build, { recursive: true });

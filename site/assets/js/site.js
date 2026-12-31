@@ -30,192 +30,78 @@ function escapeHtml(value) {
   })[char]);
 }
 
-function metaImageFromHtml(value, baseUrl) {
-  const html = String(value || "");
-  const patterns = [
-    /<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["'][^>]*>/i,
-    /<meta[^>]+name=["']twitter:image["'][^>]+content=["']([^"']+)["'][^>]*>/i,
-    /<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["'][^>]*>/i,
-    /<meta[^>]+content=["']([^"']+)["'][^>]+name=["']twitter:image["'][^>]*>/i
-  ];
-  for (const pattern of patterns) {
-    const match = html.match(pattern);
-    if (match && match[1]) {
-      try { return new URL(match[1], baseUrl).href; } catch (_) { return match[1]; }
-    }
-  }
-  return "";
-}
-
-function optimizeImageUrl(url) {
-  const value = String(url || "");
-  if (!value) return value;
-  return value
-    .replace(/width-1200,height-630/g, "width-640,height-360")
-    .replace(/fit-in\/1200x675/g, "fit-in/640x360")
-    .replace(/\/jpg\/large\/high/g, "/jpg/medium/high")
-    .replace(/w=1200/g, "w=640");
-}
-
-function updateItemListSchema(id, name, items, mapper) {
-  const element = document.getElementById(id);
-  if (!element) return;
-  element.textContent = JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    name,
-    itemListElement: items.map((item, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      item: mapper(item)
-    }))
-  });
-}
-
-async function fetchWithTimeout(url, timeout = 9000) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeout);
+// Enrich the first-party static records rather than replacing verified source cards.
+function mediaSourceUrl(value) {
   try {
-    return await fetch(url, { signal: controller.signal });
-  } finally {
-    clearTimeout(timer);
-  }
+    const url = new URL(value);
+    if (url.protocol !== "https:" || url.username || url.password) return "";
+    url.hash = "";
+    return url.href;
+  } catch (_) { return ""; }
 }
 
-function renderPagedArchive(container, items, renderCard, options = {}) {
-  const featured = items.slice(0, 4);
-  if (container.dataset.archiveMode === "compact") {
-    container.innerHTML = `<div class="archive-featured">${featured.map((item, index) => renderCard(item, index)).join("")}</div>`;
-    if (options.onPageRender) options.onPageRender(featured, 0);
-    return;
-  }
+function mediaThumbnail(value) {
+  // Only checked first-party paths are loaded; no external proxy or remote image requests.
+  const path = String(value || "");
+  return /^\/assets\/[a-z0-9_./-]+\.(?:png|jpe?g|webp|gif|svg)$/i.test(path) &&
+      !path.includes("..") ? path : "/assets/images/supreme-court-meity-order.png";
+}
 
-  const remaining = items.slice(4);
-  const perPage = options.perPage || 4;
-  const pageCount = Math.ceil(remaining.length / perPage);
-
-  container.innerHTML = `
-    <div class="archive-featured">${featured.map((item, index) => renderCard(item, index)).join("")}</div>
-    ${remaining.length ? '<div class="archive-sequence" data-archive-sequence></div>' : ""}
-    ${pageCount > 1 ? `<div class="archive-pagination" data-archive-pagination aria-label="${escapeHtml(options.label || "Archive pages")}"></div>` : ""}
-  `;
-
-  const sequence = container.querySelector("[data-archive-sequence]");
-  const pagination = container.querySelector("[data-archive-pagination]");
-
-  const renderPage = (page) => {
-    if (!sequence) return;
-    const start = (page - 1) * perPage;
-    const pageItems = remaining.slice(start, start + perPage);
-    sequence.innerHTML = pageItems.map((item, index) => renderCard(item, start + index + 4)).join("");
-    if (pagination) {
-      pagination.querySelectorAll("button").forEach((button) => {
-        button.classList.toggle("is-active", Number(button.dataset.page) === page);
-      });
-    }
-    if (options.onPageRender) options.onPageRender(pageItems, start + 4);
-  };
-
-  if (pagination) {
-    pagination.innerHTML = Array.from({ length: pageCount }, (_, index) => {
-      const page = index + 1;
-      return `<button type="button" data-page="${page}" aria-label="Show page ${page}">${page}</button>`;
-    }).join("");
-    pagination.addEventListener("click", (event) => {
-      const button = event.target.closest("button[data-page]");
-      if (!button) return;
-      renderPage(Number(button.dataset.page));
-    });
-  }
-
-  renderPage(1);
+function mediaDate(value) {
+  const date = String(value || "");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return "";
+  const parsed = new Date(date + "T00:00:00Z");
+  if (Number.isNaN(+parsed) || parsed.toISOString().slice(0, 10) !== date) return "";
+  return `<time datetime="${date}">${new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(parsed)}</time>`;
 }
 
 function renderMediaCoverage(items) {
-  if (!mediaGrid) return;
-  if (!items.length) {
-    mediaGrid.innerHTML = '<div class="publication-status">No media coverage items found.</div>';
-    mediaGrid.classList.add("is-loaded");
-    return;
-  }
-
-  const renderCard = (item, index) => {
-    const image = optimizeImageUrl(item.remote_image || item.thumbnail || "/assets/court.webp");
-    return `
+  if (!mediaGrid || !Array.isArray(items)) return;
+  const existing = new Set(Array.from(mediaGrid.querySelectorAll("article.media-card h3 a[href]"),
+    link => mediaSourceUrl(link.href)));
+  const cards = [];
+  for (const item of items) {
+    if (!item || typeof item.headline !== "string" || !item.headline.trim() ||
+        typeof item.outlet !== "string" || !item.outlet.trim()) continue;
+    const url = mediaSourceUrl(item.url);
+    if (!url || existing.has(url)) continue;
+    existing.add(url);
+    const image = mediaThumbnail(item.thumbnail);
+    const published = mediaDate(item.published_date);
+    const verified = mediaDate(item.last_verified);
+    const archive = mediaSourceUrl(item.archive_url);
+    const externalLink = `target="_blank" rel="noopener noreferrer"`;
+    cards.push(`
       <article class="media-card reveal is-visible">
-        <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener">
-          <img data-media-image="${index}" src="${escapeHtml(image)}" alt="${escapeHtml(item.outlet + ': ' + item.headline)}" onerror="this.onerror=null;this.src='/assets/images/supreme-court-meity-order.png';" loading="lazy" decoding="async" width="640" height="360" sizes="(max-width: 760px) 92vw, (max-width: 1100px) 45vw, 320px" fetchpriority="low">
+        <a href="${escapeHtml(url)}" ${externalLink}>
+          <img src="${escapeHtml(image)}" alt="${escapeHtml(item.outlet + " coverage reference")}" loading="lazy" decoding="async" width="640" height="360" fetchpriority="low">
         </a>
         <div class="media-body">
-          <span class="media-outlet">${escapeHtml(item.outlet)} | ${escapeHtml(item.source_type || 'Coverage')}</span>
-          <h3><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener">${escapeHtml(item.headline)}</a></h3>
-          <p>${escapeHtml(item.summary || '')}</p>
+          <span class="media-outlet">${escapeHtml(item.outlet)} | ${escapeHtml(item.source_type || "Coverage")}</span>
+          ${published ? `<div class="media-meta-row"><span class="media-pub-date">${published}</span></div>` : ""}
+          <h3><a href="${escapeHtml(url)}" ${externalLink}>${escapeHtml(item.headline)}</a></h3>
+          <p>${escapeHtml(item.summary || "")}</p>
+          ${verified ? `<p class="media-verified">Link last verified: ${verified}</p>` : ""}
           <div class="media-actions">
-            <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener">Source</a>
-            <a href="${escapeHtml(item.archive_url || item.url)}" target="_blank" rel="noopener">Archive</a>
+            <a href="${escapeHtml(url)}" ${externalLink}>Source</a>
+            ${archive && archive !== url ? `<a href="${escapeHtml(archive)}" ${externalLink}>Archive</a>` : ""}
           </div>
         </div>
-      </article>
-    `;
-  };
-
-  const resolveVisibleImages = (visibleItems, startIndex) => {
-    visibleItems.forEach((item, index) => {
-      if (item.remote_image) return;
-      const imageIndex = startIndex + index;
-      resolveMediaImage(item.url).then((image) => {
-        if (!image) return;
-        const element = mediaGrid.querySelector(`[data-media-image="${imageIndex}"]`);
-        if (element) element.src = optimizeImageUrl(image);
-      });
-    });
-  };
-
-  renderPagedArchive(mediaGrid, items, renderCard, {
-    label: "Media coverage archive pages",
-    perPage: 4,
-    onPageRender: resolveVisibleImages
-  });
-  mediaGrid.classList.add("is-loaded");
-  resolveVisibleImages(items.slice(0, 4), 0);
-
-  updateItemListSchema("media-schema", "thenitishkr media coverage archive", items, (item) => ({
-    "@type": "NewsArticle",
-    headline: item.headline,
-    url: item.url,
-    image: optimizeImageUrl(item.remote_image || item.thumbnail || undefined),
-    datePublished: item.published_date,
-    description: item.summary,
-    publisher: { "@type": "Organization", name: item.outlet },
-    author: { "@type": "Organization", name: item.outlet }
-  }));
-}
-
-async function resolveMediaImage(url) {
-  const proxies = [
-    "https://api.allorigins.win/raw?url=" + encodeURIComponent(url),
-    "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(url)
-  ];
-
-  for (const proxyUrl of proxies) {
-    try {
-      const response = await fetchWithTimeout(proxyUrl, 7000);
-      if (!response.ok) continue;
-      const image = metaImageFromHtml(await response.text(), url);
-      if (image) return image;
-    } catch (_) {}
+      </article>`);
   }
-  return "";
+  if (cards.length) mediaGrid.insertAdjacentHTML("beforeend", cards.join(""));
+  mediaGrid.classList.add("is-loaded");
 }
 
 async function loadMediaCoverage() {
   if (!mediaGrid) return;
   try {
-    const response = await fetch("/api/media-coverage.json?v=20260609media", { cache: "no-store" });
+    const response = await fetch("/api/media-coverage.json", { cache: "no-store" });
     if (!response.ok) throw new Error("media");
     renderMediaCoverage(await response.json());
   } catch (_) {
-    mediaGrid.innerHTML = '<div class="publication-status">Unable to load media coverage.</div>';
+    // Original server-rendered records remain usable offline or after a bad API response.
+  } finally {
     mediaGrid.classList.add("is-loaded");
   }
 }

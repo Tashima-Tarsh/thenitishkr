@@ -1,6 +1,7 @@
 // Static HTML first. Keep the original reporting and source links intact.
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 const out = fileURLToPath(new URL('../dist/', import.meta.url));
 const read = file => fs.readFileSync(path.join(out,file),'utf8');
@@ -106,4 +107,33 @@ for(const file of fs.readdirSync(out,{recursive:true}).filter(f=>f.endsWith('ind
   </script>`);
   if(file==='privacy-policy/index.html') page=page.replace('The public website is intended to operate with minimal tracking.', 'We use Google Analytics to measure visits, reading time, scroll depth and clicks on evidence, sharing and RSS links. These clicks do not establish a completed RSS follow or share. Enable Global Privacy Control or Do Not Track to disable our Google Analytics measurement.');
   save(file,page);
+}
+
+// Bust previously immutable, non-fingerprinted script URLs without modifying
+// any source article file. HTML always points to exact deployed JS bytes.
+const scriptRevisions = new Map();
+for (const name of fs.readdirSync(path.join(out, 'assets/js'))) {
+  if (!name.endsWith('.js')) continue;
+  scriptRevisions.set('/assets/js/' + name,
+    createHash('sha256').update(fs.readFileSync(path.join(out, 'assets/js', name))).digest('hex').slice(0, 16));
+}
+for (const file of fs.readdirSync(out, { recursive: true }).filter(f => f.endsWith('.html'))) {
+  const page = read(file);
+  let updated = page.replace(/(<script\b[^>]*\bsrc\s*=\s*["'])(\/assets\/js\/[a-zA-Z0-9_.-]+\.js)(?:\?[^"'#]*)?(["'])/gi,
+    (all, prefix, src, suffix) => scriptRevisions.has(src) ? prefix + src + '?v=' + scriptRevisions.get(src) + suffix : all);
+  // Only known below-fold homepage thumbnails, not hero/evidence originals,
+  // logos or article content. Do not invent responsive image widths.
+  if (file === 'index.html') {
+    const homeThumbnails = [
+      'wp-crl-163-2026-cyber-architecture-case-thumb.webp',
+      'files-continue-books-thumb.webp',
+      'national-security-disclosure-disha-6-6-ghost.webp',
+      'disha.webp',
+      'portrait-1.png'
+    ];
+    updated = updated.replace(/<img\b[^>]*>/gi, tag =>
+      /\bloading\s*=|\bfetchpriority\s*=\s*["']high/i.test(tag) ||
+      !homeThumbnails.some(name => tag.includes('/' + name)) ? tag : tag.replace(/<img/i, '<img loading="lazy"'));
+  }
+  if (updated !== page) save(file, updated);
 }

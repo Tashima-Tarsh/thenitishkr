@@ -71,11 +71,6 @@ const website = {
   url: `${site}/`,
   inLanguage: "en-IN",
   publisher: { "@id": `${site}/about/#person` },
-  potentialAction: {
-    "@type": "SearchAction",
-    target: `${site}/sitemap/?q={search_term_string}`,
-    "query-input": "required name=search_term_string",
-  },
 };
 
 function walk(dir) {
@@ -263,6 +258,84 @@ function ensureSpeakable(html) {
   );
 }
 
+// Normalize only the first-party WebSite identity. The site's sitemap is a
+// static list, not a search endpoint, so it must not advertise a SearchAction.
+function normalizeWebsiteSchemas(html) {
+  return html.replace(
+    /(<script\b[^>]*type=["']application\/ld\+json["'][^>]*>)([\s\S]*?)(<\/script>)/gi,
+    (full, open, body, close) => {
+      try {
+        const parsed = JSON.parse(body);
+        let changed = false;
+        const unsupportedSearch = action => {
+          const types = [].concat(action?.["@type"] || []);
+          const target = typeof action?.target === "string" ? action.target : action?.target?.urlTemplate;
+          return types.includes("SearchAction") && typeof target === "string" &&
+            target.startsWith(`${site}/sitemap/?`);
+        };
+        function visit(node) {
+          if (Array.isArray(node)) return node.forEach(visit);
+          if (!node || typeof node !== "object") return;
+          const types = [].concat(node["@type"] || []);
+          if (node["@id"] === website["@id"] && types.includes("WebSite")) {
+            if (node.name !== website.name) {
+              node.name = website.name;
+              changed = true;
+            }
+            const actual = node.potentialAction;
+            if (Array.isArray(actual)) {
+              const retained = actual.filter(action => !unsupportedSearch(action));
+              if (retained.length !== actual.length) {
+                if (retained.length) node.potentialAction = retained;
+                else delete node.potentialAction;
+                changed = true;
+              }
+            } else if (unsupportedSearch(actual)) {
+              delete node.potentialAction;
+              changed = true;
+            }
+          }
+          Object.values(node).forEach(visit);
+        }
+        visit(parsed);
+        return changed ? `${open}${JSON.stringify(parsed).replaceAll("<", "\\u003c")}${close}` : full;
+      } catch {
+        return full;
+      }
+    },
+  );
+}
+
+function normalizeMeityArticle(html, canonical) {
+  if (canonical !== `${site}/intelligence/meity-digital-governance/`) return html;
+  const caseBlock = html.match(/(<script\b[^>]*id=["']case-study-schema["'][^>]*>)([\s\S]*?)(<\/script>)/i);
+  const pressBlock = html.match(/<script\b[^>]*id=["']press-news-schema["'][^>]*>([\s\S]*?)<\/script>/i);
+  if (!caseBlock || !pressBlock) return html;
+  const caseSchema = JSON.parse(caseBlock[2]);
+  const pressSchema = JSON.parse(pressBlock[1]);
+  const caseArticle = caseSchema["@graph"]?.find(node => node["@type"] === "Article" && node.headline === pressSchema.headline);
+  // This explicit on-page timestamp is the source of truth, not the build date
+  // or the older press schema. Do not invent a date if the source changes.
+  const finalUpdate = match(html, /<p\b[^>]*class=["']publication-line["'][^>]*>\s*Final update\s*<time\b[^>]*datetime=["']([^"']+)["']/i);
+  if (!caseArticle || !finalUpdate || finalUpdate !== caseArticle.dateModified || !Number.isFinite(Date.parse(finalUpdate))) {
+    throw new Error("MeitY duplicate article schema requires the documented final update to be reviewed");
+  }
+  const merged = { ...pressSchema, ...caseArticle, "@type": "NewsArticle",
+    "@id": pressSchema["@id"], dateModified: finalUpdate };
+  delete merged["@context"];
+  for (const key of ["isBasedOn", "about"]) {
+    if (Array.isArray(caseArticle[key]) && Array.isArray(pressSchema[key])) {
+      const unique = new Map([...caseArticle[key], ...pressSchema[key]].map(entry => [JSON.stringify(entry), entry]));
+      merged[key] = [...unique.values()];
+    }
+  }
+  caseSchema["@graph"] = caseSchema["@graph"].map(node => node === caseArticle ? merged : node);
+  return html.replace(caseBlock[0], `${caseBlock[1]}${JSON.stringify(caseSchema).replaceAll("<", "\\u003c")}${caseBlock[3]}`)
+    .replace(pressBlock[0], "")
+    .replace(/(<meta\b[^>]*property=["']article:modified_time["'][^>]*content=["'])([^"']+)(["'])/i,
+      (_, before, stale, after) => before + finalUpdate + after);
+}
+
 function updateFile(file) {
   let html = fs.readFileSync(file, "utf8");
   const previous = html;
@@ -275,6 +348,7 @@ function updateFile(file) {
     match(html, /<link\s+rel=["']canonical["']\s+href=["']([^"']+)["'][^>]*>/i) ||
     canonicalFor(file);
   if (isNoindex(html)) return { changed: false, skipped: true };
+  html = normalizeWebsiteSchemas(normalizeMeityArticle(html, canonical));
 
   const hasHarness = /<script\s+id=["']entity-consolidation-schema["'][\s\S]*?<\/script>/i.test(html);
   const hasPageSpecificArticleSchema =

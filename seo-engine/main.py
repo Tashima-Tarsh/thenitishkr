@@ -9,13 +9,14 @@ from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
 import re
 import xml.etree.ElementTree as ET
 from urllib.parse import urlparse
+from url_policy import validate_extract_url
 
 app = FastAPI(title="THENITISHKR Growth, SEO & Viral Intelligence Engine", version="1.1.0")
 vader = SentimentIntensityAnalyzer()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=["https://thenitishkr.in", "https://www.thenitishkr.in"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -138,16 +139,23 @@ def viral_score(payload: ViralScorePayload):
 
 @app.post("/api/extract")
 async def extract_url(payload: UrlPayload):
-    url = (payload.url or "").strip()
+    try:
+        url = validate_extract_url((payload.url or "").strip())
+    except ValueError as error:
+        raise HTTPException(status_code=400, detail=str(error)) from error
     parsed = urlparse(url)
-    if parsed.scheme not in ("http", "https") or not parsed.netloc:
-        raise HTTPException(status_code=400, detail="Valid http/https URL required")
 
-    async with httpx.AsyncClient(timeout=10.0, follow_redirects=True) as client:
-        res = await client.get(url, headers={"User-Agent": "Mozilla/5.0 (compatible; THENITISHKR-SEO/1.0)"})
-        if res.status_code >= 400:
-            raise HTTPException(status_code=502, detail=f"Upstream HTTP {res.status_code}")
-        html = res.text
+    # Never follow redirects: even first-party pages may link to untrusted destinations.
+    async with httpx.AsyncClient(timeout=10.0, follow_redirects=False, trust_env=False) as client:
+        async with client.stream("GET", url, headers={"User-Agent": "Mozilla/5.0 (compatible; THENITISHKR-SEO/1.0)"}) as res:
+            if res.status_code != 200:
+                raise HTTPException(status_code=502, detail=f"Upstream HTTP {res.status_code}")
+            content = bytearray()
+            async for chunk in res.aiter_bytes():
+                if len(content) + len(chunk) > 2 * 1024 * 1024:
+                    raise HTTPException(status_code=413, detail="Page exceeds audit size limit")
+                content.extend(chunk)
+            html = content.decode(res.encoding or "utf-8", errors="replace")
 
     extracted_text = trafilatura.extract(html, include_comments=False, include_tables=True) or ""
     soup = BeautifulSoup(html, "html.parser")

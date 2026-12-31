@@ -472,8 +472,8 @@
         </div>
         <details class="corrections-drawer">
           <summary class="btn btn--white">Report a correction <span class="btn__chev" aria-hidden="true">&rsaquo;</span></summary>
-          <form id="feedback-form" class="feedback-form">
-            <input type="hidden" name="page" value="">
+          <form id="feedback-form" class="feedback-form" method="post" action="/api/feedback">
+            <input type="hidden" name="page" value="/">
             <div class="feedback-field">
               <label for="feedback-type">Issue type</label>
               <select id="feedback-type" name="type" required>

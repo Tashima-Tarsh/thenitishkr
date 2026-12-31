@@ -25,14 +25,23 @@ jobs:
         with:
           node-version: 22
 
+      - name: Check protected article sources against PR baseline
+        if: github.event_name == 'pull_request'
+        env:
+          ARTICLE_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: npm run verify:articles -- --base "$ARTICLE_BASE_SHA"
+
       - name: Prepare exact release directory
         run: npm run release
 
       - name: Validate SEO, AEO, schema, accessibility structure and links
         run: npm run audit
 
-      - name: Test publication date rules
+      - name: Test public-site regressions
         run: npm run test:seo
+
+      - name: Test legacy SEO service URL policy
+        run: python3 -m unittest discover -s seo-engine -p test_url_policy.py
 
       - name: Verify visible FAQ parity and static editorial structure
         run: npm run audit:content
