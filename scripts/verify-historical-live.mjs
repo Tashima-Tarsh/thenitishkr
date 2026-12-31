@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {checkHistoricalUrl} from './historical-response.mjs';
 const origin='https://thenitishkr.in';
 const records=JSON.parse(fs.readFileSync('scripts/historical-url-policy.json','utf8'));
 const unique=[...new Map(records.map(r=>[r.path,r])).values()];
@@ -8,16 +9,12 @@ let cursor=0;
 await Promise.all(Array.from({length:6},async()=>{
   while(cursor<unique.length){
     const row=unique[cursor++];
-    try{
-      const response=await fetch(origin+row.path,{redirect:'manual',signal:AbortSignal.timeout(15000)});
-      const actual=response.status;
-      // 301 comparisons accept a relative Location only if it resolves to the exact expected native target.
-      const location=response.headers.get('location');
-      const matches=actual===row.status&&(row.status!==301||location&&new URL(location,origin).href===origin+row.target);
-      await response.body?.cancel();
-      if(!matches) failures.push(row.path+' expected '+row.status+' '+(row.target||'')+' got '+actual+' '+(location||''));
-      else counts[actual]++;
-    }catch(error){failures.push(row.path+' '+error.message)}
+    const result=await checkHistoricalUrl(row,{origin});
+    if(!result.ok) failures.push(result.failure+' after '+result.attempts+' attempts');
+    else {
+      counts[result.status]++;
+      if(result.attempts>1) console.log('Recovered historical response for '+row.path+' on attempt '+result.attempts);
+    }
   }
 }));
 const proxy=await fetch(origin+'/rss-proxy?feed=substack',{redirect:'manual',signal:AbortSignal.timeout(15000)});
