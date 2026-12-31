@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { applySourceLinkCorrections } from "./source-link-corrections.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const source = path.join(root, "site");
@@ -17,6 +18,7 @@ fs.cpSync(source, output, {
   recursive: true,
   filter: file => !path.basename(file).endsWith(".md") && !path.basename(file).startsWith(".")
 });
+applySourceLinkCorrections(output);
 // Publish the same citation metadata GitHub uses for its citation feature.
 fs.copyFileSync(path.join(root, "CITATION.cff"), path.join(output, "CITATION.cff"));
 // All dispatches are now committed native sources; preserve the editorial follow-up.
@@ -53,3 +55,4 @@ for (const file of [".github", ".build", "scripts", "audit", "docs", "indexnow-p
   if (fs.existsSync(path.join(output, file))) throw new Error("Repository-only file in release: " + file);
 }
 console.log("Prepared Cloudflare release in " + output);
+
