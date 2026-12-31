@@ -6,7 +6,14 @@ import {SOURCE_PDF} from '../lib/source-pdf.mjs';
 const origin=process.env.SITE_URL||'https://thenitishkr.in';
 const url=new URL(SOURCE_PDF.route,origin);
 const request=(u,options={})=>fetch(u,{redirect:'manual',signal:AbortSignal.timeout(120000),...options});
-const head=await request(url,{method:'HEAD'});
+
+// Newly deployed Cloudflare Pages Functions can briefly return 404/5xx while propagating to the edge.
+let head;
+for (let attempt = 1; attempt <= 8; attempt++) {
+  head = await request(url, { method: 'HEAD' });
+  if (![404, 502, 503, 504].includes(head.status) || attempt === 8) break;
+  await new Promise(resolve => setTimeout(resolve, 5000));
+}
 assert.equal(head.status,200);
 assert.equal(head.headers.get('content-type'),'application/pdf');
 assert.match(head.headers.get('content-disposition')||'',/^inline;/i);
