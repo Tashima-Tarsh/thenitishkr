@@ -76,6 +76,12 @@ jobs:
           url=$(grep -Eo 'https://[a-z0-9-]+\.[a-z0-9-]+\.pages\.dev' "$log" | head -1 || true)
           echo "url=${url:-https://pr-$PR.$PROJECT.pages.dev}" >> "$GITHUB_OUTPUT"
 
+      - name: Verify direct browser PDF and complete original bytes
+        if: steps.deploy.outputs.url != ''
+        env:
+          SITE_URL: ${{ steps.deploy.outputs.url }}
+        run: node scripts/verify-source-pdf-live.mjs
+
       - name: Update the preview comment
         if: steps.deploy.outputs.url != '' || steps.credentials.outputs.available == 'false'
         env:

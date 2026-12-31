@@ -135,6 +135,9 @@ jobs:
       - name: Verify every live canonical URL
         run: npm run verify:live
 
+      - name: Verify direct browser PDF and complete original bytes
+        run: node scripts/verify-source-pdf-live.mjs
+
       - name: Verify historical URL disposition and retired proxy
         run: node scripts/verify-historical-live.mjs
 
