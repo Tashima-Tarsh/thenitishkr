@@ -84,3 +84,23 @@ test("failed deployment recovery notifies removed URLs from the last verified re
   assert.ok(fs.existsSync(path.join(cwd,"notified.json")), "recovery must notify the deletion");
   assert.deepEqual(JSON.parse(fs.readFileSync(path.join(cwd,"notified.json"))).urlList,[site+"/retired/"]);
 });
+
+test("schema-only changes to generated non-news pages are notified without resubmitting identical pages",t=>{
+ const cwd=fs.mkdtempSync(path.join(tmpdir(),"generated-indexnow-"));
+ t.after(()=>fs.rmSync(cwd,{recursive:true,force:true}));
+ const git=(...args)=>execFileSync("git",args,{cwd,encoding:"utf8"}).trim();
+ git("init","-q");git("config","user.email","test@example.invalid");git("config","user.name","Test");
+ fs.mkdirSync(path.join(cwd,"scripts"));
+ fs.writeFileSync(path.join(cwd,"scripts/apply-schema-harness.mjs"),"v1");
+ const urls=[site+"/",site+"/intelligence/meity/"];
+ fs.writeFileSync(path.join(cwd,"scripts/prepare-release.mjs"),`import fs from 'node:fs';
+ fs.mkdirSync('dist/intelligence/meity',{recursive:true});fs.writeFileSync('dist/index.html','unchanged');
+ fs.writeFileSync('dist/intelligence/meity/index.html',fs.readFileSync('scripts/apply-schema-harness.mjs'));
+ fs.writeFileSync('dist/sitemap.xml',${JSON.stringify("<urlset>"+urls.map(u=>"<url><loc>"+u+"</loc></url>").join("")+"</urlset>")});`);
+ git("add",".");git("commit","-qm","verified schema");const base=git("rev-parse","HEAD");
+ fs.writeFileSync(path.join(cwd,"scripts/apply-schema-harness.mjs"),"v2");git("commit","-qam","revised schema");
+ execFileSync(process.execPath,["scripts/prepare-release.mjs"],{cwd});
+ fs.mkdirSync(path.join(cwd,".build"));fs.writeFileSync(path.join(cwd,".build/indexnow-payload.json"),JSON.stringify({urlList:urls}));
+ const out=execFileSync(process.execPath,[fileURLToPath(new URL("./submit-indexnow.mjs",import.meta.url)),"--dry-run"],{cwd,encoding:"utf8",env:{...process.env,INDEXNOW_BASE_SHA:base}});
+ assert.match(out,/IndexNow changed URL preview \(1\):/);assert.ok(out.trim().endsWith(site+"/intelligence/meity/"));
+});

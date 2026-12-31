@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { changedUrls, sitemapUrls, sitemapRevisedArticles } from "./indexnow-changes.mjs";
 
@@ -33,6 +34,21 @@ if (!base || /^0+$/.test(base)) {
 } else {
   if (!/^[0-9a-f]{40}$/i.test(base)) throw new Error("Invalid IndexNow comparison commit");
   const git = (args) => execFileSync("git", args, { encoding: "utf8" });
+  let previousHtml = null;
+  const htmlFile = url => {
+    const u = new URL(url);
+    if (u.origin !== "https://thenitishkr.in" || !u.pathname.endsWith("/")) return null;
+    return decodeURIComponent(u.pathname.slice(1)) + "index.html";
+  };
+  function htmlHashes(directory, urls) {
+    const hashes = new Map();
+    for (const url of urls) {
+      const file = htmlFile(url);
+      if (file && fs.existsSync(path.join(directory,file)))
+        hashes.set(file, createHash("sha256").update(fs.readFileSync(path.join(directory,file))).digest("hex"));
+    }
+    return hashes;
+  }
   function previousSitemap() {
     // The live sitemap may already reflect a failed/unverified deployment. It cannot
     // replace the last verified baseline: otherwise a removed URL disappears twice.
@@ -45,7 +61,9 @@ if (!base || /^0+$/.test(base)) {
     try {
       git(["worktree", "add", "--detach", checkout, base]);
       execFileSync(process.execPath, ["scripts/prepare-release.mjs"], { cwd: checkout, stdio: "inherit" });
-      return fs.readFileSync(path.join(checkout, "dist/sitemap.xml"), "utf8");
+      const xml = fs.readFileSync(path.join(checkout, "dist/sitemap.xml"), "utf8");
+      previousHtml = htmlHashes(path.join(checkout,"dist"), sitemapUrls(xml));
+      return xml;
     } finally {
       try {
         git(["worktree", "remove", "--force", checkout]);
@@ -72,9 +90,15 @@ if (!base || /^0+$/.test(base)) {
   const oldBlobs = sourceBlobs(base),
     newBlobs = sourceBlobs("HEAD");
   const files = [...new Set([...oldBlobs.keys(), ...newBlobs.keys()])].filter((name) => oldBlobs.get(name) !== newBlobs.get(name));
-  // Build-time templates change canonical HTML even when site/ files stay unchanged.
+  // Compare actual generated HTML, including schema-only edits on non-news pages.
+  if (previousHtml) {
+    const nextHtml=htmlHashes("dist", payload.urlList);
+    for (const [file,hash] of nextHtml) if(previousHtml.get(file)!==hash)files.push(file);
+  }
+  // Legacy baselines with committed sitemap files but no release build still
+  // need the established conservative template-diff fallback.
   const generated = git(["diff", "--name-only", base, "HEAD", "--", "scripts/reader-release.mjs", "scripts/chronology.tsv"]);
-  if (generated.trim()) {
+  if (!previousHtml && generated.trim()) {
     files.push("index.html", "news/index.html", "privacy-policy/index.html");
     for (const {url} of JSON.parse(fs.readFileSync("dist/api/news.json","utf8")).items)
       files.push(new URL(url).pathname.slice(1) + "index.html");
