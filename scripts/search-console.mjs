@@ -43,7 +43,7 @@ async function run(){
   let report={property,checkedAt:new Date().toISOString(),authMethod:auth.method,inspection:[],analytics:null};
   if(!auth.token){
     report.state='UNCONFIGURED';fs.writeFileSync('.build/search-console-report.json',JSON.stringify(report,null,2));
-    console.log('Search Console credentials unavailable; indexed status remains UNKNOWN. No submission has been attempted.');return;
+    console.log('Search Console credentials unavailable; indexed status remains UNKNOWN. No submission has been attempted.');if(process.argv.includes('--require-auth'))process.exitCode=2;return;
   }
   const xml=fs.readFileSync('dist/sitemap.xml','utf8');
   const urls=[...xml.matchAll(/<loc>(https:\/\/thenitishkr\.in\/[^<]*)<\/loc>/g)].map(x=>x[1]);

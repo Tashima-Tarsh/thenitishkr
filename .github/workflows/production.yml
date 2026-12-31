@@ -44,6 +44,18 @@ jobs:
           echo "base=$previous" >> "$GITHUB_OUTPUT"
           echo "IndexNow baseline: ${previous:-unavailable}"
 
+      - name: Check protected article sources against verified release
+        env:
+          ARTICLE_BASE_SHA: ${{ steps.plan.outputs.base }}
+        run: |
+          set -euo pipefail
+          # On the initial rollout, use the explicitly authorized immutable source snapshot.
+          # Subsequent releases compare their manifest to the last verified release.
+          if ! [[ "$ARTICLE_BASE_SHA" =~ ^[0-9a-f]{40}$ ]] || ! git cat-file -e "$ARTICLE_BASE_SHA:scripts/article-integrity.json" 2>/dev/null; then
+            ARTICLE_BASE_SHA=2a59310e9214e84c050262979fc74bbdca830720
+          fi
+          npm run verify:articles -- --base "$ARTICLE_BASE_SHA"
+
       - name: Prepare production artifact
         run: npm run release
 
@@ -54,12 +66,20 @@ jobs:
         run: npm run audit:content
 
       - name: Validate final discovery artifacts
+        env:
+          PRIVATE_CONTACT_DENYLIST: ${{ secrets.PRIVATE_CONTACT_DENYLIST }}
         run: |
           npm run test:seo
           npm run validate:sitemap
 
       - name: Independent release crawl
         run: npm run crawl:seo
+
+      - name: Mandatory Lighthouse publication checks
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          configPath: ./.github/lighthouserc.json
+          temporaryPublicStorage: true
 
       - name: Snapshot pre-deploy live sitemap for IndexNow diff
         run: curl -fsSL --max-time 15 "https://thenitishkr.in/sitemap.xml" > .build/pre-deploy-sitemap.xml || rm -f .build/pre-deploy-sitemap.xml

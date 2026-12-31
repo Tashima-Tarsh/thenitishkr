@@ -11,3 +11,8 @@ playwright-report/
 
 # Prevent stale local files from the retired CMS (including credentials) being re-added.
 /cms/
+
+# Never commit local configuration containing credentials.
+.env
+.env.*
+!.env.example

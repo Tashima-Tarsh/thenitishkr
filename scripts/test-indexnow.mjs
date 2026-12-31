@@ -44,3 +44,63 @@ test("fallback sitemap detects a revised article even without the previous Git S
   const row=(slug,date)=>`<url><loc>${site}/news/${slug}/</loc><lastmod>${date}</lastmod></url>`;
   assert.deepEqual(sitemapRevisedArticles(row("same","2026-12-29T00:00:00.000Z")+row("updated","2026-12-29T00:00:00.000Z"),row("same","2026-12-29T00:00:00.000Z")+row("updated","2026-12-30T11:00:00.000Z")),[site+"/news/updated/"]);
 });
+
+test("failed deployment recovery notifies removed URLs from the last verified release, not the currently live sitemap", t => {
+  const cwd = fs.mkdtempSync(path.join(tmpdir(), "recovery-indexnow-"));
+  t.after(() => fs.rmSync(cwd, { recursive: true, force: true }));
+  const git = (...args) => execFileSync("git", args, { cwd, encoding: "utf8" }).trim();
+  git("init", "-q");
+  git("config", "user.email", "test@example.invalid");
+  git("config", "user.name", "Test");
+  function sitemap(urls) {
+    return "<urlset>" + urls.map(u => "<url><loc>" + u + "</loc></url>").join("") + "</urlset>";
+  }
+  fs.writeFileSync(path.join(cwd, "sitemap.xml"), sitemap([site+"/",site+"/retired/"]));
+  git("add", ".");
+  git("commit", "-qm", "verified baseline");
+  const verified = git("rev-parse", "HEAD");
+  // The retired URL has already vanished from the temporarily deployed sitemap.
+  // No page source changes are needed to retire a URL.
+  fs.writeFileSync(path.join(cwd, "sitemap.xml"), sitemap([site+"/"]));
+  git("commit", "-qam", "retire URL");
+  fs.mkdirSync(path.join(cwd, ".build"));
+  fs.writeFileSync(path.join(cwd,".build/pre-deploy-sitemap.xml"),sitemap([site+"/"]));
+  fs.writeFileSync(path.join(cwd,".build/indexnow-payload.json"), JSON.stringify({
+    key:"test-key", keyLocation:site+"/test-key.txt", host:"thenitishkr.in", urlList:[site+"/"]
+  }));
+  // Stub only network boundaries; exercise the real submit script and Git baseline lookup.
+  const preload = path.join(cwd,"mock-network.mjs");
+  fs.writeFileSync(preload, `import fs from "node:fs";
+    globalThis.fetch = async (url, options) => {
+      if (url.endsWith("/test-key.txt")) return new Response("test-key");
+      if (url === "https://api.indexnow.org/indexnow") {
+        fs.writeFileSync("notified.json", options.body);
+        return new Response("", {status:200});
+      }
+      throw new Error("Unexpected network access " + url);
+    };`);
+  execFileSync(process.execPath, ["--import", preload, fileURLToPath(new URL("./submit-indexnow.mjs", import.meta.url))],
+    {cwd, encoding:"utf8", env:{...process.env,INDEXNOW_BASE_SHA:verified}});
+  assert.ok(fs.existsSync(path.join(cwd,"notified.json")), "recovery must notify the deletion");
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(cwd,"notified.json"))).urlList,[site+"/retired/"]);
+});
+
+test("schema-only changes to generated non-news pages are notified without resubmitting identical pages",t=>{
+ const cwd=fs.mkdtempSync(path.join(tmpdir(),"generated-indexnow-"));
+ t.after(()=>fs.rmSync(cwd,{recursive:true,force:true}));
+ const git=(...args)=>execFileSync("git",args,{cwd,encoding:"utf8"}).trim();
+ git("init","-q");git("config","user.email","test@example.invalid");git("config","user.name","Test");
+ fs.mkdirSync(path.join(cwd,"scripts"));
+ fs.writeFileSync(path.join(cwd,"scripts/apply-schema-harness.mjs"),"v1");
+ const urls=[site+"/",site+"/intelligence/meity/"];
+ fs.writeFileSync(path.join(cwd,"scripts/prepare-release.mjs"),`import fs from 'node:fs';
+ fs.mkdirSync('dist/intelligence/meity',{recursive:true});fs.writeFileSync('dist/index.html','unchanged');
+ fs.writeFileSync('dist/intelligence/meity/index.html',fs.readFileSync('scripts/apply-schema-harness.mjs'));
+ fs.writeFileSync('dist/sitemap.xml',${JSON.stringify("<urlset>"+urls.map(u=>"<url><loc>"+u+"</loc></url>").join("")+"</urlset>")});`);
+ git("add",".");git("commit","-qm","verified schema");const base=git("rev-parse","HEAD");
+ fs.writeFileSync(path.join(cwd,"scripts/apply-schema-harness.mjs"),"v2");git("commit","-qam","revised schema");
+ execFileSync(process.execPath,["scripts/prepare-release.mjs"],{cwd});
+ fs.mkdirSync(path.join(cwd,".build"));fs.writeFileSync(path.join(cwd,".build/indexnow-payload.json"),JSON.stringify({urlList:urls}));
+ const out=execFileSync(process.execPath,[fileURLToPath(new URL("./submit-indexnow.mjs",import.meta.url)),"--dry-run"],{cwd,encoding:"utf8",env:{...process.env,INDEXNOW_BASE_SHA:base}});
+ assert.match(out,/IndexNow changed URL preview \(1\):/);assert.ok(out.trim().endsWith(site+"/intelligence/meity/"));
+});

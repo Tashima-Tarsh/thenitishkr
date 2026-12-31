@@ -21,6 +21,11 @@ jobs:
       - name: Check sitemap URLs, canonical redirect and headers
         run: npm run verify:live
 
+      - name: Verify historical dispositions and archived image bytes
+        run: |
+          node scripts/verify-historical-live.mjs
+          node scripts/verify-archive-media.mjs
+
       - name: Check external article and evidence sources
         run: npm run check:external-links
 

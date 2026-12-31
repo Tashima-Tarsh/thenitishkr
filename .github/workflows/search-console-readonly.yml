@@ -1,10 +1,13 @@
 name: Search Console verification (read-only)
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "32 2 * * 1"
 permissions:
   contents: read
 jobs:
   verify:
+    if: github.event_name == 'workflow_dispatch' || vars.GSC_MONITOR_ENABLED == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -17,6 +20,6 @@ jobs:
           GSC_SITE_URL: ${{ vars.GSC_SITE_URL }}
           GSC_ACCESS_TOKEN: ${{ secrets.GSC_ACCESS_TOKEN }}
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
-        run: npm run verify:search
+        run: npm run verify:search -- --require-auth
       # Query analytics may contain sensitive user-specific data. Do not publish
       # raw reports as public-repository artifacts; only log aggregate counts.
