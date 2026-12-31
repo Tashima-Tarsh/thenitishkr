@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { normalizeAnalytics } from './analytics-release.mjs';
 const out = fileURLToPath(new URL('../dist/', import.meta.url));
 const read = file => fs.readFileSync(path.join(out,file),'utf8');
 const save = (file,text) => fs.writeFileSync(path.join(out,file),text);
@@ -119,7 +120,7 @@ for (const name of fs.readdirSync(path.join(out, 'assets/js'))) {
 }
 for (const file of fs.readdirSync(out, { recursive: true }).filter(f => f.endsWith('.html'))) {
   const page = read(file);
-  let updated = page.replace(/(<script\b[^>]*\bsrc\s*=\s*["'])(\/assets\/js\/[a-zA-Z0-9_.-]+\.js)(?:\?[^"'#]*)?(["'])/gi,
+  let updated = normalizeAnalytics(page).replace(/(<script\b[^>]*\bsrc\s*=\s*["'])(\/assets\/js\/[a-zA-Z0-9_.-]+\.js)(?:\?[^"'#]*)?(["'])/gi,
     (all, prefix, src, suffix) => scriptRevisions.has(src) ? prefix + src + '?v=' + scriptRevisions.get(src) + suffix : all);
   // Only known below-fold homepage thumbnails, not hero/evidence originals,
   // logos or article content. Do not invent responsive image widths.
