@@ -46,3 +46,8 @@ Configure the optional `FEEDBACK_RATE_LIMITER` binding for platform rate limits.
 Without storage the API returns a retryable failure, never false success.
 Use a private `PRIVATE_CONTACT_DENYLIST` secret if maintaining a release denylist;
 do not commit personal data for testing.
+
+
+## Private growth intelligence
+
+See [Private growth backend](GROWTH-INTELLIGENCE.md). The daily Search Console schedule uses the same WIF security gate; only authenticated reports are written to the dedicated D1 database. Supply a scoped `SEO_CLOUDFLARE_API_TOKEN` repository secret with D1 Write, or an existing authorized token with those permissions. Never upload raw reports or expose their contents in `dist/`.

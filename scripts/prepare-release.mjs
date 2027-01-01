@@ -42,6 +42,7 @@ for (const script of ["apply-translations.mjs", "apply-schema-harness.mjs", "gen
     stdio: "inherit"
   });
 }
+execFileSync(process.execPath, [path.join(root, "seo-engine", "growth", "enrich-schema.mjs"), source, output], { stdio: "inherit" });
 execFileSync(process.execPath, [path.join(root, "scripts", "reader-release.mjs")], { stdio: "inherit" });
 execFileSync(process.execPath, [path.join(root, "scripts", "generate-llms-full.mjs"), output], { stdio: "inherit" });
 const payload = JSON.parse(fs.readFileSync(path.join(build, "indexnow-payload.json"), "utf8"));
@@ -53,8 +54,7 @@ if (!/^[a-zA-Z0-9-]{8,128}$/.test(payload.key) ||
 for (const file of ["index.html", "CITATION.cff", "_headers", "_redirects", "robots.txt", "sitemap.xml", "news-sitemap.xml", "image-sitemap.xml", "feed.xml", "api/news.json", "api/publications.json", "llms-full.txt"]) {
   if (!fs.existsSync(path.join(output, file))) throw new Error("Missing release file: " + file);
 }
-for (const file of [".github", ".build", "scripts", "audit", "docs", "indexnow-payload.json", "package.json"]) {
+for (const file of [".github", ".build", "scripts", "audit", "docs", "seo-engine", "private-data", "indexnow-payload.json", "package.json"]) {
   if (fs.existsSync(path.join(output, file))) throw new Error("Repository-only file in release: " + file);
 }
 console.log("Prepared Cloudflare release in " + output);
-
