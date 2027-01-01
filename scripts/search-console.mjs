@@ -49,6 +49,7 @@ async function run(){
   const urls=[...xml.matchAll(/<loc>(https:\/\/thenitishkr\.in\/[^<]*)<\/loc>/g)].map(x=>x[1]);
   for(let i=0;i<urls.length;i+=4)report.inspection.push(...await Promise.all(urls.slice(i,i+4).map(u=>inspect(u,property,auth.token))));
   const end=new Date(Date.now()-3*86400000).toISOString().slice(0,10),start=new Date(Date.now()-30*86400000).toISOString().slice(0,10);
+  report.analyticsWindow={start,end};
   report.analytics=await query('https://www.googleapis.com/webmasters/v3/sites/'+encodeURIComponent(property)+'/searchAnalytics/query',{startDate:start,endDate:end,dimensions:['query','page'],rowLimit:25000,dataState:'final'},auth.token);
   report.state=report.inspection.every(r=>r.state!=='UNKNOWN')&&report.analytics.ok?'VERIFIED':'PARTIAL_OR_AUTH_ERROR';
   fs.writeFileSync('.build/search-console-report.json',JSON.stringify(report,null,2)+'\n');

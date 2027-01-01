@@ -17,6 +17,8 @@
     "audit:content": "node scripts/faq-parity.mjs dist && node scripts/content-quality.mjs dist",
     "verify:search": "node scripts/search-console.mjs",
     "verify:articles": "node scripts/verify-article-integrity.mjs",
-    "register:article": "node scripts/verify-article-integrity.mjs --append-new"
+    "register:article": "node scripts/verify-article-integrity.mjs --append-new",
+    "growth:plan": "node seo-engine/growth/run.mjs --offline",
+    "growth:test": "node --test scripts/test-growth-intelligence.mjs"
   }
 }

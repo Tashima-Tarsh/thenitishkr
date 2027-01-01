@@ -2,7 +2,7 @@ name: Search Console verification (read-only)
 on:
   workflow_dispatch:
   schedule:
-    - cron: "32 2 * * 1"
+    - cron: "32 2 * * *"
 permissions:
   contents: read
 jobs:
@@ -34,5 +34,10 @@ jobs:
           GSC_SITE_URL: ${{ vars.GSC_SITE_URL }}
           GSC_ACCESS_TOKEN: ${{ steps.gsc-auth.outputs.access_token }}
         run: npm run verify:search -- --require-auth
+      - name: Persist verified search feedback privately in D1
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          SEO_CLOUDFLARE_API_TOKEN: ${{ secrets.SEO_CLOUDFLARE_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+        run: node seo-engine/growth/ingest-gsc.mjs
       # Query analytics may contain sensitive user-specific data. Do not publish
       # raw reports as public-repository artifacts; only log aggregate counts.
