@@ -50,11 +50,19 @@ const news = await request(`${site}/news-sitemap.xml`);
 if (!news.ok) failures.push(`news sitemap returned ${news.status}`);
 else {
   const xml = await news.text();
+  if(fs.existsSync("dist/news-sitemap.xml")){
+    const expected=fs.readFileSync("dist/news-sitemap.xml","utf8");
+    const locs=body=>[...body.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]).sort();
+    if(JSON.stringify(locs(xml))!==JSON.stringify(locs(expected)))failures.push("Live news sitemap does not contain the exact generated release URLs");
+  }
   for (const m of xml.matchAll(/<news:publication_date>([^<]+)<\/news:publication_date>/g)) {
     const t = Date.parse(m[1]);
     if (!Number.isFinite(t) || t > Date.now() || t < Date.now() - 48 * 60 * 60 * 1000) failures.push(`stale or invalid news publication date ${m[1]}`);
   }
 }
+
+const robots = await request(`${site}/robots.txt`);
+if(!robots.ok||!(await robots.text()).split(/\r?\n/).includes("Sitemap: https://thenitishkr.in/news-sitemap.xml")) failures.push("Stable news sitemap declaration missing in live robots.txt");
 
 const home = await request(`${site}/`, { headers: { "accept-encoding": "br, gzip" } });
 if (!home.headers.get("content-encoding")) failures.push("homepage is not compressed");

@@ -1,0 +1,45 @@
+name: News sitemap freshness
+
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: news-sitemap-maintenance
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Check live news sitemap for expired news metadata
+        id: freshness
+        run: |
+          set -euo pipefail
+          curl -fsS --max-time 20 --retry 1 https://thenitishkr.in/news-sitemap.xml -o "$RUNNER_TEMP/news-sitemap.xml"
+          node scripts/news-sitemap-freshness.mjs "$RUNNER_TEMP/news-sitemap.xml"
+      - name: Request existing verified production workflow only when necessary
+        if: steps.freshness.outputs.expired != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$(gh run list --workflow production.yml --branch main --limit 20 --json status --jq '.[] | select(.status != "completed") | .status')" ]]; then
+            echo "A production release is already in progress; it regenerates the news sitemap."
+            exit 0
+          fi
+          gh workflow run production.yml --ref main
+          echo "Requested the ordinary production release to remove expired news metadata."
