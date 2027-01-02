@@ -97,3 +97,14 @@ if(fs.existsSync('dist/sitemap.xml'))test('production build contains no private 
  const pages=inventory();assert.ok(pages.filter(p=>p.indexable).length>0);
  const vocabulary=sourceVocabulary(pages);for(const page of pages.filter(p=>p.indexable))assert.ok(vocabulary.some(v=>v.url===page.url),page.url);
 });
+
+test('India news RSS retries a transient timeout once, never bypasses blocking, and reports persistent failure',async()=>{
+ const feed={name:'google-news-in',kind:'news',url:'https://news.google.com/rss?hl=en-IN&gl=IN&ceid=IN:en'};
+ let calls=0; const good='<rss><channel><item><title>India digital arrest update</title></item></channel></rss>';
+ const recovered=await collectFeed(feed,async()=>{if(++calls===1)throw new DOMException('timed out','TimeoutError');return new Response(good);});
+ assert.equal(calls,2);assert.equal(recovered.status,'ok');assert.equal(recovered.rows.length,1);
+ calls=0;const blocked=await collectFeed(feed,async()=>{calls++;return new Response('',{status:429});});
+ assert.equal(calls,1);assert.equal(blocked.status,'error');
+ calls=0;const outage=await collectFeed(feed,async()=>{calls++;return new Response('',{status:503});});
+ assert.equal(calls,2);assert.equal(outage.status,'error');assert.equal(outage.rows.length,0);
+});

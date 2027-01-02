@@ -36,8 +36,8 @@ export function parseRss(xml,source,kind,now=new Date(),limit=20) {
 }
 // All requests are bounded, public, and intentionally low-frequency. A blocked
 // endpoint is a source failure; no proxies, CAPTCHA bypass or paid fallbacks.
-async function boundedText(url,fetcher=fetch,maxBytes=450000) {
- const r=await fetcher(url,{redirect:'error',headers:{'User-Agent':'thenitishkr-growth/1.0 (public data monitoring)','Accept':'application/rss+xml,application/xml,application/json,text/plain,*/*'},signal:AbortSignal.timeout(8000)});
+async function boundedText(url,fetcher=fetch,maxBytes=450000,timeoutMs=8000) {
+ const r=await fetcher(url,{redirect:'error',headers:{'User-Agent':'thenitishkr-growth/1.0 (public data monitoring)','Accept':'application/rss+xml,application/xml,application/json,text/plain,*/*'},signal:AbortSignal.timeout(timeoutMs)});
  if(!r.ok)throw Error('http-'+r.status);
  if(Number(r.headers.get('content-length'))>maxBytes)throw Error('response-too-large');
  if(!r.body)throw Error('empty-body');
@@ -50,10 +50,23 @@ async function boundedText(url,fetcher=fetch,maxBytes=450000) {
   return s+dec.decode();
  } finally {reader.releaseLock();}
 }
+function transientFeedFailure(e) {
+ return ['TimeoutError','AbortError'].includes(e?.name) ||
+  ['UND_ERR_CONNECT_TIMEOUT','UND_ERR_HEADERS_TIMEOUT','UND_ERR_BODY_TIMEOUT','ECONNRESET','ETIMEDOUT','EAI_AGAIN'].includes(e?.cause?.code) ||
+  /^http-(408|5\d\d)$/.test(String(e?.message));
+}
 export async function collectFeed(feed,fetcher=fetch,now=new Date(),limit=20) {
- try {const rows=parseRss(await boundedText(feed.url,fetcher),feed.name,feed.kind,now,limit);
-  return {source:feed.name,kind:feed.kind,status:rows.length?'ok':'empty',rows,error:null};
- } catch(e){return {source:feed.name,kind:feed.kind,status:'error',rows:[],error:String(e.message||'network').slice(0,100)};}
+ // Only the India headlines RSS gets one longer retry for transient outages.
+ // HTTP 401/403/429, invalid XML and oversized responses fail without retry.
+ const nationalNews=feed.name==='google-news-in';
+ for(let attempt=0;attempt<(nationalNews?2:1);attempt++){
+  try {const rows=parseRss(await boundedText(feed.url,fetcher,450000,nationalNews?(attempt?20000:12000):8000),feed.name,feed.kind,now,limit);
+   return {source:feed.name,kind:feed.kind,status:rows.length?'ok':'empty',rows,error:null};
+  } catch(e){
+   if(nationalNews&&attempt===0&&transientFeedFailure(e)){await new Promise(resolve=>setTimeout(resolve,750));continue;}
+   return {source:feed.name,kind:feed.kind,status:'error',rows:[],error:String(e.message||'network').slice(0,100)};
+  }
+ }
 }
 export const ENGINES=[
  {name:'google-autocomplete',url:q=>'https://suggestqueries.google.com/complete/search?'+new URLSearchParams({client:'firefox',hl:'en',gl:'in',q}),read:d=>Array.isArray(d?.[1])?d[1]:null},

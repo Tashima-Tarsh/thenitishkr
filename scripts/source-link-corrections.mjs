@@ -7,6 +7,10 @@ const corrections = [{
   route: '/news/indias-digital-arrest-root-cause-what-the-modi-government-has-still-not-answered-as-of-31-december-2026/',
   from: 'https://www.ftc.gov/news-events/news/press-releases/2016/06/mobile-advertising-network-inmobi-settles-ftc-charges-it-tracked-hundreds-millions-consumers-locations',
   to: 'https://www.ftc.gov/news-events/news/press-releases/2016/06/mobile-advertising-network-inmobi-settles-ftc-charges-it-tracked-hundreds-millions-consumers',
+}, {
+  route: '/news/the-silent-citizen-price-tag-patronage/',
+  from: 'https://www.rbi.org.in/commonman/Upload/English/PressRelease/PDFs/PR223316022018.PDF#page=1',
+  to: 'https://www.rbi.org.in/commonman/English/scripts/PressReleases.aspx?Id=2604',
 }];
 
 function replaceAnchor(html, correction) {
