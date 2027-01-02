@@ -14,12 +14,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: 22
       - run: npm run release
+      - run: node --test scripts/test-search-console-auth.mjs
       - name: Authenticate with short-lived read-only Google credentials
         id: gsc-auth
+        if: vars.GSC_AUTH_MODE != 'oauth'
         uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3
         with:
           workload_identity_provider: ${{ vars.GSC_WIF_PROVIDER }}
@@ -31,6 +35,10 @@ jobs:
           export_environment_variables: false
       - name: Inspect canonical URLs and collect query metrics
         env:
+          GSC_AUTH_MODE: ${{ vars.GSC_AUTH_MODE }}
+          GSC_OAUTH_CLIENT_ID: ${{ secrets.GSC_OAUTH_CLIENT_ID }}
+          GSC_OAUTH_CLIENT_SECRET: ${{ secrets.GSC_OAUTH_CLIENT_SECRET }}
+          GSC_OAUTH_REFRESH_TOKEN: ${{ secrets.GSC_OAUTH_REFRESH_TOKEN }}
           GSC_SITE_URL: ${{ vars.GSC_SITE_URL }}
           GSC_ACCESS_TOKEN: ${{ steps.gsc-auth.outputs.access_token }}
         run: npm run verify:search -- --require-auth

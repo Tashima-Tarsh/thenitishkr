@@ -13,7 +13,7 @@
 | --- | --- | --- |
 | Cloudflare scheduled Worker | 15 min | Google Trends India RSS and Google News India RSS, capped |
 | GitHub Actions | Six hours | Refresh RSS, regional/political/accountability news searches; rotate the complete public topic catalog through Google, Bing and DuckDuckGo autocomplete; Mastodon public global trending hashtags |
-| GitHub Search Console (existing WIF workflow) | Daily if enabled/verified | Read-only canonical indexing and 28-day finalized query/page metrics snapshots |
+| GitHub Search Console (read-only OAuth or WIF) | Daily if enabled/verified | Read-only canonical indexing and 28-day finalized query/page metrics snapshots |
 | Existing production release | On approved main change | Source-grounded entity JSON-LD, unchanged canonical publication pipeline, existing sitemap/IndexNow |
 | Existing live site monitor | Daily | Canonicals, external-source rechecks, historical dispositions, archived media |
 
@@ -29,7 +29,7 @@ Use the existing `CLOUDFLARE_ACCOUNT_ID` Actions variable and a dedicated `SEO_C
 
 On approved main push or workflow dispatch the job looks up an exact database name, `thenitishkr-growth-private`, creates it only if absent, applies idempotent schema statements and deploys a private scheduled-only Worker of the same name. A scheduled run never creates a new database. The workflow runs the first collection and writes aggregate counts only. No public route or Workers.dev URL. No plan upgrade or external paid APIs.
 
-Search Console retains the existing exact WIF scope and `GSC_MONITOR_ENABLED` daily gate: configure read-only access and verify once before enabling. Authentication or inspection errors remain errors. Raw GSC query/page rows are capped and stored privately; email-like strings, long number sequences and noncanonical origins are excluded.
+Search Console retains the exact read-only scope and `GSC_MONITOR_ENABLED` daily gate: configure read-only access and verify once before enabling. `GSC_AUTH_MODE=oauth` is the explicit fallback when the service account cannot be granted Search Console property access. Use a dedicated Google OAuth client with the verified owner's consent for only `https://www.googleapis.com/auth/webmasters.readonly`. Store the OAuth client ID, client secret and refresh token only in encrypted repository secrets `GSC_OAUTH_CLIENT_ID`, `GSC_OAUTH_CLIENT_SECRET` and `GSC_OAUTH_REFRESH_TOKEN`. OAuth consent can read the owner's verified Search Console properties; the code only accesses the exact thenitishkr.in property, never enumerates other properties, and filters noncanonical origins in private D1 ingestion. The workflow refreshes the short-lived token, checks property access before URL inspection, and fails closed on missing credentials or denied access. OAuth credentials must be revoked/rotated if compromised. No token, raw Google response or raw query rows are logged or published. To return to WIF, change the mode only after confirming property access and remove the OAuth credentials when no longer needed. Authentication or inspection errors remain errors. Raw GSC query/page rows are capped and stored privately; email-like strings, long number sequences and noncanonical origins are excluded.
 
 ## Operational verification
 
